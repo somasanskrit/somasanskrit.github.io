@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>月下譯經人</title>
+<meta name="description" content="月下譯經人 Soma 的佛典翻譯與文章：讀經、辨讀佛法、修行筆記。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Tiro+Devanagari+Sanskrit&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111722);--ink:light-dark(#171c26,#edf0f5);--soft:light-dark(#596273,#adb6c6);--line:light-dark(#dcdfe6,#303949);--field:light-dark(#f0f2f6,#1a2230);--kon:#15233f;--seal:light-dark(#b0301c,#ff917a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:700;line-height:1.35;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(24px,3.4vw,31px)}h3{font-size:18px;font-weight:600}
+p{margin:0;max-width:38em}a{color:inherit}[hidden]{display:none!important}
+.band{padding:clamp(36px,5vw,64px) max(5vw,20px)}.in{max-width:1120px;margin:auto}
+.kon{background:var(--kon);color:#f3f5f9}.field{background:var(--field)}.soft{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border-radius:3px;border:1px solid currentColor;background:none;color:inherit;font-family:inherit;font-size:16px;font-weight:500;text-decoration:none;cursor:pointer}
+.btn.on{background:#b0301c;border-color:#b0301c;color:#fff}.tag{font-size:13px;color:var(--soft)}
+:focus-visible{outline:3px solid var(--seal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header>div{display:flex;flex-wrap:wrap;align-items:center;padding:0 max(5vw,20px)}
+header .name{font:700 20px "Noto Serif TC","Songti TC",serif;text-decoration:none;white-space:nowrap;padding:12px 0}
+header .ab{order:2;margin-left:auto;font-size:15px;text-decoration:none;padding:12px 0}
+nav{order:3;display:flex;flex:1 0 100%;border-top:1px solid var(--line)}
+nav a{flex:1;text-align:center;padding:11px 2px 9px;font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+nav a[aria-current]{border-color:var(--seal);color:var(--seal)}nav i{font-style:normal;display:none}
+@media(min-width:900px){nav{order:1;flex:1;border:0;margin-left:36px}nav a{flex:none;padding:17px 16px 14px}nav i{display:inline}nav u{display:none}}nav u{text-decoration:none}
+html{scroll-padding-top:120px}
+</style>
+<header><div><a class="name" href="#home">月下譯經人</a><nav aria-label="四大分類"><a href="#s-start"><u>入門</u><i>從這裡開始</i></a><a href="#s-read"><u>讀經</u><i>跟著譯經人讀經</i></a><a href="#s-think"><u>辨讀</u><i>辨讀佛法</i></a><a href="#s-path"><u>修行</u><i>走在修行路上</i></a></nav><a class="ab" href="#thought">關於</a></div></header>
+<main>
+<style>
+.hero{padding-block:clamp(48px,8vw,104px)}.hero .in{display:grid;gap:36px 64px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,54px);line-height:1.25}.hero p{margin:18px 0 28px;font-size:17px;color:#d3dbea;max-width:27em}
+.deva{font-family:"Tiro Devanagari Sanskrit","Noto Serif Devanagari",serif;font-size:clamp(40px,5.8vw,68px);line-height:1.5;white-space:nowrap;color:#e9edf6}
+.deva small{display:block;font:15px/1.7 "Noto Sans TC","PingFang TC",sans-serif;color:#b9c5db;border-top:1px solid #4d6190;padding-top:12px;margin-top:10px;white-space:normal}
+@media(min-width:900px){.hero .in{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.row2{display:flex;flex-wrap:wrap;gap:12px}
+.head{display:grid;gap:4px 48px;margin-bottom:28px}.head p{color:var(--soft)}
+.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 32px}
+.path li{border-top:2px solid var(--ink)}.path a{display:grid;grid-template-columns:44px minmax(0,1fr);text-decoration:none;padding:16px 0 28px;height:100%;align-content:start}
+.path b{font:700 30px/1.2 "Noto Serif TC","Songti TC",serif;color:var(--seal)}.path span{color:var(--soft);font-size:15px;display:block}.path h3{margin:2px 0 8px;font-size:19px}
+.path a:hover h3,.rows a:hover h3{text-decoration:underline;text-underline-offset:5px}
+.rows{border-bottom:1px solid var(--line)}.rows a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;text-decoration:none;padding:20px 0;border-top:1px solid var(--line);align-items:baseline}
+.rows h3{font-size:22px;font-weight:700}.rows .d{color:var(--soft);grid-column:1/-1}
+@media(min-width:760px){.rows a{grid-template-columns:200px minmax(0,1fr) auto}.rows .d{grid-column:auto;order:0}.rows .n{order:1}}
+.tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.tops a{background:var(--bg);text-decoration:none;padding:22px 24px;border-radius:3px;display:flex;flex-direction:column}.tops h3{font-size:21px;font-weight:700}
+.tops p{color:var(--soft);font-size:15px;margin:4px 0 18px}.tops .f{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;font-size:15px}.tops .f i{font-style:normal;color:var(--seal);font-weight:500;margin-right:8px}
+@media(min-width:900px){.new{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:20px}
+.doors a{background:var(--bg);text-decoration:none;border-radius:3px;padding:26px 28px;display:flex;flex-direction:column}.doors a:hover h2{text-decoration:underline;text-underline-offset:6px}
+.doors .q{color:var(--seal);font-weight:500}.doors h2{margin:2px 0 8px}.doors p{color:var(--soft)}.doors .s{margin-top:auto;padding-top:18px;font-size:15px}
+.more{display:inline-block;padding:12px 0;font-weight:500;text-underline-offset:5px}
+.lead2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 64px}
+.kon .soft{color:#c3cde0}
+.list{list-style:none;margin:0;padding:0}.list li{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line)}
+.list a{flex:1;display:block;text-decoration:none;padding:14px 0}.list a:hover h3{text-decoration:underline;text-underline-offset:5px}.list p{font-size:15px;color:var(--soft)}
+.list button{border:0;background:none;color:var(--seal);font:500 14px inherit;font-family:inherit;min-height:44px;cursor:pointer;flex:none}
+</style>
+<div id="v-home">
+<section class="band kon hero"><div class="in"><div><h1>一起把佛典讀懂</h1><p>《解脫道論》開頭問：為什麼要說解脫道？因為有些人煩惱已經不重，卻因為沒聽到法，慢慢退了回去。</p><p style="margin-top:-12px">也有些人聽到了，卻沒有人可以討論，正見一直生不起來。我覺得很可惜，所以開始寫。</p><div class="row2"><a class="btn on" href="#s-start">第一次來，從這裡開始</a><a class="btn" href="#thought">認識譯經人</a></div></div>
+<div class="deva" lang="sa">प्रतीत्यसमुत्पाद<small lang="zh-Hant">pratītyasamutpāda　緣起：依條件而生，條件改變，結果就會改變。</small></div></div></section>
+<section class="band"><div class="in"><div class="head"><h2>最新文章</h2></div><ul class="list new" id="latest"></ul><a class="more" href="#all">看全部文章</a></div></section>
+<section class="band field"><div class="in"><div class="head"><h2>想從哪裡看起？</h2></div><div class="doors" id="doors"></div></div></section>
+<section class="band kon"><div class="in lead2"><h2>不選邊站，只在意能不能減少苦</h2><div><p>月下譯經人 Soma，在家佛典譯者。這裡整理佛典、對照梵漢，盡量附上依據，讓我們可以自己驗證，也可以一起討論。</p><a class="more" href="#thought">多認識譯經人一點</a></div></div></section>
+</div>
+
+<div id="v-sec" hidden><section class="band kon"><div class="in"><a id="sup" class="more" hidden style="padding:0 0 8px"></a><h1 id="sname"></h1><p id="sintro" class="soft" style="margin-top:10px;font-size:17px"></p></div></section>
+<section class="band" id="sfirstw"><div class="in"><div class="head"><h2>可以先看這幾篇</h2></div><ol class="path" id="sfirst"></ol></div></section>
+<section class="band field" id="sbooksw"><div class="in"><div class="tops" id="sbooks"></div></div></section>
+<section class="band" id="hbooksw"><div class="in"><div class="head"><h2>想讀哪一部經？</h2></div><div class="rows" id="hbooks"></div></div></section>
+<section class="band field" id="sbody"><div class="in" id="sgroups"></div></section></div>
+
+<div id="v-all" hidden><section class="band"><div class="in"><h1>全部文章</h1><label for="q" class="soft" style="display:block;margin-top:14px">搜尋題目、經名或關鍵字</label><input id="q" type="search" placeholder="例如：業力" style="max-width:460px"><div id="allist"></div></div></section></div>
+
+<style>
+input,textarea,select{font-family:inherit;font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:3px;padding:10px 12px;width:100%;min-height:46px}
+.grp{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 48px;margin-bottom:48px}@media(min-width:820px){.grp{grid-template-columns:240px minmax(0,1fr)}}
+.steps{padding-left:1.3em;margin:20px 0 0;max-width:42em}.steps li{padding:0 0 18px 6px}.steps li::marker{color:var(--seal);font-weight:700}
+</style>
+<div id="v-thought" hidden>
+<section class="band kon"><div class="in"><h1>關於月下譯經人</h1><p style="margin-top:14px">一千多年前，《解脫道論》的作者為同一種人寫下整部論：想走，卻沒有人指路，像盲人獨自遠行。</p><p style="margin-top:12px">今天的處境有點相反。不是沒有人指路，而是路標太多，每一個都說自己通往終點。這裡想做的，是標出哪裡有路、哪裡容易繞，還有為什麼會繞到那裡。</p><p style="margin-top:12px">我不站在哪一宗的陣營裡。南傳、北傳、藏傳的說法放在一起讀，用緣起理解它們為何出現，用滅苦判斷它們是否有效。</p></div></section>
+<section class="band"><div class="in lead2"><div><h2>遇到不同說法，我會這樣想</h2><ol class="steps"><li><h3>當時遇到了什麼問題</h3>每種教法出現，都有它想回應的處境。</li><li><h3>這話是對誰說的</h3>聽的人不同，說法自然會不一樣。</li><li><h3>把前後一起看</h3>處境、對象和目的都清楚了，再來比較兩種說法。</li><li><h3>最後，苦有沒有減少</h3>是真的穩定地減少，還是只是暫時壓住了。</li></ol></div>
+<div><h2>我想完成的事</h2><p style="margin-top:20px">從 2025 到 2077，一個五十二年的佛典研究與傳譯計畫。</p><p style="margin-top:14px">眼前在做的，是把沒有現代中譯的梵文大乘經譯成白話，以及寫給漢傳讀者的「北傳解脫道地圖」。</p><p style="margin-top:14px">不需要相信我這個人。出處和理由都寫在文章裡，可以檢查，也可以推翻。</p></div></div></section></div>
+
+<style>.art{max-width:700px;margin:auto}.art h1{margin:8px 0 14px;font-size:clamp(28px,4.4vw,40px)}.lead{color:var(--soft);padding-bottom:20px;border-bottom:1px solid var(--line)}
+#abody{font-size:17px;line-height:2;margin:26px 0 34px}#abody>*{margin:0 0 1.2em}#abody h2{font-size:24px;margin-top:1.6em}#abody blockquote{background:var(--field);padding:16px 20px}.row2{display:flex;flex-wrap:wrap;gap:12px}</style>
+<div id="v-art" hidden><article class="band"><div class="art"><a class="tag" id="asec"></a><h1 id="atitle"></h1><p class="lead" id="asum"></p><div id="abody"></div><div class="row2"><a class="btn on" id="aurl" hidden>在方格子閱讀</a><a class="btn" id="anext" hidden></a></div></div></article></div>
+
+<style>form{display:grid;gap:18px;margin-top:22px}form label{font-weight:500;display:block;margin-bottom:4px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+textarea#f-body{min-height:340px}.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;min-height:22px;accent-color:#b0301c}#msg{min-height:1.8em;font-weight:500}</style>
+
+</main>
+<footer class="band kon" style="padding-block:26px;font-size:15px"><div class="in" style="display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center"><span>月下譯經人　Soma</span><a class="more" href="https://vocus.cc/salon/695a25fbfd8978000147fecf">方格子</a><a class="more" href="https://www.threads.com/@soma_sanskrit">Threads</a><a class="more" href="#all">全部文章</a></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const S=[
+['start','從這裡開始','第一次來？','先讀幾篇輕鬆的，或玩個小遊戲，慢慢認識這裡。'],
+['read','跟著譯經人讀經','想讀經、看翻譯？','看梵文怎麼說、歷代譯師怎麼翻，也收錄完整的翻譯作品。'],
+['think','辨讀佛法','有些說法總覺得怪？','一句話該怎麼解讀、站不站得住，回到經典和歷史裡查清楚。'],
+['path','走在修行路上','想知道怎麼練習？','看看整張地圖、自己走到哪裡，再從日常小事練起。']];
+const R=[
+['zhishi','佛學小知識','start','皈依、吃肉、怎麼講佛法，短短一篇就能讀完。'],['gushi','經典裡的故事','start','《大事》吉祥偈前傳：佛陀前往毘舍離的那一段路。'],['youxi','小遊戲與票選','start','走進佛陀的時代，換自己選一次。'],
+['mandu','逐句慢讀','read','跟隨譯經人的腳步，一句一句讀完一部經。'],['yiben','完整譯本','read','不想看太多文法，可以直接讀校對後的完整版。'],['zhouyu','咒語解密','read','每天在念的咒語，到底在說什麼？'],
+['jiedu','佛教語錄解毒','think','那些常聽到、卻總覺得哪裡怪的佛教金句，一次拆一句。'],['panzhun','怎麼判斷佛法','think','說法互相矛盾的時候，可以用什麼來判斷。'],['dacheng','大乘與解脫','think','大乘的歷史、成佛的意思，和解脫有什麼關係。'],['bupai','部派為什麼分裂','think','各派留下的紀錄不一樣，擺在一起讀。'],['xiuxing','修行者的樣子','think','怎麼分辨實修者、怎麼看待僧團的過失。'],
+['ditu','佛法地圖','path','把散在各部經裡的內容接起來，看看自己走到哪裡。'],['shenjian','21 天減輕身見練習','path','從訊息沒被回、被稱讚這些小事，看見「我」怎麼冒出來。'],['jietuo','北傳解脫道地圖','path','寫給想走解脫道、又放不下北傳的人。計畫進度都在這裡。']];
+const B=[['jingang','金剛經','六種漢譯和梵文一起讀，目前讀到「連『法』也要捨」。','連載中'],['xinjing','心經','從「以無所得故」讀到咒語結束。','已完結'],['dabei','大悲咒','系列完結篇，以及校對後的梵文版和漢譯版。','已完結'],['senggha','僧伽吒經','白話翻譯與解析初稿。','初稿'],['cijing','慈經','巴利文和中文對照。','單篇']];
+const F={start:[['69aee70cfd8978000195ed26','先放輕鬆','不用急著選宗派'],['6b1277e9fd89780001d5500f','從一句話開始','常聽到的話，真的是佛法嗎'],['6ae43032fd897800015a456a','讀一句經','最有名的一句，原文怎麼說'],['6ace2efbfd89780001124a37','看看整張地圖','想繼續走，下一步讀什麼']],
+mandu:[['6a1f0424fd89780001c0614d','從頭讀','金剛經的第一篇'],['6ae43032fd897800015a456a','最有名的一句','常被誤會成「一切都是假的」'],['69de3d96fd8978000171e7ee','換一部經','心經的最後一段']],
+jiedu:[['69aee70cfd8978000195ed26','系列的起點','為什麼先問滅苦'],['69c27992fd89780001d9fc2f','最常聽到','業力是不是只能認了'],['6b1277e9fd89780001d5500f','最新一篇','該來的就是會來嗎']],
+jingang:[['6a1f0424fd89780001c0614d','從頭讀','佛陀平常的一天'],['6a3be079fd8978000144abe9','全經的問題','須菩提到底問了什麼'],['6ae43032fd897800015a456a','最有名的一句','原文說的範圍小得多']],
+zhouyu:[['69c3decbfd89780001472d9c','最多人念','六個字是什麼意思'],['6a202057fd89780001471077','常見的疑問','名字和用途對得上嗎'],['6af4850dfd89780001355979','最新一篇','課誦本裡的淨三業']],
+ditu:[['6ace2efbfd89780001124a37','先看全圖','七個階段怎麼走'],['6afd53effd8978000190cbae','煩惱來的時候','除了忍耐，還有六種方法'],['6b111cdcfd897800017bdb4b','走到最後','往生之後怎麼知道在哪裡']],
+jietuo:[['6a4e13d4fd8978000106ac5d','為什麼開始','這張地圖的由來'],['6a5a3705fd8978000197425a','會寫些什麼','各階段的安排'],['6a4f58b8fd89780001b892fb','想一起讀','書單和後續規劃']],
+shenjian:[['6a4e6a28fd8978000122398e','開始之前','怎麼練、每天多久'],['6a4dff79fd8978000100bee8','日常小事','從訊息沒被回開始'],['6a4e67f8fd89780001216f22','最後一天','練習結束之後']],
+panzhun:[['6a86af25fd89780001ace6a4','先有工具','教法為什麼會不一樣'],['6b2a5874fd897800015d2ce2','常見標準','六種判準一次看'],['6a86afd7fd89780001ad0edf','動手比較','兩個「空」是同一件事嗎']],
+dacheng:[['6afbfefafd8978000117a549','先看背景','不同時代怎麼回答解脫'],['6ad8d193fd89780001e8f32a','想成佛之前','「佛」究竟是什麼'],['6b2939c4fd89780001383055','想聊聊的問題','懷疑大乘歷史之後，還能不能修']],
+youxi:[['6b2693aefd89780001a1452c','最新遊戲','陪佛陀走最後一程'],['6af5c495fd897800016c624f','測驗','哪個部派會是同伴'],['6b152462fd89780001939e68','動手試試','親手翻一段梵文']]};
+const A=[{"id": "6a1f0424fd89780001c0614d", "sec": "read", "grp": "逐句慢讀", "title": "01　從佛陀的日常開始", "date": "2026/06/03", "sum": "開場講的是佛陀一天的作息，還沒談到空。", "url": "https://vocus.cc/article/6a1f0424fd89780001c0614d", "pin": 0, "step": 0, "access": "公開", "sub": "金剛經"},
+{"id": "6a212a6dfd89780001ab6b26", "sec": "read", "grp": "逐句慢讀", "title": "02　開場的細節", "date": "2026/06/06", "sum": "", "url": "https://vocus.cc/article/6a212a6dfd89780001ab6b26", "pin": 0, "step": 0, "access": "公開", "sub": "金剛經"},
+{"id": "6a295167fd89780001147d3d", "sec": "read", "grp": "逐句慢讀", "title": "03　須菩提發問之前", "date": "2026/06/10", "sum": "", "url": "https://vocus.cc/article/6a295167fd89780001147d3d", "pin": 0, "step": 0, "access": "公開", "sub": "金剛經"},
+{"id": "6a3be079fd8978000144abe9", "sec": "read", "grp": "逐句慢讀", "title": "04　須菩提問了三個問題", "date": "2026/06/24", "sum": "熟悉的版本裡少了「怎麼修行」那一問。", "url": "https://vocus.cc/article/6a3be079fd8978000144abe9", "pin": 0, "step": 0, "access": "公開", "sub": "金剛經"},
+{"id": "6a3f5513fd897800010717ab", "sec": "read", "grp": "逐句慢讀", "title": "05", "date": "2026/06/27", "sum": "", "url": "https://vocus.cc/article/6a3f5513fd897800010717ab", "pin": 0, "step": 0, "access": "公開", "sub": "金剛經"},
+{"id": "6a9931acfd89780001219e0f", "sec": "read", "grp": "逐句慢讀", "title": "06", "date": "2026/09/05", "sum": "", "url": "https://vocus.cc/article/6a9931acfd89780001219e0f", "pin": 0, "step": 0, "access": "公開", "sub": "金剛經"},
+{"id": "6a9d2d85fd89780001067f6c", "sec": "read", "grp": "逐句慢讀", "title": "07　四相", "date": "2026/09/07", "sum": "", "url": "https://vocus.cc/article/6a9d2d85fd89780001067f6c", "pin": 0, "step": 0, "access": "公開", "sub": "金剛經"},
+{"id": "6ab0eddffd897800010ae2b4", "sec": "read", "grp": "逐句慢讀", "title": "08　不住相布施", "date": "2026/09/21", "sum": "", "url": "https://vocus.cc/article/6ab0eddffd897800010ae2b4", "pin": 0, "step": 0, "access": "公開", "sub": "金剛經"},
+{"id": "6adb0a52fd897800015292e5", "sec": "read", "grp": "逐句慢讀", "title": "09　量不完的虛空", "date": "2026/10/23", "sum": "", "url": "https://vocus.cc/article/6adb0a52fd897800015292e5", "pin": 0, "step": 0, "access": "公開", "sub": "金剛經"},
+{"id": "6ae43032fd897800015a456a", "sec": "read", "grp": "逐句慢讀", "title": "10　凡所有相，皆是虛妄", "date": "2026/10/30", "sum": "這句話常被當成「一切都是假的」，梵文說的範圍小得多。", "url": "https://vocus.cc/article/6ae43032fd897800015a456a", "pin": 1, "step": 0, "access": "公開", "sub": "金剛經"},
+{"id": "6aedd85cfd89780001c3fd33", "sec": "read", "grp": "逐句慢讀", "title": "11　莫作是說", "date": "2026/11/06", "sum": "", "url": "https://vocus.cc/article/6aedd85cfd89780001c3fd33", "pin": 0, "step": 0, "access": "公開", "sub": "金剛經"},
+{"id": "6af68f1cfd897800018f8153", "sec": "read", "grp": "逐句慢讀", "title": "12　一念淨信，如來悉知悉見", "date": "2026/11/13", "sum": "", "url": "https://vocus.cc/article/6af68f1cfd897800018f8153", "pin": 0, "step": 0, "access": "公開", "sub": "金剛經"},
+{"id": "6b07e864fd89780001d394c6", "sec": "read", "grp": "逐句慢讀", "title": "13　無我相，還是無我想？", "date": "2026/11/27", "sum": "", "url": "https://vocus.cc/article/6b07e864fd89780001d394c6", "pin": 0, "step": 0, "access": "公開", "sub": "金剛經"},
+{"id": "6b126b3efd89780001d22e48", "sec": "read", "grp": "逐句慢讀", "title": "14　連「非法想」也是我執", "date": "2026/12/04", "sum": "", "url": "https://vocus.cc/article/6b126b3efd89780001d22e48", "pin": 0, "step": 0, "access": "公開", "sub": "金剛經"},
+{"id": "6b1c0f08fd8978000125b24c", "sec": "read", "grp": "逐句慢讀", "title": "15　連「法」也要捨", "date": "2026/12/11", "sum": "", "url": "https://vocus.cc/article/6b1c0f08fd8978000125b24c", "pin": 0, "step": 0, "access": "公開", "sub": "金剛經"},
+{"id": "69bbabc6fd89780001b542c5", "sec": "read", "grp": "逐句慢讀", "title": "（四）以無所得故", "date": "2026/03/19", "sum": "", "url": "https://vocus.cc/article/69bbabc6fd89780001b542c5", "pin": 0, "step": 0, "access": "公開", "sub": "心經"},
+{"id": "69d0c9fdfd897800013323bd", "sec": "read", "grp": "逐句慢讀", "title": "（五）菩提薩埵至究竟涅槃", "date": "2026/04/04", "sum": "", "url": "https://vocus.cc/article/69d0c9fdfd897800013323bd", "pin": 0, "step": 0, "access": "公開", "sub": "心經"},
+{"id": "69de3d96fd8978000171e7ee", "sec": "read", "grp": "逐句慢讀", "title": "（完）三世諸佛到咒語結束", "date": "2026/04/14", "sum": "", "url": "https://vocus.cc/article/69de3d96fd8978000171e7ee", "pin": 0, "step": 0, "access": "公開", "sub": "心經"},
+{"id": "697706a3fd8978000184550b", "sec": "read", "grp": "完整譯本", "title": "梵文版：羅馬拼音", "date": "2026/01/26", "sum": "", "url": "https://vocus.cc/article/697706a3fd8978000184550b", "pin": 0, "step": 0, "access": "公開", "sub": "大悲咒"},
+{"id": "69770ea3fd8978000186b80a", "sec": "read", "grp": "完整譯本", "title": "漢譯文字：修改版", "date": "2026/01/26", "sum": "", "url": "https://vocus.cc/article/69770ea3fd8978000186b80a", "pin": 0, "step": 0, "access": "公開", "sub": "大悲咒"},
+{"id": "6975db96fd89780001380307", "sec": "read", "grp": "逐句慢讀", "title": "（完）圓滿成就", "date": "", "sum": "", "url": "https://vocus.cc/article/6975db96fd89780001380307", "pin": 0, "step": 0, "access": "公開", "sub": "大悲咒"},
+{"id": "6b0fd4ebfd89780001b59dff", "sec": "start", "grp": "經典裡的故事", "title": "吉祥偈前傳（一）當災疫降臨毘舍離", "date": "2026/12/02", "sum": "", "url": "https://vocus.cc/article/6b0fd4ebfd89780001b59dff", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6b1408ebfd897800014d3dbb", "sec": "start", "grp": "經典裡的故事", "title": "吉祥偈前傳（二）迎請佛陀的兩國之約", "date": "2026/12/05", "sum": "", "url": "https://vocus.cc/article/6b1408ebfd897800014d3dbb", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6b190111fd897800016025b0", "sec": "start", "grp": "經典裡的故事", "title": "吉祥偈前傳（三）七色車馬與四座船橋", "date": "2026/12/09", "sum": "", "url": "https://vocus.cc/article/6b190111fd897800016025b0", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6ab3a981fd89780001a8adb1", "sec": "read", "grp": "完整譯本", "title": "《僧伽吒經》白話文翻譯與解析初稿", "date": "2026/09/23", "sum": "", "url": "https://vocus.cc/article/6ab3a981fd89780001a8adb1", "pin": 0, "step": 0, "access": "公開", "sub": "僧伽吒經"},
+{"id": "6ac9acfffd89780001387136", "sec": "read", "grp": "完整譯本", "title": "一起來讀《慈經》", "date": "2026/10/10", "sum": "", "url": "https://vocus.cc/article/6ac9acfffd89780001387136", "pin": 0, "step": 0, "access": "公開", "sub": "慈經"},
+{"id": "69aee70cfd8978000195ed26", "sec": "think", "grp": "佛教語錄解毒", "title": "0　學佛別選宗派，請選「滅苦」", "date": "2026/03/09", "sum": "為什麼現代並沒有「原始佛教」。", "url": "https://vocus.cc/article/69aee70cfd8978000195ed26", "pin": 0, "step": 1, "access": "公開", "sub": ""},
+{"id": "69b28700fd89780001caa0dc", "sec": "think", "grp": "佛教語錄解毒", "title": "1　「善也是執著」？", "date": "2026/03/12", "sum": "", "url": "https://vocus.cc/article/69b28700fd89780001caa0dc", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "69b5840bfd8978000195230c", "sec": "think", "grp": "佛教語錄解毒", "title": "2　「不要有分別心。」", "date": "2026/03/14", "sum": "", "url": "https://vocus.cc/article/69b5840bfd8978000195230c", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "69b813d2fd89780001441ce0", "sec": "think", "grp": "佛教語錄解毒", "title": "3　「放下就解脫」", "date": "2026/03/16", "sum": "", "url": "https://vocus.cc/article/69b813d2fd89780001441ce0", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "69c27992fd89780001d9fc2f", "sec": "think", "grp": "佛教語錄解毒", "title": "4　「這都是業力，沒辦法」", "date": "2026/03/24", "sum": "", "url": "https://vocus.cc/article/69c27992fd89780001d9fc2f", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "69d0ae13fd897800012ad16a", "sec": "think", "grp": "佛教語錄解毒", "title": "5　「多看經、多引用，自然就比較接近佛法」", "date": "2026/04/04", "sum": "", "url": "https://vocus.cc/article/69d0ae13fd897800012ad16a", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "69d75383fd89780001ed1d58", "sec": "think", "grp": "佛教語錄解毒", "title": "6　「經典都這樣說了，有什麼好懷疑」", "date": "2026/04/09", "sum": "", "url": "https://vocus.cc/article/69d75383fd89780001ed1d58", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a250e0dfd89780001428c38", "sec": "think", "grp": "佛教語錄解毒", "title": "7　「一切都一，就是真正的佛法」", "date": "2026/06/07", "sum": "", "url": "https://vocus.cc/article/6a250e0dfd89780001428c38", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a250f37fd8978000142e690", "sec": "think", "grp": "佛教語錄解毒", "title": "8　「業障消完，才能解脫？」", "date": "2026/06/07", "sum": "", "url": "https://vocus.cc/article/6a250f37fd8978000142e690", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a25106ffd89780001433e4f", "sec": "think", "grp": "佛教語錄解毒", "title": "9　「我都知道沒有我了，所以應該差不多了吧？」", "date": "2026/06/07", "sum": "", "url": "https://vocus.cc/article/6a25106ffd89780001433e4f", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a2675fffd89780001a35020", "sec": "think", "grp": "佛教語錄解毒", "title": "10　「你修的不究竟」", "date": "2026/06/08", "sum": "", "url": "https://vocus.cc/article/6a2675fffd89780001a35020", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a6b09fcfd89780001ce7117", "sec": "think", "grp": "佛教語錄解毒", "title": "11　「一切都是因果報應」", "date": "2026/07/31", "sum": "", "url": "https://vocus.cc/article/6a6b09fcfd89780001ce7117", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6abfc375fd89780001764408", "sec": "think", "grp": "佛教語錄解毒", "title": "12　「真正有修為者不會問問題。」", "date": "2026/10/02", "sum": "", "url": "https://vocus.cc/article/6abfc375fd89780001764408", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6ae05a58fd8978000190f2c4", "sec": "think", "grp": "佛教語錄解毒", "title": "13　「若真修道人，不見世間過」", "date": "2026/10/27", "sum": "", "url": "https://vocus.cc/article/6ae05a58fd8978000190f2c4", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6b1277e9fd89780001d5500f", "sec": "think", "grp": "佛教語錄解毒", "title": "14　該來的就是會來，沒用啦。真是如此嗎？", "date": "2026/12/04", "sum": "", "url": "https://vocus.cc/article/6b1277e9fd89780001d5500f", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a86af25fd89780001ace6a4", "sec": "think", "grp": "怎麼判斷佛法", "title": "一套幫你拆解「教法為什麼會不一樣」的思考工具", "date": "2026/08/20", "sum": "先讀這篇，後面的比較都用得到。", "url": "https://vocus.cc/article/6a86af25fd89780001ace6a4", "pin": 0, "step": 2, "access": "公開", "sub": ""},
+{"id": "6a86afd7fd89780001ad0edf", "sec": "think", "grp": "怎麼判斷佛法", "title": "《小空經》的「空」與般若系的「空」，是同一件事嗎？", "date": "2026/08/20", "sum": "", "url": "https://vocus.cc/article/6a86afd7fd89780001ad0edf", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6abbb379fd897800017b746b", "sec": "think", "grp": "怎麼判斷佛法", "title": "三法印的迷思：如何分辨真正佛法與相似法？", "date": "2026/09/29", "sum": "", "url": "https://vocus.cc/article/6abbb379fd897800017b746b", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6b2a5874fd897800015d2ce2", "sec": "think", "grp": "怎麼判斷佛法", "title": "如何檢驗與判斷佛法？6大佛教常見的判準解析", "date": "2026/12/22", "sum": "", "url": "https://vocus.cc/article/6b2a5874fd897800015d2ce2", "pin": 0, "step": 3, "access": "公開", "sub": ""},
+{"id": "6b2939c4fd89780001383055", "sec": "think", "grp": "大乘與解脫", "title": "當我對大乘的歷史真實性產生疑問，還能繼續修學大乘嗎？", "date": "2026/12/21", "sum": "懷疑歷史之後，是不是只能全部放棄？", "url": "https://vocus.cc/article/6b2939c4fd89780001383055", "pin": 1, "step": 0, "access": "公開", "sub": ""},
+{"id": "6b235d23fd89780001eb6545", "sec": "think", "grp": "大乘與解脫", "title": "大乘與解脫道：反思菩薩道的真正核心與止息煩惱", "date": "2026/12/17", "sum": "", "url": "https://vocus.cc/article/6b235d23fd89780001eb6545", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6afbfefafd8978000117a549", "sec": "think", "grp": "大乘與解脫", "title": "什麼是解脫？該怎麼做？不同時代的人答案不同", "date": "2026/11/17", "sum": "", "url": "https://vocus.cc/article/6afbfefafd8978000117a549", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6ad8d193fd89780001e8f32a", "sec": "think", "grp": "大乘與解脫", "title": "我們都想成佛，但「佛」究竟是什麼？", "date": "2026/10/21", "sum": "", "url": "https://vocus.cc/article/6ad8d193fd89780001e8f32a", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6b080dbcfd89780001da9b2c", "sec": "think", "grp": "大乘與解脫", "title": "阿含經有講「識入胎」，就代表有第八識嗎？", "date": "2026/11/26", "sum": "", "url": "https://vocus.cc/article/6b080dbcfd89780001da9b2c", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6adc96e8fd89780001a1d3fe", "sec": "think", "grp": "部派為什麼分裂", "title": "部派分裂（一）十事之爭與大天五事", "date": "2026/10/24", "sum": "", "url": "https://vocus.cc/article/6adc96e8fd89780001a1d3fe", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6addc09bfd89780001d22753", "sec": "think", "grp": "部派為什麼分裂", "title": "部派分裂（二）大眾部視角：律藏增廣", "date": "2026/10/25", "sum": "", "url": "https://vocus.cc/article/6addc09bfd89780001d22753", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6aded9b5fd89780001033df9", "sec": "think", "grp": "部派為什麼分裂", "title": "部派分裂（三）擱置優越敘事後，能學到什麼？", "date": "2026/10/26", "sum": "", "url": "https://vocus.cc/article/6aded9b5fd89780001033df9", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6b17984cfd897800011d176e", "sec": "think", "grp": "修行者的樣子", "title": "我們怎麼分辨實修者呢?", "date": "2026/12/08", "sum": "", "url": "https://vocus.cc/article/6b17984cfd897800011d176e", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6b0596d7fd89780001ad603c", "sec": "think", "grp": "修行者的樣子", "title": "當我們以為自己知道開悟的樣子", "date": "2026/11/24", "sum": "", "url": "https://vocus.cc/article/6b0596d7fd89780001ad603c", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6aec94b8fd897800018bf4a2", "sec": "think", "grp": "修行者的樣子", "title": "解脫者真的沒有感受與念頭嗎？", "date": "2026/11/05", "sum": "", "url": "https://vocus.cc/article/6aec94b8fd897800018bf4a2", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6aed7204fd89780001b21e3a", "sec": "think", "grp": "修行者的樣子", "title": "佛教徒如何看待僧團過失？", "date": "2026/11/07", "sum": "", "url": "https://vocus.cc/article/6aed7204fd89780001b21e3a", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6addb301fd89780001cfd576", "sec": "think", "grp": "修行者的樣子", "title": "花錢代抄佛經有功德嗎？", "date": "2026/10/25", "sum": "", "url": "https://vocus.cc/article/6addb301fd89780001cfd576", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "69c3decbfd89780001472d9c", "sec": "read", "grp": "咒語解密", "title": "唵嘛呢叭咪吽：我們念了多年，但知道自己在念什麼嗎？", "date": "2026/03/25", "sum": "", "url": "https://vocus.cc/article/69c3decbfd89780001472d9c", "pin": 1, "step": 0, "access": "公開", "sub": ""},
+{"id": "69d27541fd89780001afa025", "sec": "read", "grp": "咒語解密", "title": "大吉祥天女咒：我們念的是誰？念的是什麼？", "date": "2026/04/05", "sum": "", "url": "https://vocus.cc/article/69d27541fd89780001afa025", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "69f9e12dfd8978000122e132", "sec": "read", "grp": "咒語解密", "title": "準提神咒：我們念的是什麼？", "date": "2026/05/05", "sum": "", "url": "https://vocus.cc/article/69f9e12dfd8978000122e132", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a202057fd89780001471077", "sec": "read", "grp": "咒語解密", "title": "補闕真言：真的是用來補闕的嗎？", "date": "2026/06/03", "sum": "", "url": "https://vocus.cc/article/6a202057fd89780001471077", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a6703c5fd8978000165734c", "sec": "read", "grp": "咒語解密", "title": "滅定業真言：這個熟悉的名字，其實不是經典原名", "date": "2026/07/27", "sum": "", "url": "https://vocus.cc/article/6a6703c5fd8978000165734c", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6acb7940fd89780001a81799", "sec": "read", "grp": "咒語解密", "title": "佛頂尊勝陀羅尼：連動物都能受益的古老咒語", "date": "2026/10/11", "sum": "", "url": "https://vocus.cc/article/6acb7940fd89780001a81799", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6af4850dfd89780001355979", "sec": "read", "grp": "咒語解密", "title": "淨三業真言：其實不是在把自己洗乾淨", "date": "2026/11/11", "sum": "", "url": "https://vocus.cc/article/6af4850dfd89780001355979", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6ace2efbfd89780001124a37", "sec": "path", "grp": "佛法地圖", "title": "純大乘助人解脫的菩薩道讀經地圖", "date": "2026/10/13", "sum": "七個階段，每階段讀什麼、怎麼檢查自己。", "url": "https://vocus.cc/article/6ace2efbfd89780001124a37", "pin": 1, "step": 0, "access": "公開", "sub": ""},
+{"id": "6afd53effd8978000190cbae", "sec": "path", "grp": "佛法地圖", "title": "遇到煩惱，不是只有忍耐：《漏盡經》七種斷漏法", "date": "2026/11/18", "sum": "", "url": "https://vocus.cc/article/6afd53effd8978000190cbae", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6ae741a2fd89780001d7c704", "sec": "path", "grp": "佛法地圖", "title": "修行中可能會碰到的十種魔軍", "date": "2026/11/01", "sum": "", "url": "https://vocus.cc/article/6ae741a2fd89780001d7c704", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6b111cdcfd897800017bdb4b", "sec": "path", "grp": "佛法地圖", "title": "往生之後，你怎麼知道自己去了哪裡？", "date": "2026/12/03", "sum": "", "url": "https://vocus.cc/article/6b111cdcfd897800017bdb4b", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a4e13d4fd8978000106ac5d", "sec": "path", "grp": "北傳解脫道地圖", "title": "找回漢傳佛教的滅苦之路", "date": "2026/07/08", "sum": "計畫的起點：為什麼要重建這張地圖。", "url": "https://vocus.cc/article/6a4e13d4fd8978000106ac5d", "pin": 1, "step": 1, "access": "公開", "sub": "計畫與規劃"},
+{"id": "6a5a3705fd8978000197425a", "sec": "path", "grp": "北傳解脫道地圖", "title": "北傳解脫道地圖的規劃：各個階段", "date": "2026/07/17", "sum": "", "url": "https://vocus.cc/article/6a5a3705fd8978000197425a", "pin": 0, "step": 3, "access": "公開", "sub": "計畫與規劃"},
+{"id": "6a4f58b8fd89780001b892fb", "sec": "path", "grp": "北傳解脫道地圖", "title": "書單，還有後續規劃", "date": "2026/07/09", "sum": "", "url": "https://vocus.cc/article/6a4f58b8fd89780001b892fb", "pin": 0, "step": 2, "access": "公開", "sub": "計畫與規劃"},
+{"id": "6a4f67fdfd89780001bdbf0c", "sec": "path", "grp": "北傳解脫道地圖", "title": "戒，不止是外在，更是內心的修持", "date": "2026/07/09", "sum": "", "url": "https://vocus.cc/article/6a4f67fdfd89780001bdbf0c", "pin": 0, "step": 0, "access": "公開", "sub": "戒與定"},
+{"id": "6a50a3c5fd89780001468d0c", "sec": "path", "grp": "北傳解脫道地圖", "title": "障礙戒體的34種障礙道", "date": "2026/07/10", "sum": "", "url": "https://vocus.cc/article/6a50a3c5fd89780001468d0c", "pin": 0, "step": 0, "access": "公開", "sub": "戒與定"},
+{"id": "6a51efeafd89780001a07883", "sec": "path", "grp": "北傳解脫道地圖", "title": "知錯、認錯，不要把每個錯都壓在心上懲罰自己", "date": "2026/07/11", "sum": "", "url": "https://vocus.cc/article/6a51efeafd89780001a07883", "pin": 0, "step": 0, "access": "公開", "sub": "戒與定"},
+{"id": "6a61a3c6fd89780001f99afc", "sec": "path", "grp": "北傳解脫道地圖", "title": "修定時，應該尋找什麼樣的善知識？", "date": "2026/07/23", "sum": "", "url": "https://vocus.cc/article/6a61a3c6fd89780001f99afc", "pin": 0, "step": 0, "access": "公開", "sub": "戒與定"},
+{"id": "6a4e6a28fd8978000122398e", "sec": "path", "grp": "21 天減輕身見練習", "title": "21天看見「我」：從佛法理解到實際練習", "date": "2026/07/08", "sum": "每天約五分鐘，不需要先學過佛法。", "url": "https://vocus.cc/article/6a4e6a28fd8978000122398e", "pin": 1, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a4dff79fd8978000100bee8", "sec": "path", "grp": "21 天減輕身見練習", "title": "4　當訊息沒有被回", "date": "2026/07/09", "sum": "", "url": "https://vocus.cc/article/6a4dff79fd8978000100bee8", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a4e014efd89780001013b4f", "sec": "path", "grp": "21 天減輕身見練習", "title": "5　當你看到別人比你更受歡迎", "date": "2026/07/10", "sum": "", "url": "https://vocus.cc/article/6a4e014efd89780001013b4f", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a4e01a3fd8978000101583b", "sec": "path", "grp": "21 天減輕身見練習", "title": "6　當你努力了，卻沒有人看見", "date": "2026/07/11", "sum": "", "url": "https://vocus.cc/article/6a4e01a3fd8978000101583b", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a4e0512fd89780001023c41", "sec": "path", "grp": "21 天減輕身見練習", "title": "7　當事情沒有照自己的期待發展", "date": "2026/07/12", "sum": "", "url": "https://vocus.cc/article/6a4e0512fd89780001023c41", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a4e0712fd8978000102db96", "sec": "path", "grp": "21 天減輕身見練習", "title": "8　明明知道道理，卻還是做不到", "date": "2026/07/13", "sum": "", "url": "https://vocus.cc/article/6a4e0712fd8978000102db96", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a4e0880fd8978000103454b", "sec": "path", "grp": "21 天減輕身見練習", "title": "9　當你反覆想起別人的一句話", "date": "2026/07/14", "sum": "", "url": "https://vocus.cc/article/6a4e0880fd8978000103454b", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a4e09c8fd8978000103a4f5", "sec": "path", "grp": "21 天減輕身見練習", "title": "10　當你開始比較自己的人生進度", "date": "2026/07/15", "sum": "", "url": "https://vocus.cc/article/6a4e09c8fd8978000103a4f5", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a4e545afd897800011a11c9", "sec": "path", "grp": "21 天減輕身見練習", "title": "11　當你打遊戲輸了，或被隊友罵", "date": "2026/07/16", "sum": "", "url": "https://vocus.cc/article/6a4e545afd897800011a11c9", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a4e5648fd897800011ace44", "sec": "path", "grp": "21 天減輕身見練習", "title": "12　當你被稱讚時", "date": "2026/07/17", "sum": "", "url": "https://vocus.cc/article/6a4e5648fd897800011ace44", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a4e59e4fd897800011c0d09", "sec": "path", "grp": "21 天減輕身見練習", "title": "13　當你覺得自己正在變得更好", "date": "2026/07/18", "sum": "", "url": "https://vocus.cc/article/6a4e59e4fd897800011c0d09", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a4e5d3bfd897800011d650c", "sec": "path", "grp": "21 天減輕身見練習", "title": "14　當你開始用修行檢查自己", "date": "2026/07/19", "sum": "", "url": "https://vocus.cc/article/6a4e5d3bfd897800011d650c", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a4e5f78fd897800011e4cfc", "sec": "path", "grp": "21 天減輕身見練習", "title": "15　當你把修行變成身份", "date": "2026/07/20", "sum": "", "url": "https://vocus.cc/article/6a4e5f78fd897800011e4cfc", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a4e61d2fd897800011f3665", "sec": "path", "grp": "21 天減輕身見練習", "title": "16　當痛苦變成身份", "date": "2026/07/21", "sum": "", "url": "https://vocus.cc/article/6a4e61d2fd897800011f3665", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a4e6328fd897800011fb33e", "sec": "path", "grp": "21 天減輕身見練習", "title": "17　別人眼中的我", "date": "2026/07/22", "sum": "", "url": "https://vocus.cc/article/6a4e6328fd897800011fb33e", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a4e6491fd89780001203a01", "sec": "path", "grp": "21 天減輕身見練習", "title": "18　故事中的我", "date": "2026/07/23", "sum": "", "url": "https://vocus.cc/article/6a4e6491fd89780001203a01", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a4e659dfd897800012097b7", "sec": "path", "grp": "21 天減輕身見練習", "title": "19　是誰在看？", "date": "2026/07/24", "sum": "", "url": "https://vocus.cc/article/6a4e659dfd897800012097b7", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a4e6677fd8978000120e405", "sec": "path", "grp": "21 天減輕身見練習", "title": "20　道理都懂了，為什麼還是覺得「我在」？", "date": "2026/07/25", "sum": "", "url": "https://vocus.cc/article/6a4e6677fd8978000120e405", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6a4e67f8fd89780001216f22", "sec": "path", "grp": "21 天減輕身見練習", "title": "21　練習結束的地方，就是練習開始的地方", "date": "2026/07/26", "sum": "", "url": "https://vocus.cc/article/6a4e67f8fd89780001216f22", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6b163130fd89780001cc1abb", "sec": "start", "grp": "佛學小知識", "title": "三皈依，我們究竟在皈依什麼？", "date": "2026/12/10", "sum": "", "url": "https://vocus.cc/article/6b163130fd89780001cc1abb", "pin": 1, "step": 0, "access": "公開", "sub": ""},
+{"id": "6b1ff406fd897800011d92e6", "sec": "start", "grp": "佛學小知識", "title": "佛陀禁止吃哪些肉？", "date": "2026/12/14", "sum": "", "url": "https://vocus.cc/article/6b1ff406fd897800011d92e6", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6b1665fdfd89780001d9790a", "sec": "start", "grp": "佛學小知識", "title": "講佛法，要有趣還是要莊嚴？", "date": "2026/12/07", "sum": "", "url": "https://vocus.cc/article/6b1665fdfd89780001d9790a", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6af94ef5fd897800011781e8", "sec": "start", "grp": "佛學小知識", "title": "《法句經》的啟示：比起宣稱身份，更該看重什麼？", "date": "2026/11/15", "sum": "", "url": "https://vocus.cc/article/6af94ef5fd897800011781e8", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6af2f8eafd89780001a74f10", "sec": "start", "grp": "佛學小知識", "title": "擺脫「我就是爛」的負面標籤", "date": "2026/11/10", "sum": "", "url": "https://vocus.cc/article/6af2f8eafd89780001a74f10", "pin": 0, "step": 0, "access": "公開", "sub": ""},
+{"id": "6b2693aefd89780001a1452c", "sec": "start", "grp": "小遊戲與票選", "title": "與一比丘", "date": "2026/12/20", "sum": "扮演一位沒有留下名字的比丘，陪佛陀走最後一程。", "url": "https://vocus.cc/article/6b2693aefd89780001a1452c", "pin": 1, "step": 0, "access": "公開", "sub": "遊戲與測驗"},
+{"id": "6b1e1074fd897800018aa2a4", "sec": "start", "grp": "小遊戲與票選", "title": "聞佛出世：三世尋佛之旅", "date": "2026/12/13", "sum": "", "url": "https://vocus.cc/article/6b1e1074fd897800018aa2a4", "pin": 0, "step": 0, "access": "公開", "sub": "遊戲與測驗"},
+{"id": "6af95daafd897800011aba49", "sec": "start", "grp": "小遊戲與票選", "title": "佛陀走後", "date": "2026/11/15", "sum": "", "url": "https://vocus.cc/article/6af95daafd897800011aba49", "pin": 0, "step": 0, "access": "公開", "sub": "遊戲與測驗"},
+{"id": "6af5c495fd897800016c624f", "sec": "start", "grp": "小遊戲與票選", "title": "如果你活在部派時期，哪一個部派會是你的同伴？", "date": "2026/11/12", "sum": "", "url": "https://vocus.cc/article/6af5c495fd897800016c624f", "pin": 0, "step": 0, "access": "公開", "sub": "遊戲與測驗"},
+{"id": "6aef2f58fd89780001fd3ac2", "sec": "start", "grp": "小遊戲與票選", "title": "穿越回兩千五百年前：測驗你的古代心靈導師", "date": "2026/11/07", "sum": "", "url": "https://vocus.cc/article/6aef2f58fd89780001fd3ac2", "pin": 0, "step": 0, "access": "公開", "sub": "遊戲與測驗"},
+{"id": "6b152462fd89780001939e68", "sec": "start", "grp": "小遊戲與票選", "title": "譯事三難：今天，換你當譯經人！", "date": "2026/12/06", "sum": "", "url": "https://vocus.cc/article/6b152462fd89780001939e68", "pin": 0, "step": 0, "access": "公開", "sub": "換你當譯經人"},
+{"id": "6b085f7afd89780001fda326", "sec": "start", "grp": "小遊戲與票選", "title": "翻譯投票：Mahāmaudgalyāyana", "date": "2026/11/27", "sum": "", "url": "https://vocus.cc/article/6b085f7afd89780001fda326", "pin": 0, "step": 0, "access": "公開", "sub": "換你當譯經人"},
+{"id": "6b07f8e5fd89780001d6f9d3", "sec": "start", "grp": "小遊戲與票選", "title": "翻譯投票：Mahākauṣṭhila", "date": "2026/11/26", "sum": "", "url": "https://vocus.cc/article/6b07f8e5fd89780001d6f9d3", "pin": 0, "step": 0, "access": "公開", "sub": "換你當譯經人"},
+{"id": "697713a2fd89780001883e8a", "sec": "start", "grp": "小遊戲與票選", "title": "舍利子的命名投票", "date": "2026/01/26", "sum": "", "url": "https://vocus.cc/article/697713a2fd89780001883e8a", "pin": 0, "step": 0, "access": "公開", "sub": "換你當譯經人"},
+{"id": "6ac7616dfd89780001fa8ea0", "sec": "start", "grp": "小遊戲與票選", "title": "在樹下，有三位修行者談起生死輪迴", "date": "2026/10/08", "sum": "", "url": "https://vocus.cc/article/6ac7616dfd89780001fa8ea0", "pin": 0, "step": 0, "access": "公開", "sub": "想一想，投個票"},
+{"id": "6ab377ccfd89780001fe4c78", "sec": "start", "grp": "小遊戲與票選", "title": "解脫的人，看世界任何事物都一樣嗎？", "date": "2026/09/23", "sum": "", "url": "https://vocus.cc/article/6ab377ccfd89780001fe4c78", "pin": 0, "step": 0, "access": "公開", "sub": "想一想，投個票"},
+{"id": "6a6437e0fd8978000106113b", "sec": "start", "grp": "小遊戲與票選", "title": "充滿煩惱的凡夫，如何走向解脫，乃至成佛？", "date": "2026/07/25", "sum": "", "url": "https://vocus.cc/article/6a6437e0fd8978000106113b", "pin": 0, "step": 0, "access": "公開", "sub": "想一想，投個票"},
+{"id": "6975d3d3fd8978000135fd2a", "sec": "start", "grp": "小遊戲與票選", "title": "三種大悲咒版本的投票活動", "date": "2026/01/25", "sum": "", "url": "https://vocus.cc/article/6975d3d3fd8978000135fd2a", "pin": 0, "step": 0, "access": "公開", "sub": "想一想，投個票"}];
+const saved={},desk=false;
+const all=()=>[...Object.values(saved).filter(x=>!A.some(a=>a.id===x.id)).sort((a,b)=>(b.at||0)-(a.at||0)),...A.map(a=>saved[a.id]||a)];
+const of=s=>all().filter(a=>a.sec===s),secOf=k=>S.find(s=>s[0]===k)||S[0];
+const ok=u=>/^https:\/\//.test(u||'');
+const to=a=>!a.body&&ok(a.url)?a.url:'#a-'+a.id;
+const li=a=>`<li><a href="${esc(to(a))}"><h3>${esc(a.title)}</h3>${a.sum?`<p>${esc(a.sum)}</p>`:''}<span class="tag">${esc(a.date)}${a.access==='付費'?'　付費':''}</span></a>${desk?`<button data-e="${esc(a.id)}">編輯</button>`:''}</li>`;
+const by=i=>all().find(x=>x.id===i),strip=t=>t.replace(/^\d+　/,'');
+const inR=r=>all().filter(a=>a.sec===r[2]&&a.grp===r[1]),inB=b=>all().filter(a=>a.sub===b[1]);
+const groups=x=>{const m=new Map;for(const a of x){const g=a.sub||'全部文章';m.has(g)||m.set(g,[]);m.get(g).push(a)}return[...m].map(([g,l])=>`<div class="grp"><div><h2>${esc(g)}</h2><span class="tag">${l.length} 篇</span></div><ul class="list">${l.map(li).join('')}</ul></div>`).join('')};
+const row=b=>`<a href="#u-${b[0]}"><h3>${b[1]}</h3><span class="d">${b[2]}</span><span class="tag n">${b[3]}・${inB(b).length} 篇</span></a>`;
+const first=k=>{const r=R.find(r=>r[0]===k),p=r&&Object.values(saved).filter(a=>a.pin&&a.at&&a.sec===r[2]&&a.grp===r[1]).sort((a,b)=>b.at-a.at)[0],f=F[k]||[];return p?[[p.id,'置頂',p.sum||''],...f.filter(x=>x[0]!==p.id)].slice(0,4):f};
+const path=k=>first(k).map(([i,l,w],n)=>{const a=by(i);return a?`<li><a href="${esc(to(a))}"><b>${n+1}</b><div><span>${l}</span><h3>${a.sub==='金剛經'&&k!=='jingang'?'金剛經：':''}${esc(strip(a.title))}</h3><span>${esc(w)}</span></div></a></li>`:''}).join('');
+const card=r=>{const x=inR(r),f=by(first(r[0])[0]?.[0])||x[0];return`<a href="#b-${r[0]}"><h3>${r[1]}</h3><p>${r[3]}</p><span class="f">${f?`<i>先看</i>${esc(strip(f.title))}`:`${x.length} 篇`}</span></a>`};
+const list=()=>{const q=$('q').value.trim().toLowerCase();$('allist').innerHTML=S.map(s=>{const r=of(s[0]).filter(a=>!q||[a.title,a.sum,a.grp,a.sub,a.body,s[1]].join(' ').toLowerCase().includes(q));return r.length?`<div class="grp" style="margin:40px 0 0"><h2>${s[1]}</h2><ul class="list">${r.map(li).join('')}</ul></div>`:''}).join('')||'<p style="margin-top:28px">沒有找到相符的文章，換個關鍵字試試。</p>'};
+const body=t=>{const b=$('abody');b.replaceChildren();for(const x of (t||'').split(/\n\s*\n/)){const s=x.trim();if(!s)continue;const e=document.createElement(s.startsWith('## ')?'h2':s.startsWith('> ')?'blockquote':'p');e.textContent=s.replace(/^(## |> )/,'').replace(/\n> /g,'\n');e.style.whiteSpace='pre-line';b.append(e)}};
+const show=top=>{
+ const h=location.hash.slice(1)||'home',k=h.slice(2);let v=h,a,r,u;
+ if(h.startsWith('s-')&&S.some(s=>s[0]===k))v='sec';else if(h.startsWith('b-')&&(r=R.find(b=>b[0]===k)))v='sec';else if(h.startsWith('u-')&&(u=B.find(b=>b[0]===k)))v='sec';else if(h.startsWith('a-')){a=all().find(x=>x.id===k);v=a?'art':'all'}else if(!$('v-'+h))v='home';
+ for(const e of document.querySelectorAll('[id^="v-"]'))e.hidden=e.id!=='v-'+v;
+ const cur=u?'s-read':r?'s-'+r[2]:v==='art'?'s-'+a.sec:h;for(const e of document.querySelectorAll('nav a'))e.hash==='#'+cur?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current');
+ if(v==='home'){const x=all().filter(a=>a.date).sort((a,b)=>b.date.localeCompare(a.date)||(b.at||0)-(a.at||0)).slice(0,6);
+  $('latest').innerHTML=x.map(a=>li({...a,title:(a.sub==='金剛經'?'金剛經 ':'')+a.title,date:a.date+'　'+(a.grp||secOf(a.sec)[1])})).join('');
+  $('doors').innerHTML=S.map(s=>`<a href="#s-${s[0]}"><span class="q">${s[2]}</span><h2>${s[1]}</h2><p>${s[3]}</p><span class="s">${R.filter(r=>r[2]===s[0]).map(r=>r[1]).join('　／　')}</span></a>`).join('')}
+ if(v==='all')list();
+ if(v==='sec'){const s=secOf(u?'read':r?r[2]:k),top1=!u&&!r,f=path(k);
+  $('sup').hidden=top1;$('sup').textContent=u?s[1]+'　／　依經典':s[1];$('sup').href='#s-'+s[0];$('sname').textContent=u?u[1]:r?r[1]:s[1];$('sintro').textContent=u?u[2]:s&&r?r[3]:s[3];
+  $('sfirstw').hidden=!f;$('sfirst').innerHTML=f;
+  const names=R.filter(r=>r[2]===s[0]),rest=top1?of(s[0]).filter(a=>!names.some(r=>r[1]===a.grp)):[];
+  $('sbooksw').hidden=!top1;$('hbooksw').hidden=!(top1&&s[0]==='read');$('hbooks').innerHTML=B.map(row).join('');$('sbooks').innerHTML=top1?names.map(card).join(''):'';
+  const x=u?inB(u).map(a=>({...a,sub:a.grp})):r?inR(r):rest.map(a=>({...a,sub:a.grp||'最新文章'}));
+  $('sbody').hidden=!x.length;$('sgroups').innerHTML=groups(x)}
+ if(v==='art'){const s=secOf(a.sec),r=of(a.sec).filter(x=>x.grp===a.grp&&x.sub===a.sub&&x.body),n=r[r.findIndex(x=>x.id===a.id)+1];
+  $('asec').textContent=[s[1],a.grp,a.sub].filter(Boolean).join('　／　');{const q=R.find(r=>r[1]===a.grp&&r[2]===a.sec);$('asec').href=q?'#b-'+q[0]:'#s-'+s[0]};$('atitle').textContent=a.title;$('asum').textContent=a.sum||a.date||'';body(a.body);
+  $('aurl').hidden=!ok(a.url);if(ok(a.url))$('aurl').href=a.url;
+  $('anext').hidden=!n;if(n){$('anext').textContent='下一篇：'+n.title;$('anext').href='#a-'+n.id}}
+ if(top)scrollTo(0,0)};
+$('q').oninput=list;
+addEventListener('hashchange',()=>show(true));show();
+fetch('texts.json').then(r=>r.json()).then(t=>{for(const a of A)if(t[a.id])a.body=t[a.id];show()}).catch(()=>{});
+}
+</script>
+
+</body>
+</html>
