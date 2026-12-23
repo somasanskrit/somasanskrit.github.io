@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>寫信給 Soma｜月下譯經人</title>
+<meta name="description" content="發現錯誤、讀了有疑問，或想談合作，都可以寫信給月下譯經人 Soma。"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://somasanskrit.github.io/contact/"><meta property="og:title" content="寫信給 Soma"><meta property="og:description" content="發現錯誤、讀了有疑問，或想談合作，都可以寫信給月下譯經人 Soma。"><meta property="og:url" content="https://somasanskrit.github.io/contact/"><meta property="og:site_name" content="月下譯經人"><meta property="og:image" content="https://somasanskrit.github.io/og/contact.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Tiro+Devanagari+Sanskrit&display=swap"><link rel="stylesheet" href="/style.css?v=576ce844"></head>
+<body>
+<header><div><a class="name" href="/">月下譯經人</a><nav aria-label="四大分類"><a href="/start/"><u>入門</u><i>從這裡開始</i></a><a href="/read/"><u>讀經</u><i>跟著譯經人讀經</i></a><a href="/think/"><u>辨讀</u><i>辨讀佛法</i></a><a href="/path/"><u>修行</u><i>走在修行路上</i></a></nav><span class="ab"><a href="/search/"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>搜尋</a><a href="/about/">關於</a></span></div></header>
+<main><section class="band kon top"><div class="in"><h1>寫信給 Soma</h1><p class="soft" style="margin-top:10px;font-size:17px">發現錯誤、讀了有疑問，或想談合作，都可以寫在這裡。</p></div></section>
+<section class="band"><div class="in"><form class="cf" id="cf" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSdUKBlApzM1jqED7e4Xr5US2p_7yGcyoksxTczNdtn7lwIumw/formResponse" target="_blank">
+<p style="margin-bottom:26px">每封我都會看，但不一定能一一回覆，也可能會慢一點。</p>
+<div class="f"><label class="l" for="cn">怎麼稱呼你</label><input type="text" id="cn" name="entry.1654778924" autocomplete="name" maxlength="80" required></div>
+<div class="f"><label class="l" for="ce">Email</label><input type="email" id="ce" name="entry.760328634" autocomplete="email" maxlength="200" required><small>會回信到這裡，請確認沒有打錯。</small></div>
+<fieldset id="ck"><legend>想說的是</legend><label class="c"><input type="checkbox" name="entry.1467987664" value="指出錯誤">指出錯誤</label><label class="c"><input type="checkbox" name="entry.1467987664" value="問問題">問問題</label><label class="c"><input type="checkbox" name="entry.1467987664" value="合作或授權">合作或授權</label><label class="c"><input type="checkbox" name="entry.1467987664" value="__other_option__">其他</label></fieldset>
+<input type="hidden" name="entry.1467987664.other_option_response" value="其他" id="co" disabled>
+<div class="f"><label class="l" for="cb">內容</label><textarea id="cb" name="entry.1455714481" maxlength="5000" required></textarea><small>如果是指出錯誤，請附上文章名稱或網址，我比較好找。</small></div>
+<div class="f"><label class="c"><input type="checkbox" name="entry.493687402" value="好！">網站搬家或有重大更新時，通知我</label></div>
+<div class="hp" aria-hidden="true"><label>請留空<input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn on" id="cs">送出</button><p class="msg" id="cm" role="alert" hidden></p>
+<small style="margin-top:22px">資料會存在我的 Google 表單，只用來回覆你，以及你勾選的通知。也可以直接寄信到 <a href="mailto:soma.candraprabha@gmail.com">soma.candraprabha@gmail.com</a>。</small></form>
+<div class="cdone" id="cd" tabindex="-1" hidden><h2>送出了，謝謝你</h2><p>我會看到你的來信。如果過了很久都沒有消息，可以直接寄到 <a href="mailto:soma.candraprabha@gmail.com">soma.candraprabha@gmail.com</a>。</p><a class="more" href="/">回首頁</a></div></div></section><script>(()=>{const $=i=>document.getElementById(i),f=$('cf'),m=$('cm'),b=$('cs'),k=[...$('ck').querySelectorAll('input')];
+f.addEventListener('change',()=>{$('co').disabled=!k[3].checked;k[0].setCustomValidity('')});
+const say=t=>{m.textContent=t;m.hidden=!t};
+f.addEventListener('submit',async e=>{e.preventDefault();say('');if(!k.some(x=>x.checked)){say('請在「想說的是」至少選一項。');k[0].focus();return}
+for(const i of['cn','cb'])if(!$(i).value.trim()){say('稱呼和內容都要寫喔。');$(i).focus();return}
+if($('hp').value)return;$('co').disabled=!k[3].checked;b.disabled=true;b.textContent='送出中';
+try{await fetch(f.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))});f.hidden=true;$('cd').hidden=false;$('cd').focus();scrollTo(0,0)}
+catch(_){say('沒有送出去，可能是網路的問題。你寫的內容還在，可以再按一次，或直接寄到 soma.candraprabha@gmail.com。');b.disabled=false;b.textContent='送出'}})})()</script></main>
+<footer class="band kon" style="padding-block:26px;font-size:15px"><div class="in" style="display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center"><span>月下譯經人　Soma</span><a class="more" href="/all/">全部文章</a><a class="more" href="/contact/">寫信給 Soma</a><a class="more" href="https://portaly.cc/soma_sanskrit/support">贊助支持</a><a class="more" href="https://www.threads.com/@soma_sanskrit">Threads</a><a class="more" href="https://vocus.cc/salon/695a25fbfd8978000147fecf">方格子</a></div></footer>
+</body></html>
