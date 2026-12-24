@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>經卷未譯之時</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one reading column; each era is a sheet of paper on a desk, with seal-red accents for the era tag and the picked choice. Light theme by choice: ink on xuan paper. */
+:root{
+  --night:#f3ede1;
+  --stone:#fbf8f1;
+  --stone2:#f1ead9;
+  --text:#2b2620;
+  --muted:#6d6457;
+  --saffron:#9c2f24;
+  --robe:#3f5a6b;
+  --line:#ddd3c0;
+  --display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--night);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:32px 18px 64px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.35}
+h1{font-size:1.9rem;font-weight:900;color:var(--saffron)}
+.sub{color:var(--muted);margin:8px 0 0}
+.intro{margin:18px 0 26px;padding:14px 16px;border-left:3px solid var(--robe);background:var(--stone);border-radius:0 8px 8px 0;font-size:.95rem}
+.intro p{margin:0}
+.dots{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.dot{width:26px;height:6px;border-radius:3px;background:var(--line)}
+.dot.on{background:var(--saffron)}
+.scene{background:var(--stone);border:1px solid var(--line);border-radius:12px;padding:20px 18px;display:grid;gap:14px;margin-bottom:18px}
+.scene.seed{border-style:dashed;background:transparent}
+.scene.seed h2{font-size:1.2rem}
+.era{font-size:.8rem;letter-spacing:.08em;color:var(--saffron);font-weight:700}
+.scene h2{font-size:1.45rem}
+.narr{font-family:var(--display);font-size:1.02rem;display:grid;gap:10px}
+.narr p{margin:0}
+.choices{display:grid;gap:10px}
+.choice{font:inherit;text-align:left;color:var(--text);background:var(--stone2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;line-height:1.7}
+.choice:hover:not(:disabled){border-color:var(--saffron)}
+.choice:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+.choice.picked{border-color:var(--saffron);background:#f6e3dc}
+.choice:disabled:not(.picked){opacity:.45;cursor:default}
+.after{display:grid;gap:12px}
+.you{font-family:var(--display);border-left:3px solid var(--saffron);padding:2px 0 2px 12px}
+.hist{background:var(--night);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:6px;font-size:.93rem}
+.hist b{color:var(--saffron)}
+.hist p{margin:0}
+.src{font-size:.8rem;color:var(--muted)}
+.next{font:inherit;font-weight:700;justify-self:start;background:var(--saffron);color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
+.next:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.ending{border:2px solid var(--saffron)}
+.ending .big{font-family:var(--display);font-size:1.8rem;font-weight:900;color:var(--saffron);line-height:1.3}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:5.5em 1fr 1.6em;gap:8px;align-items:center;font-size:.9rem;font-variant-numeric:tabular-nums}
+.track{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.fill{height:100%;background:var(--muted);border-radius:5px}
+.bar.top .fill{background:var(--saffron)} .bar.top span:first-child{color:var(--saffron);font-weight:700}
+.keys{margin:6px 0 0;padding-left:1.2em;display:grid;gap:6px;font-size:.95rem}
+.ending h3{margin-top:10px;color:var(--saffron)}
+.ending .label{font-size:.8rem;letter-spacing:.08em;color:var(--muted)}
+.recap{display:grid;gap:10px;font-size:.92rem}
+.recap div{border-top:1px solid var(--line);padding-top:8px}
+.recap p{margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.ghost{font:inherit;font-weight:700;background:transparent;color:var(--saffron);border:1px solid var(--saffron);border-radius:8px;padding:9px 16px;cursor:pointer}
+.muted{color:var(--muted)}
+.foot{margin-top:28px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
+.foot p{margin:0}
+
+.role{margin:-6px 0 0;font-size:.85rem;color:var(--robe);font-weight:700}
+.sutra{border:1px dashed var(--robe);border-radius:10px;padding:12px 14px;display:grid;gap:6px;font-size:.93rem;background:var(--stone2)}
+.sutra b{color:var(--robe)}
+.sutra p{margin:0}
+.ending .tag{margin:-4px 0 0;font-family:var(--display);font-size:1.15rem;color:var(--robe);font-weight:600}
+.bar{grid-template-columns:5em 1fr 2em}
+.cover{min-height:calc(100vh - 96px);min-height:calc(100svh - 96px);display:grid;align-content:center;justify-items:center;text-align:center;gap:18px;padding:24px 0}
+.cover .eyebrow{font-size:.82rem;letter-spacing:.12em;color:var(--muted)}
+.cover h1{font-size:2.5rem;letter-spacing:.06em;line-height:1.25}
+.cover .tagline{font-family:var(--display);font-size:1.12rem;color:var(--robe);font-weight:600;margin:-6px 0 0}
+.cover .rule{width:48px;height:2px;background:var(--saffron);border:0;margin:4px 0}
+.cover .prose{font-family:var(--display);font-size:1.02rem;display:grid;gap:12px;max-width:30em}
+.cover .prose p{margin:0}
+.cover .you-line{font-weight:600;color:var(--text)}
+.cover .you-line b{color:var(--saffron);font-size:1.15rem}
+.cover .start{font:inherit;font-family:var(--display);font-weight:700;font-size:1.1rem;letter-spacing:.1em;background:var(--saffron);color:#fff;border:0;border-radius:999px;padding:12px 34px;cursor:pointer;margin-top:6px}
+.cover .start:hover{filter:brightness(1.08)}
+.cover .start:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.cover .tags{font-size:.82rem;color:var(--muted);letter-spacing:.04em;margin:0}
+@media (max-width:420px){.cover h1{font-size:2.1rem}}
+[hidden]{display:none !important}
+.cover .atlaslink{font:inherit;font-size:.9rem;background:none;border:0;color:var(--saffron);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}
+#atlas{position:fixed;inset:0;z-index:20;background:var(--night);overflow-y:auto}
+#atlas .wrap{padding-bottom:60px}
+.ahead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ahead h1{font-size:1.8rem}
+.ahead .sub{color:var(--muted);margin:6px 0 0;font-size:.95rem}
+.atabs{display:flex;gap:8px;margin:16px 0 4px;flex-wrap:wrap}
+.atabs button{font:inherit;font-size:.92rem;font-weight:700;background:var(--stone);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.atabs button[aria-selected="true"]{background:var(--saffron);color:#fff;border-color:var(--saffron)}
+.entry{background:var(--stone);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px}
+.entry.mine{border:2px solid var(--saffron)}
+.entry summary{cursor:pointer;list-style:none;display:grid;gap:2px}
+.entry summary::-webkit-details-marker{display:none}
+.entry summary b{font-family:var(--display);font-size:1.25rem;color:var(--saffron)}
+.entry summary .etitle{font-family:var(--display);color:var(--robe);font-weight:600}
+.entry summary .more{font-size:.82rem;color:var(--saffron);font-weight:700}
+.entry summary .minetag{font-size:.8rem;color:var(--saffron);font-weight:700}
+.entry[open] summary .more{display:none}
+.entry .body{display:grid;gap:6px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px;font-size:.95rem}
+.entry .body p{margin:0}
+.entry .body h4{margin:6px 0 0;font-size:.92rem;color:var(--saffron)}
+.entry .quote{font-family:var(--display);border-left:3px solid var(--robe);padding:2px 0 2px 12px}
+.anote{margin-top:22px;font-size:.92rem;background:var(--stone2);border-radius:10px;padding:12px 14px}
+.anote p{margin:0}
+.words{display:grid;gap:10px;margin-top:10px}
+.word{background:var(--stone);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:grid;gap:4px}
+.word .skt{font-size:.85rem;color:var(--muted)}
+.word .skt b{font-family:var(--display);font-size:1rem;color:var(--text);font-style:italic}
+.word .chain{font-family:var(--display);font-size:1.05rem;line-height:1.9}
+.word .chain span{white-space:nowrap}
+.word .chain small{font-family:var(--body);font-size:.75rem;color:var(--muted)}
+.word .chain i{font-style:normal;color:var(--saffron);margin:0 4px}
+.word .wnote{font-size:.85rem;color:var(--muted);margin:0}
+.ending .words .word{background:var(--night)}
+.act-card{text-align:center;padding:34px 8px 20px;display:grid;gap:8px;justify-items:center}
+.act-card h2{font-size:2.1rem;color:var(--saffron);letter-spacing:.35em;padding-left:.35em}
+.act-card>p{margin:0;font-family:var(--display);max-width:28em;color:var(--text)}
+.act-card .mid{margin-top:12px;background:var(--stone);border:1px dashed var(--saffron);border-radius:12px;padding:14px 16px;text-align:left;font-size:.95rem;max-width:32em;display:grid;gap:6px}
+.act-card .mid p{margin:0}
+.act-card .mid b{color:var(--saffron);font-family:var(--display);font-size:1.15rem}
+.hist details summary{cursor:pointer;color:var(--saffron);font-weight:700;font-size:.9rem;margin-top:4px}
+.hist details[open]{display:grid;gap:8px}
+.hist details>p{margin:8px 0 0}
+.share{border:2px solid var(--saffron);background:var(--stone);border-radius:14px;padding:22px 18px;display:grid;gap:10px;justify-items:center;text-align:center}
+.share .seal{width:58px;height:58px;background:var(--saffron);color:#fff;border-radius:6px;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:1.15rem;line-height:1.05;writing-mode:vertical-rl;letter-spacing:.05em;transform:rotate(-4deg)}
+.share .motto{font-family:var(--display);margin:0;color:var(--text)}
+.share .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;width:100%;text-align:left}
+.share .pair div{background:var(--stone2);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+.share .pair small{font-size:.78rem;color:var(--muted)}
+.share .pair b{font-family:var(--display);color:var(--saffron);font-size:1.1rem}
+.share .pair p{margin:0;font-size:.88rem}
+.share .lament{margin:4px 0 0;font-family:var(--display);font-size:1.02rem;color:var(--robe);max-width:26em;display:grid;gap:2px}
+.share .lament small{font-family:var(--body);font-size:.75rem;color:var(--muted)}
+.share .credit{margin:4px 0 0;font-size:.78rem;color:var(--muted);letter-spacing:.06em}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="cover" id="cover">
+    <p class="eyebrow">月下譯經人 Soma・佛教歷史互動企劃</p>
+    <h1>經卷未譯之時</h1>
+    <p class="tagline">一場橫跨八百年的譯經之旅</p>
+    <hr class="rule">
+    <div class="prose">
+      <p>在我們熟悉的佛經成為今日的模樣以前，曾有人坐在經卷前，為一個字、一句話反覆思索。</p>
+      <p>我們今天習以為常的佛教詞彙，也曾經是古代譯經師面對的難題。</p>
+      <p>從東漢的洛陽，到北宋的汴京，讓我們重新走進十七個依真實史料改寫的歷史場景。</p>
+      <p class="you-line">只是這一次，經卷會放在你的面前。<br><b>落筆的人，是你。</b></p>
+    </div>
+    <button type="button" class="start" id="start">步入譯場</button>
+    <p class="tags">十七幕歷史場景 · 佛典翻譯 · 譯經人風格探索</p>
+    <button type="button" class="atlaslink" id="openAtlas">認識七種譯經人</button>
+  </section>
+  <div id="game" hidden>
+  <div class="dots" id="dots" aria-label="進度"></div>
+  <main id="story"></main>
+  <section class="foot">
+    <p>主要依據：《出三藏記集》；《高僧傳》；《續高僧傳》；《宋高僧傳》；《大慈恩寺三藏法師傳》；《大唐西域記》；《南海寄歸內法傳》；《佛祖統紀》；《翻譯名義集》；《楞伽師資記》；道安、僧叡、彥琮諸序論；敦煌寫本 S.2464、S.5475、S.512、P.2012。經名後的編號為《大正藏》經號。</p>
+    <p>故事中的對話依史傳文意改寫，細節有所簡化；部分譯者的歸屬與年代，學界仍有不同看法，已在各幕的「歷史上」中說明。</p>
+  </section>
+  </div>
+</div>
+<script>
+const SCENES = {
+ shigao:{era:"東漢・約西元 150 年・洛陽", role:"筆受", title:"三個沒有中文的詞",
+  text:["一位從安息國來的僧人，名叫安世高。據說他原本是王子，讓出王位出家，一路走到了洛陽。",
+        "他到洛陽不久就學會了漢語，一句一句講出經的意思，你負責寫成漢字。今天這部經，講的是佛陀分析人的三種方式：skandha（原意是「堆」，把身心分成幾大堆來看）、dhātu（原意是「類別」，把身心和外境分成十八類）、āyatana（原意是「門戶」，眼耳鼻舌身意，和它們接觸的對象）。",
+        "漢語裡從來沒有這些概念。他問你：要用哪些字？"],
+  choices:[
+   {t:"用現成的漢字：「陰」、「持」、「入」。意思不完全對，但讀者至少認得這些字。", e:{SHIGAO:3.15}, you:"你寫下「陰持入」三個字。經名就這樣定了。"},
+   {t:"照原音寫下來，再另外解釋意思。用錯了漢字，以後就很難改了。", e:{XUANZANG:1.05, BUKONG:1.3}, you:"你寫下三串奇怪的音。洛陽的讀者皺起了眉頭。"},
+   {t:"用讀者一看就懂的詞，例如「聚」、「類」、「處」，意思到了就好。", e:{ROSHI:1.2, ZHIQIAN:0.6}, you:"你選了幾個平常的字。讀起來順，但你隱約覺得少了什麼。"},
+   {t:"先別急著定。把這幾個詞在經中出現的地方全部找出來，比對過再決定。", e:{DAOAN:1.45, YIJING:0.5}, you:"安世高笑了笑，讓你慢慢比對。那天的經，一句也沒有譯完。"}],
+  hist:"安世高約在西元 148 年到洛陽，是最早有名可考的佛經漢譯者之一。他把 skandha 譯為「陰」，dhātu 譯為「持」，āyatana 譯為「入」。後來鳩摩羅什多用「陰、入、界」，到玄奘才改為「蘊、處、界」，我們今天說的「五蘊」才固定下來。僧祐評他的譯文「辯而不華，質而不野」。",
+  sutra:"《陰持入經》（T603）：安世高譯。最早系統介紹蘊、處、界的漢譯經典之一，今天很少人讀，卻是研究佛教詞彙怎麼誕生的重要文獻。",
+  src:"《出三藏記集》卷 13〈安世高傳〉"},
+
+ chen:{era:"東漢・西元 179 年・洛陽", role:"筆受", title:"事物本來的樣子",
+  text:["月支來的僧人支婁迦讖，正在譯一部從未在中國出現過的經：講「般若波羅蜜」的經。",
+        "經裡反覆出現一個詞 tathatā，意思大約是「事物本來如此的樣子」。",
+        "你想起洛陽的士人與宮中都崇奉黃老，喜歡談《老子》裡的「道」與「無」。"],
+  choices:[
+   {t:"用「本無」。士人一聽就有感覺，經才讀得進去。", e:{ZHIQIAN:1.8, SHIGAO:0.8}, you:"「本無」兩個字一寫下，旁邊的士人眼睛都亮了。"},
+   {t:"不要借用道家的詞，那會讓人以為佛法就是黃老之學。直接照音寫。", e:{BUKONG:1.3, XUANZANG:0.5}, you:"你寫下一串音。它乾淨，也陌生。"},
+   {t:"造一個新詞，例如「如」：簡單，又不帶任何舊的包袱。", e:{XUANZANG:1.55}, you:"一個「如」字。讀的人得停下來想，它到底是什麼意思。"},
+   {t:"譯成大白話：「本來的樣子」。讓不懂黃老的人也能懂。", e:{ROSHI:1.2}, you:"你寫下一句白話。字面上誰都懂，但好像也太輕了。"}],
+  hist:"支婁迦讖在 179 年譯出《道行般若經》，是般若經最早的漢譯。他保留大量音譯，像「般若波羅蜜」、「須菩提」，卻用了帶有道家色彩的「本無」來譯 tathatā，經中甚至有一品就叫〈本無品〉。這種借用中國思想詞彙的做法，到魏晉時演變成「格義」；後來的譯者改用「如」與「真如」。",
+  sutra:"《道行般若經》（T224）：現存最早的般若經漢譯，比鳩摩羅什的《小品般若》早兩百多年，今天多半只有研究者在讀。",
+  src:"《出三藏記集》卷 13〈支讖傳〉；《道行般若經》〈本無品〉"},
+
+ zhiqian:{era:"三國・吳・約西元 230 年・建業", role:"潤文", title:"秋露子",
+  text:["支謙生在中國，祖上是月支人，據說通曉六國語言，孫權請他輔導太子。",
+        "他正在把支讖那部艱澀的般若經重新改寫。他說：「舍利弗」、「須菩提」這些名字，江南的讀書人讀不下去。",
+        "他已經想好了：舍利弗改成「秋露子」，須菩提改成「善業」，般若波羅蜜改成「明度無極」。他問你：好不好？"],
+  choices:[
+   {t:"好。經要寫成讀書人願意讀的文章，佛法才走得進江南。", e:{ZHIQIAN:2.35}, you:"「秋露子」，你在紙上念了一遍。像一首詩。"},
+   {t:"不好。名字就是名字，譯了意思，反而沒人知道是誰。", e:{XUANZANG:1.05, SHIGAO:0.8}, you:"支謙聽了你的話，沉默了一會兒，還是寫下了秋露子。"},
+   {t:"第一次出現時兩個並列，加一個小注，之後統一用一種。", e:{YIJING:1.5, DAOAN:0.5}, you:"你在旁邊寫了一行小字。讀者不必猜，也不必背。"},
+   {t:"看讀者是誰。給文人的本子可以這樣改，但要另外留一本照舊譯的。", e:{DAOAN:0.95, ROSHI:0.4}, you:"從此你的書架上，同一部經有了兩個本子。"}],
+  hist:"支謙在吳地改譯《道行般若經》，成為《大明度經》，大量把音譯改為意譯：舍利弗是「秋露子」，須菩提是「善業」。僧祐說他的譯文「辭旨文雅」；道安卻批評這類為了文采而改動原本的做法：「巧則巧矣，懼竅成而混沌終矣」。這些名字最後都沒有流傳下來。不過，現代學者也指出，《大明度經》第一品的譯者可能不是支謙，而支謙的譯經也不是每一部都這樣典雅。",
+  sutra:"《大明度經》（T225）：支謙對《道行般若》的改譯，文字典雅，卻幾乎被後世遺忘。讀它，可以看到一部印度經典第一次被認真「寫成中文」的樣子。",
+  src:"《出三藏記集》卷 13〈支謙傳〉；道安〈合放光光讚略解序〉"},
+
+ daoan:{era:"前秦・西元 383 年・長安", role:"筆受", title:"重複了四次的段落",
+  text:["長安。道安法師的譯場裡，一位罽賓來的僧人背誦出一部論書，另一位僧人口譯成漢語，由你寫下來。",
+        "論中有一段話，前後原封不動地重複了好幾次。有人說：中國讀者會覺得囉嗦，刪了吧。請出這部論的秘書郎趙政卻說：從前譯經的人，總嫌胡文太質樸，改成時下的文風；這種做法，我不贊成。",
+        "道安轉頭問你的意見。"],
+  choices:[
+   {t:"照錄，一字不刪。我們不是作者，沒有資格替原本決定哪裡多餘。", e:{DAOAN:1.45, SHIGAO:0.8}, you:"你一字一字地寫，重複的段落也寫了第二遍、第三遍。"},
+   {t:"刪去重複，只留一次。讀者讀得下去，經才有用。", e:{ROSHI:0.8, ZHIQIAN:1.2}, you:"你劃掉了重複的地方。卷子薄了一半，趙政的臉色很難看。"},
+   {t:"內容不刪，但把句子的順序改成漢語的習慣；語序不等於意思。", e:{DAOAN:0.95, ROSHI:0.4}, you:"你把倒裝的句子一句句轉過來。道安點了點頭。"},
+   {t:"保留第一次，其餘寫一個小注：「以下同前」。誰想核對，看注就知道。", e:{YIJING:1.5}, you:"你在卷子邊寫下小注。省了篇幅，也沒有藏起任何東西。"}],
+  hist:"這部論是《鞞婆沙論》。據道安的序，建元十九年（383），罽賓沙門僧伽跋澄誦出此論，曇無難提寫成梵文，佛圖羅剎口譯，敏智筆受，從四月譯到八月二十九日；道安也參與了校對。趙政對譯人說：從前譯經的人多嫌胡文質樸，改成時下的文風，「此政所不取也」；文或質，都請不要更動。眾人稱善，於是「案本而傳，不令有損言遊字」，只把倒裝的句子改順，其餘全部照錄。要不要刪去重複的段落，道安在〈比丘大戒序〉裡也和慧常爭論過：道安原本想刪，慧常反對，最後仍照原本譯出。道安自己在另一篇序裡提出「五失本、三不易」：翻譯時有五種不得不偏離原本的情況，例如把倒裝的語序改成漢語、刪去反覆的段落；又有三種難處，例如古今時俗不同、聖凡智慧懸殊。這是中國最早的翻譯理論。",
+  sutra:"《鞞婆沙論》（T1547）：十四卷，是說一切有部論書最早的漢譯之一，比玄奘的兩百卷《大毘婆沙論》早了將近三百年。",
+  src:"道安〈鞞婆沙序〉、〈摩訶鉢羅若波羅蜜經抄序〉、〈比丘大戒序〉（皆收於《出三藏記集》）"},
+
+ roshi1:{era:"後秦・約西元 406 年・長安", role:"證義", title:"天見人，人見天",
+  text:["鳩摩羅什的譯場有數百人。他手持梵本，口譯成漢語，弟子們當場討論、修改。",
+        "今天重譯《法華經》。舊譯是一百多年前竺法護的版本，據說其中有一句：「天見人，人見天。」",
+        "羅什停下來說：「意思和原文一樣，只是說得太直了。」大家看向你。"],
+  choices:[
+   {t:"我覺得不必改。舊譯忠實，大家也念了一百年。", e:{SHIGAO:2.35, DAOAN:0.5}, you:"羅什笑了笑：「你說得也對。」但他還是在等別人開口。"},
+   {t:"改成「人天交接，兩得相見」：意思不變，讀起來有天地交會的氣象。", e:{ROSHI:1.6}, you:"羅什拍案：「正是如此。」這八個字就留了下來。"},
+   {t:"改成「天人互見」，四個字，更簡潔。", e:{ZHIQIAN:1.8}, you:"四個字，乾淨俐落。只是讀起來，少了一點聲勢。"},
+   {t:"先查梵本：「見」在原文是什麼字、什麼語態，確定了再改。", e:{XUANZANG:1.55, YIJING:0.5}, you:"你翻開梵本，一個字一個字地找。其他人已經在討論下一句了。"}],
+  hist:"這段對話記在《高僧傳・僧叡傳》：羅什嫌舊譯「在言過質」，弟子僧叡提議「將非人天交接，兩得相見」，羅什大喜。不過，現存的《正法華經》裡找不到「天見人，人見天」這句話。對應的段落在卷五〈授五百弟子決品〉（羅什本則在卷四〈五百弟子受記品〉），講富樓那（滿願子）未來成佛的國土，原文是：「天上視世間，世間得見天上，天人世人往來交接。」可見「交接」二字竺法護早已用了；僧傳記下的那句話，比較像是對舊譯的概括轉述。羅什的《妙法蓮華經》後來完全取代了《正法華經》。羅什重視文意流暢，卻也自嘆：把梵文改成漢文，就像「嚼飯與人」，不只失味，還讓人作嘔。",
+  sutra:"《正法華經》（T263）：竺法護在 286 年譯出，比羅什本早一百二十年。今天幾乎沒有人念，卻是研究《法華經》早期面貌的重要材料。",
+  src:"《高僧傳》卷 2〈鳩摩羅什傳〉、卷 6〈僧叡傳〉"},
+
+ roshi2:{era:"後秦・西元 402–405 年・長安", role:"筆受", title:"一千卷，還是一百卷",
+  text:["羅什在譯一部巨大的論，逐句解釋《大品般若經》。",
+        "第一品譯完，已經有三十四卷。照這樣譯下去，全部會超過一千卷。",
+        "羅什說：漢地的讀者喜歡簡要，後面的部分，我打算只取精要。你怎麼看？"],
+  choices:[
+   {t:"全部譯出來。刪掉的部分，以後就再也找不回來了。", e:{DAOAN:0.95, XUANZANG:1.05}, you:"羅什看了你很久，說：「那要譯到什麼時候？」"},
+   {t:"第一品全譯，讓人看到原貌；後面節譯，讓人讀得完。", e:{ROSHI:1.6}, you:"一百卷。夠完整，也讀得完。你心裡踏實了些。"},
+   {t:"乾脆改寫成一部精要的論，用漢地讀者熟悉的方式重新組織。", e:{ZHIQIAN:1.8}, you:"羅什搖頭：「那就不是這部論了。」"},
+   {t:"節譯可以，但每一處刪節都要註明，讓後人知道少了什麼。", e:{YIJING:1.5, DAOAN:0.5}, you:"你開始在卷末記下每一處刪節。這份清單越來越長。"}],
+  hist:"這部論是《大智度論》。據僧叡的序，第一品三十四卷是全譯，以下各品都經過節略；如果全部譯出，篇幅將有千卷以上。最後成書一百卷。它的梵文原本早已失傳，我們再也無法知道刪去的是什麼；也有學者認為，其中有些內容出自羅什自己的解說。",
+  sutra:"《大智度論》（T1509）：相傳為龍樹所作，只有漢譯本存世，被稱為了解早期大乘思想的百科全書。",
+  src:"僧叡〈大智釋論序〉；《出三藏記集》卷 10"},
+
+ zhendi:{era:"陳・西元 563 年・廣州", role:"筆受", title:"要不要把解釋寫進經裡",
+  text:["印度僧人真諦來到中國已經十幾年，卻幾乎一直在逃難：侯景之亂、改朝換代，他帶著梵本從建康一路往南。",
+        "在廣州的寺院裡，他終於能安心譯一部唯識的論。每譯一句，他都會順口解釋一大段，弟子們聽得入迷。",
+        "負責筆受的你得決定：這些解釋，要寫進正文嗎？"],
+  choices:[
+   {t:"寫進去。沒有這些解釋，漢地讀者根本讀不懂唯識。", e:{ROSHI:0.8, ZHIQIAN:1.2}, you:"正文變長了，也變好懂了。只是從此，沒人分得清哪句是世親說的。"},
+   {t:"正文只照原本；老師的解釋，另外寫成義疏。", e:{DAOAN:0.95, XUANZANG:1.05}, you:"你另外開了一卷，專記老師的話。正文乾乾淨淨。"},
+   {t:"寫進去，但用小字夾注，讓人分得出哪些是原文、哪些是老師說的。", e:{YIJING:2}, you:"大字是論，小字是老師。一頁紙上，兩種聲音。"},
+   {t:"只記原文。誰知道老師的解釋，會不會只是他自己的看法？", e:{SHIGAO:1.55, XUANZANG:0.5}, you:"真諦沒有生氣，只是說：「那你要自己讀懂它。」"}],
+  hist:"真諦在 563 年於廣州譯出《攝大乘論》與世親的《攝大乘論釋》。現代學者發現，他的譯本中常混入自己的解說，有些段落在其他漢譯與藏譯中都找不到；他另外寫的大量義疏，今天大多已經失傳。依他的譯本，陳隋之際形成了「攝論宗」，直到玄奘重譯之後才逐漸被取代。",
+  sutra:"《攝大乘論釋》（真諦譯，T1595）：與玄奘的譯本並存，兩相比對，可以看出真諦夾入的解說，是研究南北朝唯識思想的重要文本。",
+  src:"《續高僧傳》卷 1〈拘那羅陀傳〉"},
+
+ yancong:{era:"隋・西元 606 年後・洛陽上林園", role:"譯場僧", title:"大家都去學梵文吧",
+  text:["隋煬帝在洛陽上林園設立翻經館。在館中負責校對譯文、撰寫經序的彥琮精通梵文，看過的譯本越多，越覺得不對勁。",
+        "他寫了一篇〈辯正論〉，說翻譯的人要具備八種條件，一般人根本做不到。與其讓大家讀譯本，不如讓出家人都學梵文，直接讀原典。",
+        "同住的僧人來問你：你贊成嗎？"],
+  choices:[
+   {t:"贊成。不懂原文，永遠隔著一層紗。", e:{XUANZANG:1.05, YIJING:0.5, BUKONG:0.65}, you:"你借來一本梵文字母表，從第一個字母開始學。"},
+   {t:"不切實際。佛法要讓所有人讀，翻譯本來就是為了這個。", e:{ROSHI:1.2, ZHIQIAN:0.6}, you:"你搖搖頭，回去繼續潤飾譯文。總得有人讓經讀得懂。"},
+   {t:"他列出的八種條件才是重點：與其人人學梵文，不如把譯者的資格定清楚。", e:{DAOAN:1.9}, you:"你把八條抄下來，貼在譯場的牆上。"},
+   {t:"學梵文可以，但更重要的是把發音學準，不然連咒都念錯。", e:{BUKONG:1.95}, you:"你跟著梵僧，一個音一個音地念。舌頭比腦袋還累。"}],
+  hist:"彥琮（557–610）的〈辯正論〉收在《續高僧傳》中。他提出譯者的「八備」：誠心愛法、志在益人；嚴守戒律；通達三藏；兼通經史文辭；心量寬平、不固執己見；淡泊名利；精通梵文；熟悉漢語文字。據〈辯正論〉，他甚至主張與其依賴譯本，不如讓僧人直接學梵文。這個主張沒有實現，但他對譯者資格的要求，被後世一再引用。《續高僧傳》把他列在〈譯經篇〉，但現代學者指出，找不到他實際主譯經典的證據，他的工作主要是校對與撰寫經序。同一時期，隋代的譯師也拿梵本修補了羅什《法華經》的缺漏。",
+  sutra:"《添品妙法蓮華經》（T264）：隋代闍那崛多與笈多依梵本修補羅什譯本，在 601 年完成。內容更接近梵本，卻從來沒有取代羅什本。",
+  src:"《續高僧傳》卷 2〈彥琮傳〉"},
+
+ xz_name:{era:"唐・西元 649 年・終南山翠微宮", role:"證義", title:"觀世音，還是觀自在",
+  text:["玄奘從印度回來四年了。今天他譯的是一部很短的經，只有兩百多字。",
+        "經的第一句，就是一位菩薩的名字。兩百多年來，漢地的人都叫他「觀世音」。但玄奘說：照梵文，這個名字應該是「觀自在」，舊譯錯了。",
+        "可是全中國的百姓，念的都是觀世音。"],
+  choices:[
+   {t:"改成觀自在。名字譯錯了，就應該更正。", e:{XUANZANG:2.05}, you:"你寫下「觀自在菩薩」。這五個字，後來被念了一千多年。"},
+   {t:"保留觀世音。這個名字已經活在人心裡，比字面精確更重要。", e:{ROSHI:1.6}, you:"玄奘沒有採納你的意見。但寺外的百姓，依然念著觀世音。"},
+   {t:"改成觀自在，但加注說明：舊譯作觀世音，兩者是同一位菩薩。", e:{YIJING:1.5, DAOAN:0.5}, you:"一行小注，讓新舊兩個名字可以相認。"},
+   {t:"乾脆保留梵文原音，讓大家知道他本來叫什麼。", e:{BUKONG:1.95, XUANZANG:0.5}, you:"一串梵音。精確，但沒有人記得住。"}],
+  hist:"玄奘在《大唐西域記》卷三說，這位菩薩的梵名「唐言觀自在」，舊譯光世音、觀世音、觀世自在「皆訛謬也」。但現代學者在中亞發現的早期寫本中，確實有 Avalokitasvara（觀＋音）的形式，所以「觀世音」可能沒有譯錯，只是譯自另一種寫法。後人又記載玄奘有「五種不翻」：秘密故、多含故、此無故、順古故、生善故，例如「般若」不譯成「智慧」。敦煌寫本中，還有一份把《心經》梵文逐字用漢字注音的抄本，題記說出自玄奘，學界對此仍有爭論。",
+  sutra:"《唐梵翻對字音般若波羅蜜多心經》（T256，敦煌寫本 S.2464）：用漢字逐字記下《心經》的梵文發音，再對照漢譯。它讓我們聽見唐代人怎麼念梵文；譯者是玄奘還是不空，學者至今仍有不同看法。",
+  src:"《大唐西域記》卷 3；《翻譯名義集》周敦義序"},
+
+ xz_big:{era:"唐・西元 660 年・玉華宮", role:"證義", title:"六百卷",
+  text:["玄奘帶回的梵本中，最大的一部是《般若經》的總集，梵文有二十萬頌。",
+        "弟子們勸他：像當年鳩摩羅什譯《大智度論》那樣，刪去重複，節譯就好。玄奘起初也點頭了。",
+        "但這幾晚，他睡不安穩。他問你：你覺得呢？"],
+  choices:[
+   {t:"全譯。羅什當年刪去的，今天已經找不回來了；不能再發生一次。", e:{XUANZANG:2.05}, you:"玄奘看著你，像是終於下了決心。"},
+   {t:"節譯吧。六百卷，誰讀得完？讀不完的經，譯了也只是放在架上。", e:{ROSHI:1.2, ZHIQIAN:0.6}, you:"玄奘沒有說話。那天晚上，他又做了夢。"},
+   {t:"全譯，但另外編一部精要的本子，給一般人讀。", e:{DAOAN:0.95, YIJING:0.5}, you:"全本給學者，精本給大眾。你開始想，要怎麼選。"},
+   {t:"先把幾種梵本比對清楚：哪些是不同版本，哪些是真的重複。", e:{XUANZANG:1.05, YIJING:1}, you:"你們攤開三部梵本，一頁一頁地對。"}],
+  hist:"據《大慈恩寺三藏法師傳》，弟子們請求刪略，玄奘起初同意，當晚卻夢見種種險境，醒來後決定全部照梵本譯出。他還取三種梵本互相校對。從 660 年到 663 年，譯成六百卷的《大般若波羅蜜多經》，是漢文大藏經中最大的一部經。譯完後不到一年，玄奘就圓寂了。他的弟子窺基依他所譯的唯識論典，開創了法相宗。",
+  sutra:"《大般若波羅蜜多經》（T220）：六百卷，今天很少有人從頭讀過。我們熟悉的《金剛經》，其實就是它的第九會。",
+  src:"《大慈恩寺三藏法師傳》卷 10"},
+
+ yijing:{era:"武周至唐中宗・約西元 700–710 年・洛陽與長安", role:"筆受", title:"比丘，還是苾芻",
+  text:["義淨從海路去印度，在那爛陀住了十年，又在蘇門答臘的室利佛逝停留多年，帶回近四百部梵本。",
+        "他最在意的是律：印度的僧人怎麼吃飯、怎麼穿衣、怎麼洗手，和中國寺院大不相同。他要譯出完整的根本說一切有部律。",
+        "第一個字就卡住了：bhikṣu（原意是「乞食的人」，指出家修行者）。大家都說「比丘」；玄奘譯的論已經改寫成「苾芻」，義淨也說：照梵音，應該這樣寫。"],
+  choices:[
+   {t:"照他的意思寫「苾芻」。舊譯的音不準，就該更正。", e:{YIJING:2}, you:"你寫下「苾芻」。兩個字，看起來都像草。"},
+   {t:"寫「比丘」。這兩個字全中國都認得，改了只會造成混亂。", e:{ROSHI:1.2, SHIGAO:0.8}, you:"義淨嘆了口氣：「你們都這麼說。」"},
+   {t:"譯成意思：「乞士」。讓人一看就知道這是什麼樣的人。", e:{ZHIQIAN:1.8}, you:"「乞士」，一看就懂。只是好像少了點莊嚴。"},
+   {t:"寫苾芻，但第一次出現時加注：「舊云比丘」。", e:{YIJING:1, DAOAN:0.95}, you:"新字配上舊字。讀的人，至少不會迷路。"}],
+  hist:"義淨在 671 年從廣州出海，695 年回到洛陽。約 700 到 710 年間，他陸續譯出根本說一切有部的律典，五十卷的《毘奈耶》在 703 年前後譯成。譯場在洛陽與長安兩京，後期主要在長安大薦福寺的翻經院。「苾芻」這個譯名，玄奘譯的論書裡已經用了；義淨在他的律典譯本中一律用「苾芻」、「苾芻尼」，並在《南海寄歸內法傳》中詳細記錄印度與南海僧團的生活，常常批評中國寺院的做法不合律制。但中國僧團早已依《四分律》建立制度，道宣的南山律宗影響深遠；義淨譯出的有部律，始終沒有在中國真正推行。今天藏傳佛教持守的，正是同一系的根本說一切有部律。",
+  sutra:"《根本說一切有部毘奈耶》（T1442）：義淨譯，五十卷，是根本說一切有部律的核心。它在中國幾乎沒有被實行，卻與藏傳佛教今天持守的律同屬一系。",
+  src:"《宋高僧傳》卷 1〈義淨傳〉；《南海寄歸內法傳》"},
+
+ lanka:{era:"武周・西元 700–704 年・洛陽與長安", role:"證義", title:"第三個譯本",
+  text:["于闐僧人實叉難陀剛譯完八十卷的《華嚴經》，又被武則天請來重譯《楞伽經》。這部經已經有兩個譯本了。",
+        "譯場裡，法藏也參與其事，他是華嚴的大師，想讓經文更完整、更精確。而宮中正在供養一位禪師，神秀；禪門讀的，是兩百多年前求那跋陀羅的四卷本。",
+        "有人小聲說：禪師們不會讀新本的。你怎麼看？"],
+  choices:[
+   {t:"新譯更完整、更準確，應該讓大家都改讀新本。", e:{XUANZANG:1.55}, you:"你把新本送到禪師那裡。他翻了幾頁，放回了案上。"},
+   {t:"禪門讀四卷本，是因為那個譯本和他們的修行連在一起；不必強求。", e:{ROSHI:0.8, ZHIQIAN:0.6}, you:"新本進了藏經閣，舊本留在禪堂。兩邊都沒有錯。"},
+   {t:"三個譯本都保留，再做一份對照，讓讀的人自己比較。", e:{DAOAN:0.95, YIJING:1}, you:"你把三個譯本並排抄在一起。這份對照，花了你一整年。"},
+   {t:"新本多了一品陀羅尼；那些咒語的發音，要特別仔細地標出來。", e:{BUKONG:1.95}, you:"你一個音一個音地校。其他人在爭義理，你在聽聲音。"}],
+  hist:"《大乘入楞伽經》七卷，700 年由實叉難陀開譯；他在修訂完成前返回西域，由吐火羅僧彌陀山與法藏等人接手校訂，在 704 年完成，武則天親自寫序。它比四卷本多了〈陀羅尼品〉與〈偈頌品〉。但早期禪門一直以求那跋陀羅的四卷本為依據，淨覺的《楞伽師資記》甚至把求那跋陀羅列為傳燈的第一人。法藏則是華嚴宗的集大成者，也參與了八十華嚴的翻譯。",
+  sutra:"《大乘入楞伽經》（T672）：《楞伽經》三個漢譯中最晚、最完整的一部；禪門最常引用的，卻仍是最早的四卷本（T670）。",
+  src:"武則天〈大乘入楞伽經序〉；《宋高僧傳》卷 2〈實叉難陀傳〉；《楞伽師資記》"},
+
+ bukong:{era:"唐・西元 765 年・長安", role:"譯場僧", title:"皇帝要的那部經",
+  text:["安史之亂結束不久，吐蕃的軍隊又逼近長安。唐代宗請不空三藏重譯一部講護國的般若經：《仁王經》。",
+        "這部經已經有一個舊譯本。不空的新本多了一段陀羅尼，要在國家危難時念誦。",
+        "不空把陀羅尼一個音一個音地念給你聽，要你記下來。"],
+  choices:[
+   {t:"每個音都要標清楚：哪裡是長音、哪裡兩個字要合成一個音。念錯了，就不是這個咒了。", e:{BUKONG:2.6}, you:"你在字旁注上「引」、「二合」。紙上的漢字，開始發出梵音。"},
+   {t:"把咒語的意思也譯出來，讓念誦的人知道自己在念什麼。", e:{ROSHI:0.8, ZHIQIAN:1.2}, you:"不空搖頭：「真言不翻。」你把譯好的那張紙收了起來。"},
+   {t:"用大家熟悉的字來寫音，不要太生僻，好念最重要。", e:{ROSHI:0.8, SHIGAO:0.8}, you:"字是好念了。不空聽了一遍，皺了一下眉。"},
+   {t:"旁邊附上梵字原文，漢字只是輔助；要念準，最終得回到梵字。", e:{XUANZANG:1.05, BUKONG:0.65, YIJING:0.5}, you:"你在漢字旁寫上悉曇字。懂的人不多，但它在那裡。"}],
+  hist:"不空在 765 年重譯《仁王護國般若波羅蜜多經》，並為代宗主持仁王道場。他的真言譯本常在字旁注明「引」（長音）、「二合」（兩字合為一音）、「上」（聲調）等，力求把梵音保存在漢字裡。有意思的是，現代學者多認為舊題鳩摩羅什譯的《仁王經》其實是在中國編成的；不空的新本，很可能是以舊譯為基礎修訂、擴充而成。不空與善無畏、金剛智並稱「開元三大士」，密教在唐代宮廷盛極一時。",
+  sutra:"《仁王護國般若波羅蜜多經》（T246）：不空譯，與舊譯（T245）並存。它在東亞長期被當作護國經典，在日本也是宮廷法會的重要經典。",
+  src:"《宋高僧傳》卷 1〈不空傳〉；《代宗朝贈司空大辯正廣智三藏和上表制集》"},
+
+ chan:{era:"唐・約九世紀・敦煌", role:"抄經僧", title:"不立文字",
+  text:["敦煌的寺院裡，你每天的工作是抄經。這一陣子，有一部新的書被抄得越來越多：六祖惠能的《壇經》。",
+        "裡面說，人本來就有佛性，不必依靠文字。一位年輕的禪僧對你說：「抄這麼多經做什麼？見性就好。」",
+        "你看著案上抄到一半的經。"],
+  choices:[
+   {t:"經是佛陀的話。沒有人抄、沒有人譯，後人連見性的路標都沒有。", e:{XUANZANG:1.05, DAOAN:0.95}, you:"你低頭繼續抄。禪僧聳聳肩，走了。"},
+   {t:"他說得也有道理。經是指月的手指；我抄經，是為了讓人看見月亮。", e:{ROSHI:1.2, ZHIQIAN:0.6}, you:"你笑了。抄經的手沒有停，只是心裡輕了一些。"},
+   {t:"那我抄得更仔細：哪裡和別的抄本不同，都記在旁邊。", e:{YIJING:1.5, SHIGAO:0.8}, you:"你在行間記下異文。一千年後，有人會感謝你。"},
+   {t:"《壇經》本身也是文字啊。我把它也照原樣抄下來，一字不改。", e:{SHIGAO:2.35}, you:"你抄下《壇經》，連錯字也照抄。原樣，就是原樣。"}],
+  hist:"敦煌藏經洞保存了現存最早的《壇經》寫本，最有名的是斯坦因本 S.5475；它比後來流通的宗寶本短得多，文字也有不少差異。禪宗在晚唐五代迅速發展，強調「不立文字」，自己卻也留下大量文字：語錄、燈錄，以及《壇經》一次又一次的增補。同一時期，大規模的官方譯場在中唐以後逐漸停止，845 年的會昌法難更讓許多寺院與經藏毀於一旦。",
+  sutra:"敦煌本《壇經》（S.5475）：全名《南宗頓教最上大乘摩訶般若波羅蜜經六祖惠能大師於韶州大梵寺施法壇經》，比今天流通的版本早了好幾百年，文字樸拙，錯字也多。",
+  src:"敦煌寫本 S.5475；宗寶本《六祖大師法寶壇經》"},
+
+ shouwen:{era:"晚唐・九世紀後期", role:"學悉曇的僧人", title:"三十個字母",
+  text:["會昌法難過後，譯場早已停擺，從印度來的僧人越來越少。",
+        "你跟著老師學悉曇，也就是梵文的字母表。老師說：梵文把每個音按發音的部位排好，從喉嚨、舌根、舌頭、牙齒到嘴唇。我們漢字的聲音，能不能也這樣排？",
+        "他拿出一張紙，上面寫了三十個漢字：端、透、定、泥……"],
+  choices:[
+   {t:"能。把漢語的聲音像梵文那樣分析清楚，以後音譯才能一個一個對準。", e:{BUKONG:2.6}, you:"你在每個字旁畫上發音的部位。漢字第一次被拆成了聲音。"},
+   {t:"這很有意思，但對翻譯有什麼用？讀經的人在意的是意思。", e:{ROSHI:1.2, ZHIQIAN:0.6}, you:"老師說：「你現在不覺得有用。」他把紙收進了書箱。"},
+   {t:"要做，就得先把各地的方音記下來比較；長安的音和江南的音並不一樣。", e:{YIJING:1.5, DAOAN:0.5}, you:"你開始問每一個來寺裡的人：這個字，你們家鄉怎麼念？"},
+   {t:"能做，但要立下規則：哪個字代表哪一類音，大家都照這個標準。", e:{DAOAN:1.9}, you:"三十個字，三十個標準。你把它抄成一張表，傳給下一個人。"}],
+  hist:"敦煌寫本 P.2012〈守溫韻學殘卷〉題為唐末僧人守溫所作，以三十個漢字代表漢語的聲母；另一件寫本 S.512〈歸三十字母例〉也列出這三十個字母。宋人再增為三十六字母，成為後來韻圖與等韻學的基礎。中國聲韻學分析聲母的方法，正是僧人從梵文悉曇學來的。",
+  sutra:"《悉曇字記》（T2132）：唐代智廣所撰，介紹梵文字母與拼合的規則，後來在日本成為悉曇學的根本典籍。",
+  src:"敦煌寫本 P.2012、S.512；羅常培〈敦煌寫本守溫韻學殘卷跋〉"},
+
+ song:{era:"北宋・西元 982 年起・汴京太平興國寺", role:"綴文", title:"九道手續",
+  text:["宋太宗在京城設立譯經院，請來印度僧人天息災、法天、施護主持。這是中國歷史上最制度化的譯場。",
+        "譯主誦梵文、證義檢查義理、證文核對梵本、書字梵學僧把梵音寫成漢字、筆受譯成漢語、綴文調整語序、參譯對照兩種語言、刊定刪去冗詞，最後由潤文官潤飾。",
+        "你負責綴文。施護正在譯一部龐大的密教經典，句子又長又繞，充滿印度的修辭。潤文官說：這樣的文字，讀書人讀不下去。"],
+  choices:[
+   {t:"照梵文的句法排就好。我們的工作是忠實，不是好讀。", e:{SHIGAO:2.35, DAOAN:0.5}, you:"潤文官搖搖頭，在你的稿子上畫了好幾個圈。"},
+   {t:"大幅調整成漢語的文氣，否則譯了也沒人讀。", e:{ROSHI:0.8, ZHIQIAN:1.2}, you:"你把長句拆短，把重複刪去。施護看了，沉默不語。"},
+   {t:"九道手續就是為了這個：依程序一關一關修，不必由我一個人決定。", e:{DAOAN:1.9}, you:"你把稿子交給下一關。制度會替所有人負責。"},
+   {t:"真言和本尊的名號，一字都不能動；其他地方再談。", e:{BUKONG:1.95}, you:"你守住了每一個咒音。至於其他的，就交給潤文官吧。"}],
+  hist:"據《佛祖統紀》卷 43，宋代譯經院的譯場分為九種職位：譯主、證義、證文、書字梵學僧、筆受、綴文、參譯、刊定、潤文官。北宋前期譯出了數百卷經典，其中大量是密教經典。但這些譯本文字艱澀，又遇上禪宗與理學興盛，在中國幾乎沒有被閱讀與修持；到了十一世紀後期，譯經事業便漸漸停止。",
+  sutra:"《佛說一切如來真實攝大乘現證三昧大教王經》（T882）：施護譯的三十卷本，是完整的《金剛頂經》初會；唐代不空只譯出它的一小部分。宋譯完整，卻幾乎無人問津。",
+  src:"《佛祖統紀》卷 43"},
+
+ zanning:{era:"北宋・西元 988 年・汴京", role:"編撰助手", title:"八百年後，回頭看",
+  text:["贊寧奉命編寫《宋高僧傳》。寫到〈譯經篇〉時，他停下筆來，想替八百年的翻譯做一個總結。",
+        "他列出翻譯的六種難題：譯字還是譯音、胡語與梵語、重譯與直譯、粗言與細語、雅言與俗語、直語與密語。",
+        "他問你：如果只能留一句話給後來的譯者，你會說什麼？"],
+  choices:[
+   {t:"寧可質樸，不要走樣。", e:{SHIGAO:2.35}, you:"贊寧點點頭，寫下了你的話。"},
+   {t:"寫成這個時代的人愛讀的文章。", e:{ZHIQIAN:1.8}, you:"贊寧笑了：「支謙也會這麼說。」"},
+   {t:"先立規矩，再談文采。", e:{DAOAN:1.45}, you:"贊寧說：「這正是我在做的事。」"},
+   {t:"讓人讀得懂，經才算譯出來了。", e:{ROSHI:1.2}, you:"贊寧想起了羅什，在紙上停了很久。"},
+   {t:"回到原本，一字一字地對。", e:{XUANZANG:1.55}, you:"贊寧說：「玄奘之後，很少有人做得到了。」"},
+   {t:"去原本所在的地方，親眼看看。", e:{YIJING:1.5}, you:"贊寧說：「像義淨那樣，搭船去。」"},
+   {t:"字可以譯，音不可以丟。", e:{BUKONG:1.95}, you:"贊寧想起不空，輕輕念了一句真言。"}],
+  hist:"贊寧在《宋高僧傳》卷三〈譯經篇〉的論中提出「六例」：譯字譯音、胡語梵言、重譯直譯、粗言細語、華言雅俗、直語密語。從道安的「五失本、三不易」、彥琮的「八備」、後人記載的玄奘「五種不翻」，到贊寧的「六例」，中國最早的翻譯理論，幾乎都是在佛經翻譯中長出來的。",
+  sutra:"《宋高僧傳》（T2061）：收錄唐代至宋初的高僧傳記，〈譯經篇〉記下了許多譯者的生平與譯場的細節。",
+  src:"《宋高僧傳》卷 3〈譯經篇〉論"}
+};
+const ORDER=["shigao","chen","zhiqian","daoan","roshi1","roshi2","zhendi","yancong","xz_name","xz_big","yijing","lanka","bukong","chan","shouwen","song","zanning"];
+const ACTS=[
+ {start:"shigao",no:"第一部・東漢到三國",name:"開路",line:"漢語裡還沒有佛教的詞。每一個字，都得有人第一個寫下。"},
+ {start:"daoan",no:"第二部・前秦到隋",name:"立法",line:"譯場越來越大，爭論也越來越多：誰來決定？依什麼標準？"},
+ {start:"xz_name",no:"第三部・唐",name:"盛世",line:"有人親自走到印度，帶回了原本。舊譯，要不要改？"},
+ {start:"chan",no:"第四部・晚唐到北宋",name:"餘音",line:"大譯場漸漸停了。留下來的，是抄本、聲音，和回頭看的人。"}];
+const BRIEF={
+ shigao:"安世高用了現成的漢字：陰、持、入。它們後來一個一個被換掉，到玄奘才定為蘊、處、界。",
+ chen:"支讖選了「本無」，經中甚至有一品就叫〈本無品〉。",
+ zhiqian:"支謙真的把舍利弗改成了「秋露子」。這些名字後來都沒有流傳下來。",
+ daoan:"譯場最後「案本而傳」：重複的段落全部照錄，只把倒裝的句子改順。",
+ roshi1:"羅什採用了僧叡的「人天交接，兩得相見」。",
+ roshi2:"第一品三十四卷全譯，其後節譯，成書一百卷。刪去的部分，再也找不回來。",
+ zhendi:"真諦的解說混進了譯文；他另外寫的義疏，今天大多已經失傳。",
+ yancong:"「人人學梵文」沒有實現，但彥琮的「八備」被後世一再引用。",
+ xz_name:"玄奘寫下「觀自在」。民間至今仍念觀世音。",
+ xz_big:"玄奘起初同意刪略，當晚卻夢見險境，最後全部照梵本譯出：六百卷。",
+ yijing:"義淨一律寫「苾芻」。今天大家還是說比丘。",
+ lanka:"新本在 704 年完成，比舊本多了兩品；禪門讀的，仍是最早的四卷本。",
+ bukong:"不空在字旁注上「引」「二合」，把梵音保存在漢字裡。",
+ chan:"敦煌的抄本留下了現存最早的《壇經》，文字樸拙，錯字也多。",
+ shouwen:"守溫用三十個漢字代表漢語的聲母，後來成為等韻學的基礎。",
+ song:"九道手續譯出了數百卷經，卻幾乎沒有人讀；十一世紀後期，譯經漸漸停止。",
+ zanning:"贊寧寫下「六例」，替八百年的譯經做了總結。"};
+const WORKS={
+ SHIGAO:"安世高《安般守意經》《陰持入經》；竺法護《正法華經》",
+ ZHIQIAN:"支謙《佛說維摩詰經》《大明度經》",
+ DAOAN:"道安主持譯出的《鞞婆沙論》《增一阿含經》，以及他編的《綜理眾經目錄》（道安本人不是主譯者）",
+ ROSHI:"《金剛經》《妙法蓮華經》《阿彌陀經》《維摩詰所說經》《中論》",
+ XUANZANG:"《大般若波羅蜜多經》《般若波羅蜜多心經》《成唯識論》《俱舍論》",
+ YIJING:"《金光明最勝王經》《根本說一切有部毘奈耶》；著作《南海寄歸內法傳》",
+ BUKONG:"《仁王護國般若波羅蜜多經》《金剛頂經》（三卷本）《大樂金剛不空真實三麼耶經》（理趣經）"};
+const LAMENT={
+ SHIGAO:["佛言依其義不用飾，取其法不以嚴。","〈法句經序〉，維祇難回應譯文太質樸時所說"],
+ ZHIQIAN:["僕初嫌其為詞不雅。","〈法句經序〉，支謙自述"],
+ DAOAN:["涉茲五失，經三不易，譯胡為秦，詎可不慎乎！","道安〈摩訶鉢羅若波羅蜜經抄序〉"],
+ ROSHI:["有似嚼飯與人，非徒失味，乃令嘔噦也。","《高僧傳》卷 2〈鳩摩羅什傳〉"],
+ XUANZANG:["舊譯為光世音，或云觀世音……皆訛謬也。","《大唐西域記》卷 3"],
+ YIJING:["後賢如未諳斯旨，往往將經容易看。","傳為義淨所作的求法詩"],
+ BUKONG:["直餐梵響，何待譯言？","彥琮〈辯正論〉；不空本人沒有留下這類感慨，借用彥琮之語"]};
+const SEAL={SHIGAO:"世高",ZHIQIAN:"支謙",DAOAN:"道安",ROSHI:"羅什",XUANZANG:"玄奘",YIJING:"義淨",BUKONG:"不空"};
+const REL={
+ SHIGAO:{p:"DAOAN",pw:"道安一生推崇安世高，替他的譯經作注、作序。",r:"ZHIQIAN",rw:"你嫌他太美，他嫌你太直。這就是最早的文質之爭。"},
+ ZHIQIAN:{p:"ROSHI",pw:"你們都相信：經要讀得下去，才活得下去。",r:"SHIGAO",rw:"你嫌他太直，他嫌你太美。"},
+ DAOAN:{p:"ROSHI",pw:"道安曾勸苻堅迎請羅什入關，兩人卻始終沒能見上一面。",r:"ZHIQIAN",rw:"道安批評這種改法：「巧則巧矣，懼竅成而混沌終矣。」"},
+ ROSHI:{p:"DAOAN",pw:"他替你鋪好了路：是道安勸苻堅迎你入關。",r:"XUANZANG",rw:"你的「觀世音」，被他說成「訛謬」。"},
+ XUANZANG:{p:"YIJING",pw:"都是親自走到印度、回到原本的人；《宋高僧傳》說義淨「仰法顯之雅操，慕玄奘之高風」。",r:"ROSHI",rw:"他的譯本流傳最廣，可是在你眼裡，有些地方非改不可。"},
+ YIJING:{p:"XUANZANG",pw:"你西行求法，正是「慕玄奘之高風」。",r:"ZHIQIAN",rw:"你在旁邊加注、交代原本；他乾脆把名字改成漢語的意象。"},
+ BUKONG:{p:"XUANZANG",pw:"「五種不翻」的第一條「秘密故」，說的就是你守住的陀羅尼。",r:"ZHIQIAN",rw:"你說真言不翻，他什麼都想寫成好讀的文章。"}};
+function midHTML(){ const rk=rank(eb), a=TYPES[rk[0][0]], b=TYPES[rk[1][0]];
+  return `<div class="mid"><p>走到一半，你目前最像</p><b>${a.name}：${a.title}</b><p>緊跟在後的是「${b.name}」：${b.short}。</p><p class="muted">接下來的唐代譯場，可能會改變你。</p></div>`; }
+function shareHTML(key){ const E=TYPES[key], R=REL[key];
+  return `<div class="share"><span class="era">你的結局</span><div class="seal">${SEAL[key]}</div><div class="big">你是${E.name}的譯經人</div><p class="tag">${E.title}</p><p class="motto">「${E.short}」</p><p class="lament">${LAMENT[key][0]}<small>——${LAMENT[key][1]}</small></p><p class="credit">月下譯經人 Soma・經卷未譯之時</p></div><p class="muted" style="text-align:center;margin:0;font-size:.85rem">截圖這張卡，就能分享你的譯經人類型。</p>`; }
+
+const TYPES = {
+  SHIGAO:{name:"安世高型", title:"質樸的開路人", short:"寧可樸素，也不讓原文走樣",
+    body:"你一路上寧可樸素、寧可生硬，也不願為了好讀而讓原文走樣。最早的譯者就是這樣：沒有前例可循，只能用手邊現成的漢字，一字一字地貼著原文走。這樣的譯本讀起來不美，卻最少加入譯者自己的東西。",
+    figure:"和你同路的人：安世高、竺法護，以及宋代譯經院裡那些照梵文句法排列的綴文僧。",
+    today:"今天：漢末到西晉的早期譯經，是研究中古漢語口語最珍貴的材料之一；許多今天的常用詞，最早就出現在這些譯本裡。"},
+  ZHIQIAN:{name:"支謙型", title:"把佛經寫成中文的人", short:"讓經典讀起來像這片土地上的文章",
+    body:"你相信，一部經要先讓這片土地上的人願意讀，才談得上被理解。所以你願意借用讀者熟悉的詞，把外來的名字換成漢語的意象，讓經讀起來像一篇好文章。代價是：有時候，原文的稜角會被磨平。",
+    figure:"和你同路的人：支謙，以及魏晉時以老莊之學講解佛理的「格義」僧人。",
+    today:"今天：佛教能在中國文人之間生根，靠的正是這一步；只是支謙的許多譯名，最後都沒有流傳下來。"},
+  DAOAN:{name:"道安型", title:"立規矩的人", short:"先把規矩定好，再談怎麼譯",
+    body:"你一次又一次地想：該由誰來決定？依什麼標準？比起哪一個字譯得好，你更在意的是建立一套大家都能依循的方法。你不一定親自執筆翻譯，却決定了翻譯該怎麼做。中國的翻譯理論，就是從你這樣的人開始的。",
+    figure:"和你同路的人：提出「五失本、三不易」的道安，訂下譯者「八備」的彥琮，以及寫下「六例」的贊寧。",
+    today:"今天：道安也編了中國第一部系統的經錄，並讓出家人統一以「釋」為姓；這兩件事，至今仍影響著漢傳佛教。"},
+  ROSHI:{name:"羅什型", title:"讓經典活下來的人", short:"讀得懂、念得順，經才會活下去",
+    body:"你最在意的，是經能不能被讀、被念、被記住。你不怕調整句子、刪去重複，只要意思沒有走樣，就讓它讀起來流暢、念起來好聽。歷史證明，這樣的譯本活得最久。",
+    figure:"和你同路的人：鳩摩羅什，以及替他想出「人天交接，兩得相見」的弟子僧叡。",
+    today:"今天：漢傳佛教徒最常念的《金剛經》、《法華經》、《阿彌陀經》、《維摩詰經》，多半都是羅什的譯本。"},
+  XUANZANG:{name:"玄奘型", title:"精確的守門人", short:"回到原本，一字一字地對準",
+    body:"你相信，翻譯的第一個責任是精確。舊譯錯了，就該更正；原本有的，就不該刪。你寧願讓讀者多花一點力氣，也不願讓他們讀到一個被改動過的佛陀。",
+    figure:"和你同路的人：玄奘，以及依他的譯本開創法相宗的窺基。",
+    today:"今天：「五蘊」、「阿賴耶識」等許多名相，都經玄奘的譯本而定型；他的《心經》，可能是世界上被念誦最多的經文之一。"},
+  YIJING:{name:"義淨型", title:"親自去看的人", short:"在旁邊加一行小注，讓人知道原本是什麼樣子",
+    body:"你習慣在旁邊加一行小注：哪裡和原本不同、舊譯怎麼說、別的地方怎麼念。你不滿足於轉述，想親眼看看經典所在的地方，再一五一十地記下來。",
+    figure:"和你同路的人：從海路去印度的義淨，以及更早走陸路西行、帶回律典的法顯。",
+    today:"今天：義淨的《南海寄歸內法傳》，是了解七世紀印度與東南亞僧團生活最珍貴的第一手資料之一。"},
+  BUKONG:{name:"不空型", title:"守住聲音的人", short:"字可以譯，音不能丟",
+    body:"你一路上都在聽：這個音念得對不對、這個咒有沒有走樣。對你來說，經典不只是意思，也是聲音。正是像你這樣的人，從梵文的字母裡，替漢語整理出了聲母的系統。",
+    figure:"和你同路的人：不空三藏、編寫《悉曇字記》的智廣，以及整理三十字母的守溫。",
+    today:"今天：漢傳寺院早晚課的咒語、日本真言宗的悉曇學，以及中國聲韻學的「字母」與韻圖，都和這條路有關。"}
+};
+const TPRI=["DAOAN","YIJING","BUKONG","SHIGAO","ZHIQIAN","XUANZANG","ROSHI"];
+function rank(eb){ return Object.keys(TYPES).map(k=>[k,eb[k]||0]).sort((a,b)=>b[1]-a[1]||TPRI.indexOf(a[0])-TPRI.indexOf(b[0])); }
+
+const story=document.getElementById("story"), dots=document.getElementById("dots");
+let picks=[], eb={};
+function drawDots(){ dots.innerHTML=ORDER.map((_,i)=>`<span class="dot ${i<picks.length?"on":""}"></span>`).join(""); }
+function renderScene(id){
+  const sc=SCENES[id];
+  const el=document.createElement("section"); el.className="scene new"; el.id="sc-"+id;
+  el.innerHTML=`<span class="era">${sc.era}</span><h2>${sc.title}</h2><p class="role">你在譯場中的位置：${sc.role}</p>
+    <div class="narr">${sc.text.map(p=>`<p>${p}</p>`).join("")}</div>
+    <div class="choices">${sc.choices.map((c,i)=>`<button class="choice" data-i="${i}">${c.t}</button>`).join("")}</div>`;
+  const act=ACTS.find(a=>a.start===id); let ac=null;
+  if(act){ ac=document.createElement("section"); ac.className="act-card"; ac.innerHTML=`<span class="era">${act.no}</span><h2>${act.name}</h2><p>${act.line}</p>${act.mid?midHTML():""}`; story.appendChild(ac); }
+  story.appendChild(el);
+  el.querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>choose(id,+b.dataset.i,el)));
+  return ac||el;
+}
+function choose(id,i,el){
+  const sc=SCENES[id], c=sc.choices[i];
+  el.querySelectorAll(".choice").forEach((b,k)=>{ b.disabled=true; if(k===i) b.classList.add("picked"); });
+  for(const k in c.e) eb[k]=(eb[k]||0)+c.e[k];
+  picks.push({id,i}); drawDots();
+  const k=ORDER.indexOf(id), nextId = k<ORDER.length-1 ? ORDER[k+1] : null;
+  const after=document.createElement("div"); after.className="after";
+  after.innerHTML=`<p class="you">${c.you}</p>
+    <div class="hist"><b>當年真正的選擇</b><p>${BRIEF[id]}</p>
+    <details><summary>展開史料與這一幕的經</summary><p>${sc.hist}</p><p class="src">${sc.src}</p><div class="sutra"><b>這一幕的經</b><p>${sc.sutra}</p></div></details></div>
+    <button class="next">${nextId?"下一個時代":"看看你是哪一種譯經人"}</button>`;
+  el.appendChild(after);
+  const btn=after.querySelector(".next");
+  btn.addEventListener("click",()=>{ btn.remove(); const n = nextId ? renderScene(nextId) : renderEnding(); n.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"start"}); });
+  btn.focus({preventScroll:true});
+}
+function renderEnding(){
+  const rk=rank(eb), key=rk[0][0], sec=rk[1][0], E=TYPES[key];
+  const keys=picks.map(p=>({p,v:(SCENES[p.id].choices[p.i].e||{})[key]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,3);
+  const max=Math.max(...rk.map(x=>x[1]),1);
+  const close = rk[0][1]-rk[1][1] < 1 ? "差距很小，" : "";
+  const el=document.createElement("section"); el.className="scene ending new";
+  el.innerHTML=`${shareHTML(key)}
+    <p>${E.body}</p><p class="you">${E.figure}</p><p><b>代表譯作：</b>${WORKS[key]}</p><p class="muted">${E.today}</p>
+    <p>讓你走到這裡的關鍵選擇：</p><ol class="keys">${keys.map(x=>`<li><b>${SCENES[x.p.id].title}</b>：${SCENES[x.p.id].choices[x.p.i].t}</li>`).join("")}</ol>
+    <p class="muted">${close}你也很接近「${TYPES[sec].name}」：${TYPES[sec].short}。</p>
+    <h3>你和七種譯經人的距離</h3>
+    <div class="bars">${rk.map(([k,v])=>`<div class="bar ${k===key?"top":""}"><span>${TYPES[k].name}</span><div class="track"><div class="fill" style="width:${v/max*100}%"></div></div><span>${Math.round(v*10)/10}</span></div>`).join("")}</div>
+    <h3>一個詞的八百年</h3>
+    <p class="muted">這一路上你遇到的譯名，後來都變成了什麼樣子：</p>
+    ${wordsHTML()}
+    <h3>你走過的譯場</h3>
+    <div class="recap">${picks.map(p=>{const s=SCENES[p.id]; return `<div><p><b>${s.title}</b>（${s.era}）</p><p>你選擇：${s.choices[p.i].t}</p><p class="muted">${s.sutra.split("：")[0]}</p></div>`;}).join("")}</div>
+    <div class="actions"><button class="ghost" id="atlas2">譯經人圖鑑</button><button class="ghost" id="copy">複製我的結局</button><button class="ghost" id="again">重新走一次</button></div>
+    <p class="muted" id="copied" style="margin:0;font-size:.85rem"></p>`;
+  story.appendChild(el);
+  el.querySelector("#again").onclick=()=>location.reload();
+  el.querySelector("#atlas2").onclick=()=>openAtlas(key);
+  el.querySelector("#copy").onclick=async()=>{
+    const txt=`譯場八百年\n我是${E.name}的譯經人：${E.title}\n也很接近${TYPES[sec].name}`;
+    try{ await navigator.clipboard.writeText(txt); el.querySelector("#copied").textContent="已複製。"; }catch(e){ el.querySelector("#copied").textContent="瀏覽器不允許複製，請手動選取上方文字。"; }
+  };
+  return el;
+}
+document.getElementById("start").addEventListener("click",()=>{
+  document.getElementById("cover").hidden=true;
+  document.getElementById("game").hidden=false;
+  drawDots();
+  const first=renderScene(ORDER[0]);
+  window.scrollTo(0,0);
+  const h=first.querySelector("h2"); h.tabIndex=-1; h.focus({preventScroll:true});
+});
+
+const WORDS=[
+ {skt:"skandha",gloss:"堆、聚",chain:[["陰","安世高"],["陰","鳩摩羅什"],["蘊","玄奘"]],note:"「五蘊」這個說法，到玄奘才固定下來。"},
+ {skt:"āyatana",gloss:"門戶",chain:[["入","安世高、鳩摩羅什"],["處","玄奘"]],note:"舊譯的「十二入」，新譯改稱「十二處」。"},
+ {skt:"dhātu",gloss:"類別",chain:[["持","安世高"],["界","鳩摩羅什、玄奘"]],note:"「持」沒有流傳下來，「十八界」沿用至今。"},
+ {skt:"tathatā",gloss:"本來如此的樣子",chain:[["本無","支婁迦讖"],["如、真如","後來的譯者"]],note:"帶有道家色彩的「本無」，後來被捨棄了。"},
+ {skt:"Śāriputra",gloss:"人名",chain:[["舍利弗","音譯"],["秋露子","支謙意譯"]],note:"支謙的意譯名字很美，後來幾乎沒有人用。"},
+ {skt:"Subhūti",gloss:"人名",chain:[["須菩提","支婁迦讖"],["善業","支謙意譯"]],note:"流傳下來的，仍是音譯的「須菩提」。"},
+ {skt:"prajñāpāramitā",gloss:"智慧的圓滿",chain:[["般若波羅蜜","支婁迦讖"],["明度無極","支謙"],["般若波羅蜜多","玄奘"]],note:"「般若」一直沒有譯成「智慧」，後人記載的玄奘「五種不翻」就拿它當例子。"},
+ {skt:"Avalokiteśvara",gloss:"菩薩名",chain:[["光世音","竺法護"],["觀世音","鳩摩羅什"],["觀自在","玄奘"]],note:"今天兩個名字並存；「觀世音」也可能譯自另一種寫法 Avalokitasvara，不一定是譯錯。"},
+ {skt:"bhikṣu",gloss:"乞食的人",chain:[["比丘","舊譯"],["苾芻","玄奘、義淨"]],note:"意譯作「乞士」。「苾芻」只在新譯裡通行，今天大家還是說比丘。"}
+];
+function wordsHTML(){ return `<div class="words">${WORDS.map(w=>`<div class="word"><p class="skt" style="margin:0"><b>${w.skt}</b>（${w.gloss}）</p><p class="chain" style="margin:0">${w.chain.map(([t,who])=>`<span>${t}<small>（${who}）</small></span>`).join("<i>→</i>")}</p><p class="wnote">${w.note}</p></div>`).join("")}</div>`; }
+const GLOSS={
+ SHIGAO:{who:"安世高（二世紀，安息人，約 148 年到洛陽），最早有名可考的漢譯者之一；竺法護（三世紀，世居敦煌，譯經數量極多，人稱「敦煌菩薩」）。",
+   how:"用手邊現成的漢字，一字一字貼著原文走；寧可生硬，也不為了好讀而改動。",
+   quote:"辯而不華，質而不野。",qsrc:"《高僧傳》卷 1，評安世高的譯文",
+   good:"譯者自己加進去的東西最少。",
+   blind:"讀者不容易讀懂；借用的漢字帶著自己原來的意思，像「陰」「入」，也可能讓人誤解。",
+   scenes:["三個沒有中文的詞","不立文字","九道手續"]},
+ ZHIQIAN:{who:"支謙（三世紀，吳國，祖上是月支人），以及魏晉時用老莊之學講解佛理的「格義」僧人。",
+   how:"借用讀者熟悉的詞，把外來的名字換成漢語的意象，讓經讀起來像一篇好文章。",
+   quote:"曲得聖義，辭旨文雅。",qsrc:"《出三藏記集》卷 13〈支謙傳〉",
+   good:"讓佛法走進文人的世界，在中國生根。",
+   blind:"原文的稜角容易被磨平；借來的詞，也可能讓人把佛法讀成道家。道安就擔心「竅成而混沌終」。",
+   scenes:["秋露子","事物本來的樣子"]},
+ DAOAN:{who:"道安（312–385），提出「五失本、三不易」；彥琮（557–610），訂下譯者的「八備」；贊寧（919–1001），寫下「六例」。",
+   how:"比起哪一個字譯得好，更在意由誰決定、依什麼標準；先把方法定下來，大家才能依循。",
+   quote:"譯胡為秦，有五失本也……三不易也。",qsrc:"道安〈摩訶鉢羅若波羅蜜經抄序〉",
+   good:"讓翻譯變成有方法、可以討論和傳承的學問；中國最早的翻譯理論就是這樣來的。",
+   blind:"規矩本身不會翻譯；定得太嚴，譯本可能生硬難讀。",
+   scenes:["重複了四次的段落","大家都去學梵文吧","八百年後，回頭看"]},
+ ROSHI:{who:"鳩摩羅什（四、五世紀之交，龜茲人），以及替他想出「人天交接，兩得相見」的弟子僧叡。",
+   how:"意思不走樣的前提下，調整句子、刪去重複，讓經讀起來流暢、念起來好聽。",
+   quote:"有似嚼飯與人，非徒失味，乃令嘔噦也。",qsrc:"《高僧傳》卷 2〈鳩摩羅什傳〉，羅什自嘆梵文改成漢文後失去文采",
+   good:"譯本活得最久，一代一代被念誦、被背起來。",
+   blind:"刪節和潤飾很難追查：《大智度論》刪去的部分，後人再也找不回來。",
+   scenes:["天見人，人見天","一千卷，還是一百卷"]},
+ XUANZANG:{who:"玄奘（602–664），以及依他的譯本開創法相宗的窺基（632–682）。",
+   how:"回到原本一字一字對準；舊譯錯了就更正，原本有的就不刪。哪些詞不該翻，也要有理由。",
+   quote:"五種不翻：秘密故、多含故、此無故、順古故、生善故。",qsrc:"《翻譯名義集》周敦義序，記玄奘之說",
+   good:"名相精確、體系一致，讀者不必擔心讀到被改動過的內容。",
+   blind:"新譯名容易和大眾的習慣脫節，民間至今仍念「觀世音」；而他說「訛謬」的舊譯，有時其實有自己的根據。",
+   scenes:["觀世音，還是觀自在","六百卷","第三個譯本"]},
+ YIJING:{who:"義淨（635–713），從海路到印度；更早走陸路西行、帶回律典的法顯（東晉）。",
+   how:"親眼去看經典所在的地方；翻譯時常加一行小注，說明舊譯怎麼說、印度怎麼做。",
+   quote:"去人成百歸無十，後者安知前者難。",qsrc:"傳為義淨所作的求法詩",
+   good:"第一手的見聞；小注讓讀者知道原本是什麼樣子。",
+   blind:"異國的規範，未必能被本地接受：他譯出的有部律，始終沒有在中國推行。",
+   scenes:["比丘，還是苾芻","要不要把解釋寫進經裡"]},
+ BUKONG:{who:"不空（705–774）；編寫《悉曇字記》的智廣；以及整理三十字母的守溫。",
+   how:"意思可以翻，聲音不能丟；在漢字旁標上「引」「二合」，把梵音保存在漢字裡。",
+   quote:"一秘密故，如陀羅尼。",qsrc:"《翻譯名義集》周敦義序所記「五種不翻」的第一條",
+   good:"咒音得以保存；也讓僧人從梵文字母裡，替漢語整理出聲母的系統。",
+   blind:"一般人難以理解：聲音保存下來了，念的人往往不知道自己在念什麼。",
+   scenes:["皇帝要的那部經","三十個字母"]}
+};
+const AORDER=["SHIGAO","ZHIQIAN","DAOAN","ROSHI","XUANZANG","YIJING","BUKONG"];
+function entryHTML(k,mine){ const t=TYPES[k], g=GLOSS[k];
+  return `<details class="entry${mine?" mine":""}"${mine?" open":""}><summary>${mine?`<span class="minetag">你的類型</span>`:""}<b>${t.name}</b><span class="etitle">${t.title}</span><span>${t.short}</span><span class="more">展開介紹</span></summary><div class="body">
+    <h4>代表人物</h4><p>${g.who}</p>
+    <h4>代表譯作</h4><p>${WORKS[k]}</p>
+    <h4>怎麼翻譯</h4><p>${g.how}</p>
+    <h4>他們留下的話</h4><p class="quote">${g.quote}</p><p class="src">${g.qsrc}</p>
+    <h4>長處</h4><p>${g.good}</p>
+    <h4>可能的盲點</h4><p>${g.blind}</p>
+    <h4>今天</h4><p>${t.today.replace(/^今天：/,"")}</p>
+    <p class="src">遊戲中相關的場景：${g.scenes.map(x=>`〈${x}〉`).join("、")}</p></div></details>`; }
+const atlas=document.createElement("div"); atlas.id="atlas"; atlas.hidden=true; atlas.setAttribute("role","dialog"); atlas.setAttribute("aria-modal","true"); atlas.setAttribute("aria-labelledby","atlasTitle");
+atlas.innerHTML=`<div class="wrap"><div class="ahead"><div><h1 id="atlasTitle">譯經人圖鑑</h1><p class="sub">七種翻譯的態度，各有代表人物、做法、長處，也各有盲點。</p></div><button type="button" class="ghost" id="closeAtlas">關閉</button></div>
+  <div class="atabs" role="tablist"><button type="button" role="tab" id="tabT" aria-selected="true">七種譯經人</button><button type="button" role="tab" id="tabW" aria-selected="false">一個詞的八百年</button></div>
+  <div id="paneT"><div id="atlasBody"></div><div class="anote"><p>七種類型沒有高下之分。八百年的譯經史，就是這幾種態度輪流出現、互相修正的結果：支謙的「秋露子」沒有流傳下來，羅什的「觀世音」後來被玄奘改成「觀自在」，可是民間至今仍念觀世音。</p></div></div>
+  <div id="paneW" hidden><p class="muted" style="margin:12px 0 0">遊戲裡出現過的譯名，在八百年間怎麼變化：</p>${wordsHTML()}</div>
+</div>`;
+document.body.appendChild(atlas);
+let atlasReturn=null;
+function showTab(w){ document.getElementById("paneT").hidden=w; document.getElementById("paneW").hidden=!w; document.getElementById("tabT").setAttribute("aria-selected",String(!w)); document.getElementById("tabW").setAttribute("aria-selected",String(w)); }
+function openAtlas(mine){ atlasReturn=document.activeElement;
+  document.getElementById("atlasBody").innerHTML=AORDER.map(k=>entryHTML(k,k===mine)).join("");
+  showTab(false); atlas.hidden=false; document.body.style.overflow="hidden"; atlas.scrollTop=0;
+  document.getElementById("closeAtlas").focus({preventScroll:true}); }
+function closeAtlas(){ atlas.hidden=true; document.body.style.overflow=""; if(atlasReturn) atlasReturn.focus({preventScroll:true}); }
+document.getElementById("tabT").onclick=()=>showTab(false);
+document.getElementById("tabW").onclick=()=>showTab(true);
+document.getElementById("openAtlas").onclick=()=>openAtlas();
+document.getElementById("closeAtlas").onclick=closeAtlas;
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!atlas.hidden) closeAtlas(); });
+</script>
+</body>
+</html>

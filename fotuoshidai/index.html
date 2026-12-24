@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如果你活在佛陀的時代</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one reading column of debate cards; sticky progress bar; result = friend card + opponent card + ranked bars + per-question review. Palette: palm-leaf ochre on slate, a debate-hall feel. */
+:root{
+  --paper:#f0efe9;
+  --leaf:#fbfaf6;
+  --ink:#20232b;
+  --muted:#5f6472;
+  --rule:#d6d4ca;
+  --accent:#8a5a0c;
+  --accent-soft:#f3e7cf;
+  --far:#3d5a80;
+  --display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#16181d; --leaf:#1f2229; --ink:#ebe9e3; --muted:#a2a6b1; --rule:#343843;
+    --accent:#e0b062; --accent-soft:#3b3020; --far:#8fb0d8;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#16181d; --leaf:#1f2229; --ink:#ebe9e3; --muted:#a2a6b1; --rule:#343843;
+  --accent:#e0b062; --accent-soft:#3b3020; --far:#8fb0d8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;padding-bottom:96px}
+.wrap{max-width:720px;margin:0 auto;padding:32px 18px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:1.8rem}
+h2{font-size:1.3rem}
+.sub{color:var(--muted);margin:6px 0 0}
+.box{background:var(--leaf);border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
+.box ul{margin:6px 0 0;padding-left:1.2em}
+.intro{display:grid;gap:12px;margin:20px 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.82rem;border:1px solid var(--rule);border-radius:999px;padding:0 10px;background:var(--leaf)}
+.q{background:var(--leaf);border:1px solid var(--rule);border-radius:10px;padding:16px 16px 12px;margin:12px 0;display:grid;gap:10px}
+.q.done{border-color:var(--accent)}
+.qhead{display:flex;gap:10px;align-items:flex-start}
+.num{font-family:var(--display);font-weight:900;color:var(--accent);min-width:2.2em;font-variant-numeric:tabular-nums}
+.topic{font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:.05em}
+.qtext{font-weight:500}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;cursor:pointer;font-size:.95rem}
+.opt:hover{border-color:var(--accent)}
+.opt input{margin-top:6px;accent-color:var(--accent);flex:none}
+.opt:has(input:checked){background:var(--accent-soft);border-color:var(--accent)}
+.opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--leaf);border-top:1px solid var(--rule);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.prog{flex:1;display:grid;gap:4px;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.track{height:6px;background:var(--rule);border-radius:3px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);transition:width .2s}
+button{font-family:var(--body);font-size:.95rem;font-weight:700;border:0;border-radius:8px;padding:10px 16px;background:var(--accent);color:var(--leaf);cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#result{margin-top:36px;display:grid;gap:14px}
+.card{background:var(--leaf);border:1px solid var(--rule);border-radius:12px;padding:18px;display:grid;gap:8px}
+.card.friend{border:2px solid var(--accent)}
+.card.far{border-left:4px solid var(--far)}
+.eyebrow{font-size:.82rem;font-weight:700;color:var(--muted)}
+.big{font-family:var(--display);font-weight:900;font-size:1.9rem;line-height:1.2;color:var(--accent)}
+.far .big{font-size:1.4rem;color:var(--far)}
+.nick{font-family:var(--display);font-size:1.05rem}
+.card p{margin:0}
+.card ul{margin:0;padding-left:1.2em}
+.rank{display:grid;gap:8px}
+.rrow{display:grid;grid-template-columns:7.5em 1fr 3.2em;gap:8px;align-items:center;font-size:.9rem;font-variant-numeric:tabular-nums}
+.rtrack{height:10px;background:var(--rule);border-radius:5px;overflow:hidden}
+.rfill{height:100%;border-radius:5px;background:var(--muted)}
+.rrow.top .rfill{background:var(--accent)} .rrow.top span:first-child{font-weight:700;color:var(--accent)}
+.rrow.bot .rfill{background:var(--far)} .rrow.bot span:first-child{font-weight:700;color:var(--far)}
+.review{display:grid;gap:10px;font-size:.9rem}
+.schools{display:grid;gap:14px}
+.school{border-top:1px solid var(--rule);padding-top:12px;display:grid;gap:6px}
+.school ul{margin:0;padding-left:1.2em}
+.shead{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.shead b{font-family:var(--display);font-size:1.1rem}
+.rk{font-size:.78rem;font-weight:700;border-radius:999px;padding:0 8px;border:1px solid var(--rule);color:var(--muted);font-variant-numeric:tabular-nums}
+.rk.f{border-color:var(--accent);color:var(--accent)}
+.rk.b{border-color:var(--far);color:var(--far)}
+.school details summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:.92rem}
+.school details[open]{display:grid;gap:6px}
+.review div{border-top:1px solid var(--rule);padding-top:8px}
+.muted{color:var(--muted)}
+.src{font-size:.8rem;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.sources{margin-top:40px;display:grid;gap:14px}
+.sources p{margin:0}
+@media (prefers-reduced-motion: reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>如果你活在佛陀的時代</h1>
+    <p class="sub">22 個當時的思想爭論：如果你生在兩千五百年前的恆河平原，哪一位老師最容易把你吸引走？</p>
+  </header>
+
+  <section class="intro">
+    <div class="chips" aria-label="參與的思想家">
+      <span class="chip">佛陀</span><span class="chip">尼乾子（耆那教）</span><span class="chip">末伽梨瞿舍利</span><span class="chip">阿耆多</span><span class="chip">富蘭那迦葉</span><span class="chip">婆浮陀迦旃延</span><span class="chip">散若夷</span><span class="chip">婆羅門（奧義書）</span>
+    </div>
+    <div class="box">
+      <b>怎麼玩</b>
+      <ul>
+        <li>每題選一個你直覺最認同的說法，沒有對錯。</li>
+        <li>選項順序每次隨機排列，答完才揭曉每個選項是誰的主張。</li>
+        <li>每位老師的選項都盡量用他們自己的理由來寫，不只用佛教的眼光看他們；選項中不出現人名或學派名稱，答完才揭曉。</li>
+        <li>有幾位老師（富蘭那、婆浮陀、散若夷）的自家文獻沒有留存，選項依他們留下的核心主張推論，出處欄會標明。</li>
+      </ul>
+    </div>
+  </section>
+
+  <main id="quiz"></main>
+
+  <section id="result" aria-live="polite">
+    <div class="card">
+      <h2>結果</h2>
+      <p class="muted">答完 22 題後按「看結果」，這裡會揭曉最容易把你吸引走的老師、你最不可能跟隨的老師、八家的吻合度排行，以及每一題你站在誰那一邊。</p>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>資料來源與限制</h2>
+    <div class="box">
+      <p>六師外道的主張主要見於長部 2《沙門果經》（漢譯《長阿含・沙門果經》），以及增支部 3.61（中阿含《度經》）。耆那教的主張依耆那教自家經典 Ācārāṅga、Sūtrakṛtāṅga 與後來的 Tattvārtha Sūtra；阿耆毘伽派另參考耆那教 Bhagavatī Sūtra 第 15 章；唯物論另參考長部 23《弊宿經》與後來的順世論；婆羅門思想依《梨俱吠陀》與《廣林》《歌者》《卡塔》《蒙查羯》《泰帝利耶》等奧義書。</p>
+    </div>
+    <div class="box">
+      <p><b>限制：</b>六師之中，只有耆那教保存了自己的經典；阿耆毘伽派、富蘭那、婆浮陀、散若夷的原典都已失傳，主要靠佛教與耆那教的記載重建，而這些記載多半出自論敵。富蘭那、婆浮陀、散若夷各只留下一段核心主張，他們的選項是依核心主張推論的。婆羅門思想在佛陀時代正從祭祀轉向奧義書的內在之道，部分選項（例如人生四目標、贖罪儀式）屬於稍後才系統化的說法，出處欄有註明。</p>
+    </div>
+    <details class="box">
+      <summary style="cursor:pointer;font-weight:700">選項與思想家對照（作答後再看）</summary>
+      <div id="key" class="review" style="margin-top:10px"></div>
+    </details>
+  </section>
+</div>
+
+<div class="bar">
+  <div class="in">
+    <div class="prog">
+      <span id="progText">已答 0 / 22</span>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+    <button id="go" disabled>看結果</button>
+  </div>
+</div>
+
+<script>
+const S = {
+  BUD:{name:"佛陀（喬達摩）", nick:"走中道的人", line:"不靠神、不靠命運，也不靠苦行：看清苦怎麼生起，就知道它怎麼止息。",
+    tenets:["一切依因緣生起，也依因緣止息","業的核心是意圖","對不導向離苦的問題保持沉默"], texts:"巴利經藏、漢譯阿含", today:"佛教傳遍亞洲，今天分為南傳、漢傳、藏傳等傳統。"},
+  JAIN:{name:"尼乾子（大雄・耆那教）", nick:"不傷一蟻的苦行者", line:"每個生命都有靈魂；不傷害任何生命，用苦行燒盡舊業，靈魂就能自由。",
+    tenets:["靈魂無數，而且永恆","業是黏附在靈魂上的細微物質","不殺生、苦行，並從多個角度看真理"], texts:"耆那教 Ācārāṅga、Sūtrakṛtāṅga；後來的 Tattvārtha Sūtra", today:"耆那教至今在印度仍有數百萬信徒，嚴格的素食與不殺生傳統影響深遠。"},
+  AJIV:{name:"末伽梨瞿舍利（阿耆毘伽派）", nick:"命運的旅人", line:"一切早已注定；接受命運，走完該走的路，苦自然會結束。",
+    tenets:["命運（niyati）決定一切","所有眾生經過固定的輪迴後自然解脫","嚴格的裸身苦行生活"], texts:"自家經典已失傳；耆那教 Bhagavatī Sūtra 第 15 章與佛典中的記載", today:"阿耆毘伽派延續了一千多年，阿育王曾為他們開鑿巴拉巴爾石窟；中世紀後消失。"},
+  AJIT:{name:"阿耆多翅舍欽婆羅（唯物論）", nick:"只信眼見的人", line:"人由地、水、火、風組成，死後一切消散；與其寄望來世，不如誠實地過好這一生。",
+    tenets:["只有四大是真實的","死後斷滅，沒有來世","布施與祭祀沒有果報"], texts:"長部 2《沙門果經》；長部 23《弊宿經》；後來的順世論（Lokāyata）", today:"順世論是印度少見的唯物論傳統，原典多已散佚，只能從論敵的引述重建。"},
+  PURA:{name:"富蘭那迦葉", nick:"不沾善惡的人", line:"做事的是身體，真正的自己不動；所謂功德與罪過，碰不到它。",
+    tenets:["行為不產生功德與罪過（無作論）","真正的自己不是行為者","善惡只是世間的說法"], texts:"長部 2《沙門果經》；耆那教 Sūtrakṛtāṅga 對無作論的記載", today:"自家文獻沒有留存，只能從佛教與耆那教的記載認識他。"},
+  PAKU:{name:"婆浮陀迦旃延", nick:"萬物不滅的人", line:"世界由七種永恆的要素構成，沒有什麼真的生，也沒有什麼真的滅。",
+    tenets:["地、水、火、風、樂、苦、生命七者永恆","它們不是被造的，也不造作別的","死亡只是要素重新排列"], texts:"長部 2《沙門果經》", today:"他的要素論常被視為後來勝論派（Vaiśeṣika）原子論的先驅之一。"},
+  SANJ:{name:"散若夷毘羅梨沸", nick:"不被答案抓住的人", line:"任何斷言都可能出錯；不肯定、不否定，心才不被爭論擾亂。",
+    tenets:["對一切形上問題不作斷言","四種回答都不說","懸置判斷，保持心的平靜"], texts:"長部 2《沙門果經》", today:"舍利弗與目犍連最初是他的弟子；他的懷疑論常被拿來和古希臘的皮浪比較。"},
+  BRAH:{name:"婆羅門（吠陀與奧義書）", nick:"梵我一如的追尋者", line:"你內在的自我，就是宇宙的終極實在；認識它，就從生死中解脫。",
+    tenets:["自我（阿特曼）就是梵","依業輪迴：如是作，如是成","祭祀、職責與智慧之道"], texts:"《梨俱吠陀》、《廣林奧義書》、《歌者奧義書》", today:"奧義書思想發展為吠檀多哲學，是今天印度教的思想主流。"}
+};
+const DETAIL = {
+  BUD:{self:"佛陀自稱如來，說自己只是重新發現了一條古道。他以緣起說明一切：此有故彼有，此滅故彼滅。他既不接受一切由神或過去業決定，也不接受一切純屬偶然；苦有原因，原因是渴愛，所以苦可以止息。修行上他走中道，既不放縱感官，也不折磨身體。",
+    other:"在其他學派眼中，佛陀是眾多沙門導師之一。耆那教經典批評佛教只重意圖、忽視實際造成的傷害；婆羅門則批評他否定吠陀的權威與種姓制度。"},
+  JAIN:{self:"耆那教認為宇宙中有無數靈魂，每一個的本性都是無限的知、見、喜樂與力量，只因為業的物質黏附而被遮蔽、困在輪迴裡。情緒與行為會讓業流入，所以要以戒律擋住新業、以苦行燒去舊業。對真理，耆那教主張多面論：任何說法都只在某個角度下成立。大雄被尊稱為「勝者」（Jina），耆那教之名即由此而來。",
+    other:"佛典稱他為尼乾子，意思是「離繫者」，記錄他主張一切苦樂都由過去業所致、要以苦行消業（中部 101），也記錄了雙方關於身業與意業何者最重的辯論（中部 56）。"},
+  AJIV:{self:"阿耆毘伽派相信命運（niyati）主宰一切：每個生命都要走過固定的漫長輪迴，智者與愚者都一樣，時候到了苦就自然結束，就像丟出去的線球，線放完了才停。這並沒有讓他們消極；他們過著嚴格的裸身苦行生活，平靜地走完命運的道路。",
+    other:"佛陀認為這種宿命論最有害，因為它讓人放棄努力；增支部把它比作人髮織成的毯子，在一切布料中最差。耆那教經典也記載瞿舍利曾與大雄同行六年，後來分道揚鑣。"},
+  AJIT:{self:"阿耆多只相信能直接經驗的事物：人由地、水、火、風組成，死後各自回歸四大，感官消散於虛空。看不見的來世、靈魂與果報都無法證實，祭祀與布施只是祭司謀生的說法。有意思的是，他本人過著苦行生活，名字的意思是「披著人髮毯的阿耆多」。後來的順世論繼承了這條路線，以知覺作為唯一可靠的知識來源。",
+    other:"佛典把他的主張列為斷見的代表（長部 2）。長部 23《弊宿經》記錄了一位唯物論王族的完整論證，例如秤量死囚生前與死後的重量，想證明並沒有靈魂離開。"},
+  PURA:{self:"富蘭那主張「無作」：不論殺生、偷盜、妄語，或布施、祭祀、自制，都不會帶來罪過或功德。他自己的理由沒有留下來；學者推測，他可能認為真正的自我不是行為者，行為只屬於身體，所以善惡碰不到它。",
+    other:"佛典把他的主張歸為否定道德的邪見，認為它讓人不再為行為負責（長部 2）。"},
+  PAKU:{self:"婆浮陀主張世界由七種要素構成：地、水、火、風、樂、苦、生命。它們不是被造的，也不造作別的，像山峰一樣屹立、像柱子一樣不動。既然要素本身不變，殺生時刀只是從要素之間的縫隙穿過，並沒有誰真正被殺。",
+    other:"佛典把他列為常見與否定業報的代表（長部 2）；後世學者則把他的要素論看作印度原子論思想的早期形態。"},
+  SANJ:{self:"散若夷面對任何形上問題，都拒絕作出斷言：不說是，不說不是，不說又是又不是，也不說既非是也非不是。他的用意，可能是避免因錯誤的斷言而陷入爭論與煩惱，以懸置判斷保持心的平靜。舍利弗與目犍連在成為佛陀的弟子之前，曾經是他的學生。",
+    other:"佛典說他的回答方式「像鰻魚一樣滑溜」，什麼都不肯說（長部 2）。佛陀對某些問題也不回答，但理由不同：不是因為不確定，而是因為那些問題不導向離苦。"},
+  BRAH:{self:"婆羅門傳統以吠陀為天啟。早期以祭祀維繫宇宙的秩序；到了奧義書時代，重心轉向內在：人的自我（阿特曼）就是宇宙的終極實在（梵），「你就是那個」。人依行為與欲望在生死中流轉，「如是作，如是成」；認識到自我就是梵，就能從輪迴中解脫，像河流入海，失去名字與形狀。",
+    other:"佛陀批評殺生的祭祀與以出身決定高下的種姓制度，也以無我回應奧義書的自我觀；但他保留了許多婆羅門的語彙，重新定義「真正的婆羅門」是行為清淨的人。"}
+};
+function detail(k){
+  const d=DETAIL[k], x=S[k];
+  return `<p><b>他怎麼看自己</b></p><p>${d.self}</p><p><b>佛典與其他學派怎麼描述他</b></p><p>${d.other}</p><p><b>主要主張</b></p><ul>${x.tenets.map(t=>`<li>${t}</li>`).join("")}</ul><p class="src">資料來源：${x.texts}</p><p class="src">後來：${x.today}</p>`;
+}
+const NONE = {name:"看不出明顯傾向", nick:"遊方的求道者", line:"每位老師的道場你都去聽過，卻沒有一位能把你留下。佛陀時代很多出家人正是這樣，四處參訪，直到遇見真正說服自己的那一位。"};
+
+const Q = [
+ {
+  "t": "善惡與後果",
+  "q": "你幫助了一個陌生人，或傷害了一個人。這個行為會在你身上留下後果嗎？",
+  "src": "長部 2《沙門果經》；增支部 6.63；《廣林奧義書》4.4.5；耆那教 Tattvārtha Sūtra 第 6 章",
+  "o": [
+   {
+    "x": "會。行為背後的意圖成為條件，在未來帶來相應的苦樂；這不是誰在賞罰，而是因緣的規律。",
+    "s": [
+     "BUD"
+    ]
+   },
+   {
+    "x": "會。行為會吸引極細微的業物質黏附在靈魂上，惡行黏上沉重的、善行黏上輕的，直到被清除為止。",
+    "s": [
+     "JAIN"
+    ]
+   },
+   {
+    "x": "會。人依行為而成就自己：行善成善，行惡成惡，這決定了你下一生的去處。",
+    "s": [
+     "BRAH"
+    ]
+   },
+   {
+    "x": "不會。死後一切回歸四大，沒有一個「你」去承受；行為的後果只存在這一生的人際之間。",
+    "s": [
+     "AJIT"
+    ],
+    "p": {
+     "PURA": 0.5
+    }
+   },
+   {
+    "x": "不會。殺生也好、布施也好，都碰不到真正的自己；所謂功德與罪過，只是世間的說法。",
+    "s": [
+     "PURA"
+    ],
+    "p": {
+     "AJIT": 0.5
+    }
+   },
+   {
+    "x": "行為改變不了什麼；你會做什麼、會受什麼，早已在命運的進程中定好了。",
+    "s": [
+     "AJIV"
+    ]
+   },
+   {
+    "x": "行為只是要素之間的移動，要素本身不增不減，所以沒有誰因此得福或受罪。",
+    "s": [
+     "PAKU"
+    ]
+   },
+   {
+    "x": "有沒有後果？我不說有，也不說沒有，也不說又有又沒有，也不說既非有也非沒有。",
+    "s": [
+     "SANJ"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "命運",
+  "q": "你的人生，可以靠努力改變嗎？",
+  "src": "增支部 3.61（中阿含《度經》）；長部 2；耆那教 Ācārāṅga；《廣林奧義書》",
+  "o": [
+   {
+    "x": "可以。現在的努力就是新的條件；人生既不是全由過去業注定，也不是全憑偶然。",
+    "s": [
+     "BUD"
+    ]
+   },
+   {
+    "x": "可以，而且必須。持戒擋住新業、苦行燒掉舊業，靈魂只能靠自己解放自己。",
+    "s": [
+     "JAIN"
+    ]
+   },
+   {
+    "x": "不能。一切由命運決定，像丟出去的線球，線放完了才會停；智者與愚者都要走完同樣的路。",
+    "s": [
+     "AJIV"
+    ]
+   },
+   {
+    "x": "可以。盡好自己的職責、正確地祭祀與修行，就能改善來生，甚至認識真我而解脫。",
+    "s": [
+     "BRAH"
+    ]
+   },
+   {
+    "x": "能改變的只有這一生的日子；努力是為了把這一生過好，不是為了來世。",
+    "s": [
+     "AJIT"
+    ]
+   },
+   {
+    "x": "能不能改變？這種事我不下判斷。",
+    "s": [
+     "SANJ"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "苦從哪裡來",
+  "q": "人為什麼會受苦？",
+  "src": "增支部 3.61；中部 101《天臆經》；長部 2；《卡塔奧義書》",
+  "o": [
+   {
+    "x": "因為內心的渴求：想要、抓取、抗拒。渴求止息，苦就止息。",
+    "s": [
+     "BUD"
+    ]
+   },
+   {
+    "x": "因為過去造的業。所有苦樂都是舊業的果報，只有把舊業燒盡，苦才會結束。",
+    "s": [
+     "JAIN"
+    ]
+   },
+   {
+    "x": "因為不認識真正的自我：把會變的身體與念頭當成自己，所以在生死中流轉。",
+    "s": [
+     "BRAH"
+    ]
+   },
+   {
+    "x": "沒有原因。眾生受苦、得清淨，都沒有因、也沒有緣，只是命運如此。",
+    "s": [
+     "AJIV"
+    ]
+   },
+   {
+    "x": "因為身體本來就會病、會老、會死，這是四大組成的身體的本然；死了，苦也就結束了。",
+    "s": [
+     "AJIT"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "死後",
+  "q": "人死了以後呢？",
+  "src": "長部 2；《廣林奧義書》4.4.3（毛蟲之喻）；耆那教 Tattvārtha Sūtra 第 10 章",
+  "o": [
+   {
+    "x": "就結束了。身體回歸地、水、火、風，感官消散於虛空；愚者與智者，死後都一樣什麼也不剩。",
+    "s": [
+     "AJIT"
+    ]
+   },
+   {
+    "x": "真正的自我不生不滅；身體死去，它帶著業換上新的身體，像毛蟲從一片草葉爬到另一片。",
+    "s": [
+     "BRAH"
+    ],
+    "p": {
+     "JAIN": 0.5
+    }
+   },
+   {
+    "x": "靈魂永遠不滅，帶著黏附的業去投生；業清除乾淨後，它會升到宇宙的頂端，永遠安住。",
+    "s": [
+     "JAIN"
+    ],
+    "p": {
+     "BRAH": 0.5
+    }
+   },
+   {
+    "x": "只要渴求與無知還在，生命就依條件再起；但沒有一個不變的靈魂從這一生搬到下一生。",
+    "s": [
+     "BUD"
+    ]
+   },
+   {
+    "x": "每個生命都會一再投生，經過固定的漫長劫數，時候到了，苦自然結束，誰都一樣。",
+    "s": [
+     "AJIV"
+    ]
+   },
+   {
+    "x": "構成你的七種要素都不會消失，只是分開、重組；死亡不是消滅，只是重新排列。",
+    "s": [
+     "PAKU"
+    ]
+   },
+   {
+    "x": "死後有沒有來世？我不說有，也不說沒有，也不說又有又沒有，也不說既非有也非沒有。",
+    "s": [
+     "SANJ"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "自我",
+  "q": "你身上有沒有一個永恆不變的「自己」？",
+  "src": "《歌者奧義書》6.8.7（你就是那個）；相應部 22.59；長部 2；耆那教 Ācārāṅga",
+  "o": [
+   {
+    "x": "有。這個內在的自我，就是整個宇宙的終極實在：你就是那個。",
+    "s": [
+     "BRAH"
+    ],
+    "p": {
+     "JAIN": 0.5
+    }
+   },
+   {
+    "x": "有，而且每個生命各有一個。靈魂本性是無限的知見與喜樂，只是被業遮蔽了；連植物、水、土裡都有靈魂。",
+    "s": [
+     "JAIN"
+    ],
+    "p": {
+     "BRAH": 0.5
+    }
+   },
+   {
+    "x": "「生命」是七種永恆要素之一，和地、水、火、風、樂、苦並列，不生不滅。",
+    "s": [
+     "PAKU"
+    ]
+   },
+   {
+    "x": "沒有。所謂心靈，只是四大組合時產生的作用；身體散了，它也就散了。",
+    "s": [
+     "AJIT"
+    ]
+   },
+   {
+    "x": "身體、感受、想法、意志、意識，每一樣都在變，每一樣都不是我。",
+    "s": [
+     "BUD"
+    ]
+   },
+   {
+    "x": "有一個真正的自己，但它什麼都不做；做事的是身體，所以善惡碰不到它。",
+    "s": [
+     "PURA"
+    ]
+   },
+   {
+    "x": "有沒有？我不下判斷。",
+    "s": [
+     "SANJ"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "無心之過",
+  "q": "你走路時，不小心踩死了一隻螞蟻。這算罪過嗎？",
+  "src": "耆那教 Ācārāṅga、Sūtrakṛtāṅga 2.6；增支部 6.63；長部 2",
+  "o": [
+   {
+    "x": "算。不論有沒有故意，傷害生命都會讓業黏上靈魂；所以修行人走路要掃地、喝水要過濾。",
+    "s": [
+     "JAIN"
+    ]
+   },
+   {
+    "x": "不算殺生的罪。業的關鍵在意圖，沒有殺的意圖就沒有殺業；但仍應小心謹慎。",
+    "s": [
+     "BUD"
+    ]
+   },
+   {
+    "x": "沒有誰殺了誰。你和螞蟻都只是要素的組合，就像刀從要素之間的縫隙穿過。",
+    "s": [
+     "PAKU"
+    ]
+   },
+   {
+    "x": "就算是故意的也沒有罪過，更何況是無心的。",
+    "s": [
+     "PURA"
+    ]
+   },
+   {
+    "x": "螞蟻死了就是四大散了，不會有來世的報應；在不在乎，是你自己的事。",
+    "s": [
+     "AJIT"
+    ]
+   },
+   {
+    "x": "踩到它、它死去，都是命運進程的一部分。",
+    "s": [
+     "AJIV"
+    ]
+   },
+   {
+    "x": "這是小過失，可以靠淨化與贖罪的儀式消除。",
+    "s": [
+     "BRAH"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "身與心",
+  "q": "身體的行為、說的話、心裡的念頭，哪一種影響最重？",
+  "src": "中部 56《優波離經》；《法句經》第 1 偈；長部 2",
+  "o": [
+   {
+    "x": "身體的行為最重。真正傷害了生命，比心裡想想嚴重得多。",
+    "s": [
+     "JAIN"
+    ]
+   },
+   {
+    "x": "心裡的意圖最重。一切行為都由心帶領，心念錯了，身口才跟著錯。",
+    "s": [
+     "BUD"
+    ]
+   },
+   {
+    "x": "三者都談不上輕重；沒有來世，行為只在這一生的現實裡有後果。",
+    "s": [
+     "AJIT"
+    ]
+   },
+   {
+    "x": "正確地執行職責與祭祀最重要；但最終的解脫，要靠認識真我的智慧。",
+    "s": [
+     "BRAH"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "苦行",
+  "q": "斷食、曝曬、長年站立這類苦行，對修行有幫助嗎？",
+  "src": "中部 14、85（樂不能由樂得）；相應部 56.11；《廣林奧義書》（tapas）",
+  "o": [
+   {
+    "x": "有，而且是關鍵。苦行像火，能把黏在靈魂上的舊業燒掉；快樂不能由快樂得到，要由苦得到。",
+    "s": [
+     "JAIN"
+    ],
+    "p": {
+     "AJIV": 0.5
+    }
+   },
+   {
+    "x": "苦行是我們的生活方式，但不是為了改變命運，而是坦然走完命運的過程。",
+    "s": [
+     "AJIV"
+    ],
+    "p": {
+     "JAIN": 0.5
+    }
+   },
+   {
+    "x": "沒有幫助。折磨身體和放縱感官一樣，都是走向極端；不苦也不縱樂的中間道路，才走得通。",
+    "s": [
+     "BUD"
+    ]
+   },
+   {
+    "x": "苦行能產生熱力與力量，是修行的一部分；但最高的解脫，要靠認識真我。",
+    "s": [
+     "BRAH"
+    ]
+   },
+   {
+    "x": "既然沒有來世，折磨身體只是白白受苦。",
+    "s": [
+     "AJIT"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "快樂",
+  "q": "人生應該追求快樂嗎？",
+  "src": "長部 2（苦樂如以斗量）；中部 36；耆那教 Ācārāṅga；後來的順世論；婆羅門「人生四目標」（後來的法論系統化）",
+  "o": [
+   {
+    "x": "應該。這一生就是全部，在不傷害別人的前提下好好享受生活，才是明智的。",
+    "s": [
+     "AJIT"
+    ]
+   },
+   {
+    "x": "感官的快樂短暫，追逐會帶來苦；但禪定的寧靜之樂與解脫之樂，不必害怕。",
+    "s": [
+     "BUD"
+    ]
+   },
+   {
+    "x": "不應該。追求感官快樂會吸引更多業；真正的喜樂是靈魂本有的，要靠捨離來顯現。",
+    "s": [
+     "JAIN"
+    ]
+   },
+   {
+    "x": "人生有職責、財富、愛欲、解脫四個目標；在適當的階段追求適當的快樂，最後走向解脫。",
+    "s": [
+     "BRAH"
+    ]
+   },
+   {
+    "x": "快樂和痛苦都是命中注定的份量，像用斗量好的一樣，追不追求都一樣。",
+    "s": [
+     "AJIV"
+    ]
+   },
+   {
+    "x": "快樂和痛苦本身就是永恆的要素，不是誰創造的，也不是誰能增減的。",
+    "s": [
+     "PAKU"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "布施與祭祀",
+  "q": "供養修行人、或舉行祭祀，有用嗎？",
+  "src": "長部 2；長部 5《究羅檀頭經》；《梨俱吠陀》；耆那教 Sūtrakṛtāṅga",
+  "o": [
+   {
+    "x": "有用。祭祀維繫宇宙的秩序，供養祭司能帶來福報，這是古老聖典的教導。",
+    "s": [
+     "BRAH"
+    ]
+   },
+   {
+    "x": "沒有用。布施沒有果報，祭祀也沒有果報；那是祭司謀生的說法。",
+    "s": [
+     "AJIT"
+    ]
+   },
+   {
+    "x": "布施有福報，關鍵在發心與受者的品德；但殺生的祭祀不但無益，反而造惡業。",
+    "s": [
+     "BUD"
+    ],
+    "p": {
+     "JAIN": 0.5
+    }
+   },
+   {
+    "x": "布施給持戒的出家人有功德；但用動物獻祭，是嚴重的暴力。",
+    "s": [
+     "JAIN"
+    ],
+    "p": {
+     "BUD": 0.5
+    }
+   },
+   {
+    "x": "布施不會帶來功德，就像殺生不會帶來罪過一樣。",
+    "s": [
+     "PURA"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "真理可知嗎",
+  "q": "關於世界和人生的終極真相，人能確定知道嗎？",
+  "src": "長部 2；相應部（來看之法）；耆那教多面論（anekāntavāda）；後來的順世論知識論；《奧義書》",
+  "o": [
+   {
+    "x": "不能確定。任何斷言都可能出錯，所以我對每一種說法都不肯定也不否定，心才不被擾亂。",
+    "s": [
+     "SANJ"
+    ]
+   },
+   {
+    "x": "能，但不是靠推理或信仰，而是親自修行、親自看見；這法是「來看」的，智者各自證知。",
+    "s": [
+     "BUD"
+    ]
+   },
+   {
+    "x": "能，但要從多個角度看：每一種說法都只在某個角度下成立；完整的知見，要等靈魂解脫才圓滿。",
+    "s": [
+     "JAIN"
+    ]
+   },
+   {
+    "x": "只能相信親眼所見、親身經驗的；看不見的來世與靈魂無法證實，所以不信。",
+    "s": [
+     "AJIT"
+    ]
+   },
+   {
+    "x": "能。透過聖典的啟示、老師的傳授，加上冥想，可以直接認識宇宙的終極實在。",
+    "s": [
+     "BRAH"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "世界永恆嗎",
+  "q": "這個世界是永恆的，還是有開始、有結束？",
+  "src": "長部 2；中部 63《箭喻小經》；《泰帝利耶奧義書》3.1；耆那教宇宙論",
+  "o": [
+   {
+    "x": "構成世界的要素永恆不變，像山峰一樣屹立、像柱子一樣不動；世界只是它們的組合。",
+    "s": [
+     "PAKU"
+    ]
+   },
+   {
+    "x": "萬物從一個終極的實在而生，依它而活，最後回歸於它。",
+    "s": [
+     "BRAH"
+    ]
+   },
+   {
+    "x": "宇宙沒有開始，也沒有創造者，永遠存在；只是其中的形態不斷變化。",
+    "s": [
+     "JAIN"
+    ]
+   },
+   {
+    "x": "這個問題不必回答：不論答永恆或不永恆，都不能幫人離苦。",
+    "s": [
+     "BUD"
+    ],
+    "p": {
+     "SANJ": 0.5
+    }
+   },
+   {
+    "x": "永恆嗎？我不說是，也不說不是。",
+    "s": [
+     "SANJ"
+    ],
+    "p": {
+     "BUD": 0.5
+    }
+   },
+   {
+    "x": "世界就是四大構成的；沒有創造者，也不需要創造者。",
+    "s": [
+     "AJIT"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "創造者",
+  "q": "世界上的一切，是神安排的嗎？",
+  "src": "增支部 3.61（尊祐論）；《梨俱吠陀》10.90；耆那教 Ādipurāṇa；長部 2",
+  "o": [
+   {
+    "x": "萬物有一個終極的源頭，或一位主宰的神；一切都從它而來。",
+    "s": [
+     "BRAH"
+    ]
+   },
+   {
+    "x": "不是。如果一切都是神安排的，人就沒有理由努力修行；一切依因緣生起。",
+    "s": [
+     "BUD"
+    ],
+    "p": {
+     "JAIN": 0.5,
+     "AJIT": 0.5
+    }
+   },
+   {
+    "x": "沒有創造宇宙的神；值得尊崇的，是靠自己修行而解脫的完美靈魂。",
+    "s": [
+     "JAIN"
+    ],
+    "p": {
+     "BUD": 0.5,
+     "PAKU": 0.5
+    }
+   },
+   {
+    "x": "不是神，是命運；連神也改變不了命運。",
+    "s": [
+     "AJIV"
+    ]
+   },
+   {
+    "x": "沒有誰創造；構成世界的要素本來就在，不是被造出來的。",
+    "s": [
+     "PAKU"
+    ],
+    "p": {
+     "JAIN": 0.5,
+     "AJIT": 0.5
+    }
+   },
+   {
+    "x": "沒有神，只有四大。",
+    "s": [
+     "AJIT"
+    ],
+    "p": {
+     "PAKU": 0.5
+    }
+   }
+  ]
+ },
+ {
+  "t": "解脫",
+  "q": "最終的自由，是什麼樣子？",
+  "src": "《蒙查羯奧義書》3.2.8（河入大海）；耆那教 Tattvārtha Sūtra 第 10 章；中部 72《火婆蹉經》；長部 2",
+  "o": [
+   {
+    "x": "認識到自我就是宇宙的終極實在，像河流入大海，失去名字和形狀，與一切合而為一。",
+    "s": [
+     "BRAH"
+    ]
+   },
+   {
+    "x": "靈魂擺脫一切業的重量，升到宇宙的頂端，永遠安住在無限的知見與喜樂中，仍然是它自己。",
+    "s": [
+     "JAIN"
+    ]
+   },
+   {
+    "x": "貪、瞋、癡徹底止息，苦也就止息；像火熄滅了，不能說它去了東西南北。",
+    "s": [
+     "BUD"
+    ]
+   },
+   {
+    "x": "走完命運定好的輪迴，時候到了，苦就自然結束。",
+    "s": [
+     "AJIV"
+    ]
+   },
+   {
+    "x": "沒有什麼解脫；死亡就是一切的結束，好好過完這一生就夠了。",
+    "s": [
+     "AJIT"
+    ]
+   },
+   {
+    "x": "解脫是什麼？我不下判斷；但不執著任何見解，心就能平靜。",
+    "s": [
+     "SANJ"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "心與身體",
+  "q": "你的心，和你的身體是什麼關係？",
+  "src": "長部 2；長部 23《弊宿經》；《卡塔奧義書》1.3.3（馬車之喻）；相應部 12.67",
+  "o": [
+   {
+    "x": "心是身體產生的作用；身體壞了，心也就沒了。",
+    "s": [
+     "AJIT"
+    ]
+   },
+   {
+    "x": "靈魂和身體是兩種東西：靈魂會覺知；身體是物質，靠業和靈魂綁在一起。",
+    "s": [
+     "JAIN"
+    ]
+   },
+   {
+    "x": "身體只是自我的車子；真正的自我是純粹的覺知，是身體、感官、念頭背後的觀照者。",
+    "s": [
+     "BRAH"
+    ]
+   },
+   {
+    "x": "心和身互相依靠，像兩束蘆葦互相倚靠；哪一個都不是我。",
+    "s": [
+     "BUD"
+    ]
+   },
+   {
+    "x": "身體由地、水、火、風組成，生命是另一種永恆的要素；它們湊在一起，就是一個人。",
+    "s": [
+     "PAKU"
+    ]
+   },
+   {
+    "x": "做事的是身體；真正的自己在身體之外，從不參與。",
+    "s": [
+     "PURA"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "吃肉",
+  "q": "修行人可以吃肉嗎？",
+  "src": "耆那教 Ācārāṅga；中部 55《耆婆經》；婆羅門祭祀規定（後來的《摩奴法論》）",
+  "o": [
+   {
+    "x": "不可以。連根莖類蔬菜都最好避免，因為裡面有無數小生命。",
+    "s": [
+     "JAIN"
+    ]
+   },
+   {
+    "x": "出家人吃別人供養的食物；只要不是看到、聽到或懷疑是特地為自己殺的，就可以吃。",
+    "s": [
+     "BUD"
+    ]
+   },
+   {
+    "x": "要看種姓與祭祀的規定：祭祀用過的肉可以吃，但素食被視為更清淨。",
+    "s": [
+     "BRAH"
+    ]
+   },
+   {
+    "x": "吃什麼都可以，這是這一生的事。",
+    "s": [
+     "AJIT"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "衣著",
+  "q": "修行人應該穿衣服嗎？",
+  "src": "耆那教 Ācārāṅga（大雄裸身）；耆那教 Bhagavatī Sūtra 第 15 章；律藏；《奧義書》（遁世者）",
+  "o": [
+   {
+    "x": "最好完全不穿。衣服也是一種擁有，徹底的捨離連衣服都要放下。",
+    "s": [
+     "JAIN",
+     "AJIV"
+    ]
+   },
+   {
+    "x": "穿簡單的衣服就好；裸身不能淨化人，重要的是內心。",
+    "s": [
+     "BUD"
+    ]
+   },
+   {
+    "x": "依人生的階段而定：在家時依身分穿著，晚年出家遊行時，才捨棄世俗的一切。",
+    "s": [
+     "BRAH"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "種姓",
+  "q": "一個人高貴與否，是由出身決定的嗎？",
+  "src": "《梨俱吠陀》10.90（原人歌）；《經集》136；中部 98；耆那教 Uttarādhyayana 第 25 章；後來的順世論",
+  "o": [
+   {
+    "x": "是。不同的出身來自宇宙原初之人身體的不同部位，各有職責；祭司階層出自口，負責誦讀聖典與祭祀。",
+    "s": [
+     "BRAH"
+    ]
+   },
+   {
+    "x": "不是。一個人不是因出生而高貴，而是因行為而高貴。",
+    "s": [
+     "BUD"
+    ],
+    "p": {
+     "JAIN": 0.5
+    }
+   },
+   {
+    "x": "不是。靈魂沒有出身高低；真正高貴的，是不傷害任何生命、持守戒律的人。",
+    "s": [
+     "JAIN"
+    ],
+    "p": {
+     "BUD": 0.5
+    }
+   },
+   {
+    "x": "人都是四大組成的，沒有高下；種姓是祭司編造出來的。",
+    "s": [
+     "AJIT"
+    ],
+    "p": {
+     "BUD": 0.5
+    }
+   }
+  ]
+ },
+ {
+  "t": "無解的問題",
+  "q": "遇到「宇宙有沒有邊界」這種沒人能確定的問題，你會怎麼回應？",
+  "src": "長部 2（鰻魚之喻）；中部 63《箭喻小經》；耆那教七分說（syādvāda）",
+  "o": [
+   {
+    "x": "不說有、不說沒有、不說又有又沒有、不說既非有也非沒有；不讓自己被任何答案抓住。",
+    "s": [
+     "SANJ"
+    ],
+    "p": {
+     "BUD": 0.5
+    }
+   },
+   {
+    "x": "把它放下。不是因為不知道，而是回答它不能幫人離苦；就像中了毒箭，先拔箭，不必先問箭是誰射的。",
+    "s": [
+     "BUD"
+    ],
+    "p": {
+     "SANJ": 0.5
+    }
+   },
+   {
+    "x": "從某個角度說它有邊，從另一個角度說它沒有邊；每一種說法都只對了一部分。",
+    "s": [
+     "JAIN"
+    ]
+   },
+   {
+    "x": "既然無法用經驗驗證，就沒有意義，不必討論。",
+    "s": [
+     "AJIT"
+    ]
+   },
+   {
+    "x": "透過聖典與冥想，去認識那超越一切邊界的終極實在。",
+    "s": [
+     "BRAH"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "什麼是好",
+  "q": "什麼樣的行為算是「好」的？",
+  "src": "中部 61；增支部 3.65；耆那教 Ācārāṅga；婆羅門法論；長部 2",
+  "o": [
+   {
+    "x": "不傷害自己、也不傷害別人，能讓貪、瞋、癡減少的，就是好的。",
+    "s": [
+     "BUD"
+    ]
+   },
+   {
+    "x": "不傷害任何生命，連最微小的生命也不傷害，就是最高的善。",
+    "s": [
+     "JAIN"
+    ]
+   },
+   {
+    "x": "盡好自己身分與人生階段的職責（法），就是好的。",
+    "s": [
+     "BRAH"
+    ]
+   },
+   {
+    "x": "其實沒有真正的好壞；殺生偷盜也好，行善布施也好，都不會在你身上留下什麼。",
+    "s": [
+     "PURA"
+    ]
+   },
+   {
+    "x": "能讓這一生活得好、又不害人的，就是好；不必為了來世的獎賞。",
+    "s": [
+     "AJIT"
+    ]
+   },
+   {
+    "x": "好壞都是命中注定的；你只是在演完自己的那一份。",
+    "s": [
+     "AJIV"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "業是什麼",
+  "q": "「業」到底是什麼？",
+  "src": "耆那教 Tattvārtha Sūtra 第 8 章；增支部 6.63；《廣林奧義書》4.4.5；長部 2",
+  "o": [
+   {
+    "x": "是一種極細微的物質，隨著行為與情緒流入、黏住靈魂，像灰塵黏在抹了油的身上。",
+    "s": [
+     "JAIN"
+    ]
+   },
+   {
+    "x": "業就是意志；有了意志，就透過身體、言語、心念去造作。",
+    "s": [
+     "BUD"
+    ]
+   },
+   {
+    "x": "業是行為，包括祭祀；它的力量會延續，決定你下一生的去處。",
+    "s": [
+     "BRAH"
+    ]
+   },
+   {
+    "x": "沒有你能主宰的業；一切早已注定。",
+    "s": [
+     "AJIV"
+    ]
+   },
+   {
+    "x": "業沒有果報，所以根本談不上業。",
+    "s": [
+     "AJIT",
+     "PURA"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "修行的關鍵",
+  "q": "修行最重要的是什麼？",
+  "src": "相應部 56.11；耆那教 Tattvārtha Sūtra 1.1（三寶）；《廣林奧義書》2.4.5；長部 2",
+  "o": [
+   {
+    "x": "如實看見苦怎麼生起、怎麼止息，並從見解、言語、行為、生活、專注等八個面向去修正自己。",
+    "s": [
+     "BUD"
+    ]
+   },
+   {
+    "x": "正確的信念、正確的知識、正確的行為：嚴格持守不殺生等五大誓戒。",
+    "s": [
+     "JAIN"
+    ]
+   },
+   {
+    "x": "認識真我：聽聞、思惟、冥想「我就是宇宙的終極實在」。",
+    "s": [
+     "BRAH"
+    ]
+   },
+   {
+    "x": "不執著任何見解，心不被爭論擾亂。",
+    "s": [
+     "SANJ"
+    ]
+   },
+   {
+    "x": "坦然接受命運，過嚴格的出家生活，等待時候到來。",
+    "s": [
+     "AJIV"
+    ]
+   },
+   {
+    "x": "沒有什麼修行；誠實地面對這一生就好。",
+    "s": [
+     "AJIT"
+    ]
+   }
+  ]
+ }
+];
+
+const answers = new Array(Q.length).fill(null);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const quiz = document.getElementById("quiz");
+Q.forEach((item,i)=>{
+  const card = document.createElement("fieldset");
+  card.className="q"; card.style.margin="12px 0";
+  const idx = shuffle(item.o.map((_,k)=>k));
+  card.innerHTML = `<div class="qhead"><span class="num">${String(i+1).padStart(2,"0")}</span>
+    <div><div class="topic">${item.t}</div><div class="qtext">${item.q}</div></div></div>
+    <div class="opts">${idx.map(k=>`<label class="opt" for="q${i}-${k}"><input type="radio" name="q${i}" id="q${i}-${k}" value="${k}"><span>${item.o[k].x}</span></label>`).join("")}</div>`;
+  card.addEventListener("change", e=>{ answers[i]=+e.target.value; card.classList.add("done"); update(); });
+  quiz.appendChild(card);
+});
+const fill=document.getElementById("fill"), progText=document.getElementById("progText"), go=document.getElementById("go");
+function update(){ const n=answers.filter(a=>a!==null).length; progText.textContent=`已答 ${n} / ${Q.length}`; fill.style.width=(n/Q.length*100)+"%"; go.disabled=n<Q.length; }
+
+function score(ans){
+  const keys=Object.keys(S); const res={};
+  keys.forEach(k=>{
+    const wt=(o)=>o.s.includes(k)?1:((o.p&&o.p[k])||0);
+    const mapped=Q.map((q,i)=>i).filter(i=>Q[i].o.some(o=>o.s.includes(k)) && !Q[i].o[ans[i]].skip);
+    const hit=mapped.filter(i=>wt(Q[i].o[ans[i]])===1);
+    const part=mapped.filter(i=>{const w=wt(Q[i].o[ans[i]]); return w>0&&w<1;});
+    const miss=mapped.filter(i=>wt(Q[i].o[ans[i]])===0);
+    let sum=0, E=0, V=0;
+    mapped.forEach(i=>{
+      const opts=Q[i].o.filter(o=>!o.skip); const ws=opts.map(wt);
+      const m=ws.reduce((a,b)=>a+b,0)/ws.length; const m2=ws.reduce((a,b)=>a+b*b,0)/ws.length;
+      E+=m; V+=m2-m*m; sum+=wt(Q[i].o[ans[i]]);
+    });
+    const z = V>0 ? (sum-E)/Math.sqrt(V) : 0;
+    res[k]={pct: mapped.length? sum/mapped.length : 0, z, hit, part, miss, n:mapped.length};
+  });
+  const rank=keys.slice().sort((a,b)=>res[b].z-res[a].z);
+  const top=res[rank[0]].z, second=res[rank[1]].z;
+  const gap=top-second;
+  let tier;
+  if (top<ZT.flat) tier="flat";
+  else if (gap<ZT.close) tier="close";
+  else if (top>=ZT.strong && gap>=ZT.strongGap) tier="strong";
+  else tier="lean";
+  const low=Math.min(...keys.map(k=>res[k].z));
+  const bottoms=keys.filter(k=>res[k].z-low<0.15).sort((a,b)=>res[a].z-res[b].z);
+  return {res, rank, tier, gap, bottom:bottoms[0], bottoms};
+}
+const ZT={flat:1.6, close:0.35, strong:3.2, strongGap:1.0};
+const pctText=p=>Math.round(p*100)+"%";
+const listQ=arr=>arr.map(i=>`第 ${i+1} 題（${Q[i].t}）`).join("、");
+
+go.addEventListener("click", ()=>{
+  const r=score(answers); const R=document.getElementById("result");
+  const f=r.rank[0], fr=S[f], b=r.bottom, br=S[b];
+  const eggs=answers.map((a,i)=>Q[i].o[a].egg?{i,egg:Q[i].o[a].egg}:null).filter(Boolean);
+  const TIER={strong:"鐵桿",lean:"傾向",close:"險勝"};
+  let friendHTML;
+  if (r.tier==="flat"){
+    friendHTML=`<div class="card friend"><span class="eyebrow">你的結果</span><div class="big">${NONE.name}</div><div class="nick">稱號：${NONE.nick}</div><p>${NONE.line}</p><p class="muted">你和每一派的吻合程度，都沒有明顯超出隨機作答的範圍。</p><p><b>雖然拉不開差距，但最接近你的是${fr.name}（${fr.nick}）</b></p>${detail(f)}</div>`;
+  } else {
+    const s2=S[r.rank[1]];
+    const tierLine = r.tier==="strong" ? `你和${fr.name}的立場高度一致，而且明顯領先第二名，如果活在那個時代，你很可能會成為他的弟子。`
+      : r.tier==="close" ? `和第二名的${s2.name}（${pctText(r.res[r.rank[1]].pct)}）幾乎並列，兩位老師都很吸引你。`
+      : `你明顯會被${fr.name}吸引；第二名是${s2.name}（${pctText(r.res[r.rank[1]].pct)}）。`;
+    friendHTML=`<div class="card friend"><span class="eyebrow">最容易把你吸引走的老師・${TIER[r.tier]}</span><div class="big">${r.tier==="close"?"險勝：":""}${fr.name}</div><div class="nick">稱號：${fr.nick}　吻合度 ${pctText(r.res[f].pct)}（${r.res[f].hit.length}/${r.res[f].n} 題）</div><p>${fr.line}</p><p class="muted">${tierLine}</p>
+      ${detail(f)}
+      <p><b>你們想法相同的題目：</b>${listQ(r.res[f].hit)||"無"}</p></div>`;
+  }
+  const farHTML=`<div class="card far"><span class="eyebrow">你最不可能跟隨的老師</span><div class="big">${br.name}</div>${r.bottoms.length>1?`<p class="muted">同樣墊底的還有${r.bottoms.slice(1).map(k=>S[k].name).join("、")}。</p>`:""}<div class="nick">稱號：${br.nick}　吻合度 ${pctText(r.res[b].pct)}</div><p>${br.line}</p>
+    ${detail(b)}
+    <p><b>你們意見相反的題目：</b>${listQ(r.res[b].miss)||"無"}</p></div>`;
+  const rankHTML=`<div class="card"><h3>八家吻合度</h3><div class="rank">${r.rank.map(k=>`<div class="rrow ${k===f&&r.tier!=="flat"?"top":""} ${k===b?"bot":""}"><span>${S[k].name}</span><div class="rtrack"><div class="rfill" style="width:${r.res[k].pct*100}%"></div></div><span>${pctText(r.res[k].pct)}</span></div>`).join("")}</div>
+    <p class="src">吻合度＝你和這位老師想法相同的題數 ÷ 他有明確立場的題數；思想相通的選項互給半題（例如佛陀與耆那教都反對種姓）。排名比的是「你比隨機作答多吻合多少」，所以題數少的老師不會因此佔便宜或吃虧，偶爾會出現百分比較低、排名卻較前面的情況。</p></div>`;
+  const eggHTML = eggs.length ? `<div class="card"><span class="eyebrow">彩蛋</span>${eggs.map(e=>`<p>第 ${e.i+1} 題你選的立場，屬於<b>${e.egg}</b>。${e.egg}留下的獨特主張太少，不列入排行。</p>`).join("")}</div>` : "";
+  const reviewHTML=`<div class="card"><h3>每一題你站在誰那一邊</h3><div class="review">${Q.map((q,i)=>{const o=q.o[answers[i]]; const who=(o.skip?"跳過，不計分":o.s.length?o.s.map(k=>S[k].name).join("、"):(o.egg+"（不計分）"))+(o.p?"；與"+Object.keys(o.p).map(k=>S[k].name).join("、")+"部分相容":""); return `<div><b>${i+1}. ${q.t}</b>：${who}<br><span class="muted">${o.x}</span><br><span class="src">${q.src}</span></div>`;}).join("")}</div></div>`;
+  const allHTML=`<div class="card"><h3>認識八位思想家</h3><p class="muted">依你的吻合度排序。每一位都可以展開，看他怎麼看自己、別人怎麼看他，以及你的第二名、第三名和離你最遠的那幾位在想什麼。</p><div class="schools">${r.rank.map((k,i)=>{
+    const tag = (k===f && r.tier!=="flat") ? `<span class="rk f">最吸引你</span>` : (k===b ? `<span class="rk b">最不可能跟隨</span>` : "");
+    return `<div class="school"><div class="shead"><span class="rk">第 ${i+1} 名・${pctText(r.res[k].pct)}</span><b>${S[k].name}</b><span class="muted">${S[k].nick}</span>${tag}</div>
+      <p>${S[k].line}</p><ul>${S[k].tenets.map(t=>`<li>${t}</li>`).join("")}</ul>
+      <p class="src">你們立場相同 ${r.res[k].hit.length} 題、相反 ${r.res[k].miss.length} 題（他有立場的題目共 ${r.res[k].n} 題）</p>
+      <details><summary>看他的思想</summary>${detail(k)}</details></div>`;}).join("")}</div></div>`;
+  R.innerHTML = friendHTML + farHTML + eggHTML + rankHTML + allHTML + reviewHTML +
+    `<div class="actions"><button id="copy" class="ghost">複製結果</button><button id="reset" class="ghost">重新作答</button></div><p id="copied" class="muted" style="margin:0;font-size:.85rem"></p>`;
+  R.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  document.getElementById("copy").onclick=async()=>{
+    const txt = `如果你活在佛陀的時代\n` + (r.tier==="flat"?`結果：${NONE.name}（${NONE.nick}）`:`最容易把我吸引走的（${TIER[r.tier]}）：${fr.name}（${fr.nick}）${pctText(r.res[f].pct)}`) + `\n最不可能跟隨：${br.name}（${br.nick}）${pctText(r.res[b].pct)}\n` + r.rank.map(k=>`${S[k].name} ${pctText(r.res[k].pct)}`).join("｜");
+    try{ await navigator.clipboard.writeText(txt); document.getElementById("copied").textContent="已複製。"; }catch(e){ document.getElementById("copied").textContent="瀏覽器不允許複製，請手動選取上方文字。"; }
+  };
+  document.getElementById("reset").onclick=()=>location.reload();
+});
+document.getElementById("key").innerHTML = Q.map((q,i)=>`<div><b>${i+1}. ${q.t}</b>　${q.q}${q.o.map(o=>`<br>・${o.x}<span class="src">　→ ${o.skip?"跳過，不計分":o.s.length?o.s.map(k=>S[k].name).join("、"):o.egg+"（不計分）"}${o.p?"；"+Object.keys(o.p).map(k=>S[k].name).join("、")+"計半題":""}</span>`).join("")}<br><span class="src">${q.src}</span></div>`).join("");
+update();
+</script>
+</body>
+</html>

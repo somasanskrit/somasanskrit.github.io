@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>譯事三難</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE 夜裡的案頭，安靜，像真的坐下來譯一段經
+   IDEA 玩家親手譯四句梵文，最後與四位古代譯經人並排
+   COLOUR 墨夜底、宣紙、貝葉褐、硃砂紅、稻穗綠作點綴 */
+:root{color-scheme:dark;--bg:#1a1713;--ink:#ece4d4;--mute:#aa9f8d;--paper:#f0e7d3;--pink:#2a2118;--leaf:#c49b5a;--leafd:#7d5f30;--red:#c8402a;--line:#3b3329;--card:#231e19;--rice:#9bb06a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Serif TC","Songti TC",serif;overflow-x:clip}
+[hidden]{display:none !important}
+.iast,i.ia{font-family:"Noto Serif",Georgia,serif;font-style:italic}
+.deva{font-family:"Noto Serif Devanagari",serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px max(5vw,16px) 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line)}
+.top b{font-size:20px;font-weight:900;letter-spacing:.08em}
+.top span{color:var(--mute);font-size:13px}
+.dots{display:flex;gap:6px}
+.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--leafd)}
+.dots i.on{background:var(--red);border-color:var(--red)}
+.dots i.now{border-color:var(--leaf);background:transparent;box-shadow:0 0 0 2px #c49b5a44}
+/* cover */
+.cover{min-height:calc(100svh - 60px);display:grid;align-content:center;gap:18px;padding:32px 0}
+.cover .brand{color:var(--leaf);font-size:14px;letter-spacing:.06em}
+.cover h1{margin:0;font-size:clamp(42px,9vw,72px);font-weight:900;letter-spacing:.12em;line-height:1.1}
+.cover .sub{margin:0;color:var(--mute);font-size:17px}
+.cover .intro p{margin:0 0 10px;max-width:34em;color:#dcd2c1}
+.stalk{width:56px;height:auto}
+.tags{color:var(--mute);font-size:13px;letter-spacing:.04em}
+.btn{font:inherit;font-size:17px;font-weight:600;min-height:48px;padding:10px 26px;border-radius:6px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.btn:disabled{background:#433a2f;color:#8f8573;cursor:not-allowed}
+.btn.ghost{background:transparent;border:1px solid var(--leafd);color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
+/* step */
+.era{color:var(--leaf);font-size:14px}
+h2{margin:2px 0 10px;font-size:clamp(24px,5vw,32px);font-weight:900;line-height:1.3}
+.leaf{background:linear-gradient(170deg,#cfa868,#b98e4f);color:#2a1d0c;border-radius:12px;padding:16px 22px;position:relative;box-shadow:inset 0 0 0 1px #8d6a36,0 10px 22px -16px #000}
+.leaf::before,.leaf::after{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-4px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px #8d6a36}
+.leaf::before{left:8px}.leaf::after{right:8px}
+.leaf .lab{font-size:13px;color:#5a4220}
+.leaf .deva{font-size:clamp(19px,4.4vw,24px);line-height:1.7}
+.leaf .ia{font-size:16px;color:#4a3414;margin-top:2px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:14px 0}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;line-height:1.45}
+.chip i{display:block;font-family:"Noto Serif",Georgia,serif;font-size:17px;color:#f3d9a6}
+.chip b{display:block;font-size:16px;font-weight:600}
+.chip small{display:block;font-size:13px;color:var(--mute)}
+.chip em{display:block;font-style:normal;font-size:12.5px;color:var(--rice);line-height:1.4;margin-top:2px}
+.gt{font:inherit;font-size:inherit;color:var(--rice);background:none;border:0;padding:0;border-bottom:1px dotted var(--rice);cursor:pointer}
+.gbtn{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:20;font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid var(--rice);background:#202319;color:#dfe6cf;cursor:pointer;box-shadow:0 8px 18px -8px #000}
+.mask{position:fixed;inset:0;background:#0008;z-index:30}
+.sheet{position:fixed;z-index:31;background:#211d18;border:1px solid var(--leafd);display:flex;flex-direction:column;right:16px;top:16px;bottom:16px;width:min(380px,calc(100vw - 32px));border-radius:12px;box-shadow:0 20px 40px -10px #000}
+.sheet header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sheet header b{font-size:17px}
+.sheet .x{font:inherit;font-size:22px;line-height:1;width:40px;height:40px;border-radius:50%;border:0;background:#2c261f;color:var(--ink);cursor:pointer}
+.sheet .body{overflow-y:auto;padding:6px 16px 18px}
+.sheet h4{margin:14px 0 4px;color:var(--leaf);font-size:14px;font-weight:600}
+.gi{padding:8px 10px;border-radius:6px;margin:2px -10px}
+.gi b{color:var(--ink);font-weight:600}
+.gi .here{font-size:11.5px;color:var(--rice);border:1px solid var(--rice);border-radius:3px;padding:0 4px;margin-left:6px;vertical-align:2px}
+.gi p{margin:2px 0 0;font-size:14.5px;color:#dcd2c1;line-height:1.6}
+.gi p i{font-family:"Noto Serif",Georgia,serif;color:#f3d9a6}
+.gi.hl{background:#33402a;transition:background .3s}
+@media(max-width:560px){.sheet{left:0;right:0;top:auto;bottom:0;width:auto;max-height:72vh;border-radius:14px 14px 0 0}}
+.cheat ul{margin:6px 0 0;padding-left:18px;color:#dcd2c1}.cheat li{margin:2px 0}.cheat li b{color:var(--leaf);font-weight:600}
+.hint{border-left:3px solid var(--rice);background:#202319;padding:8px 14px;margin:0 0 14px;color:#dfe6cf;font-size:15px}
+.hint b{color:var(--rice);font-weight:600;margin-right:6px}
+details.lit{margin:0 0 14px;font-size:15px;color:var(--mute)}
+details.lit summary{cursor:pointer;color:var(--leaf)}
+details.lit p{margin:6px 0 0;color:#dcd2c1}
+.paper{background:var(--paper);color:var(--pink);border-radius:4px;padding:16px 18px 12px;box-shadow:0 2px 0 #c7bba2,0 20px 30px -20px #000}
+.paper label{font-size:13px;color:#6f6250;display:block;margin-bottom:4px}
+textarea{width:100%;min-height:96px;resize:vertical;font:inherit;font-size:20px;font-weight:600;line-height:1.6;letter-spacing:.04em;color:var(--pink);background:transparent;border:0;border-bottom:1px dashed #b9ac94;padding:4px 2px}
+textarea::placeholder{color:#a99c84;font-weight:400;font-size:16px;letter-spacing:0}
+.count{font-size:12px;color:#8a7b62;text-align:right;margin-top:4px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+/* mine */
+.scroll{background:var(--paper);color:var(--pink);border-radius:4px;padding:clamp(22px,5vw,40px);box-shadow:0 2px 0 #c7bba2,0 24px 36px -22px #000;background-image:repeating-linear-gradient(90deg,transparent 0 47px,#e2d6bd 47px 48px)}
+.scroll .t{font-size:14px;color:#6f6250;margin:0 0 8px}
+.scroll p.l{font-size:clamp(20px,4.6vw,26px);font-weight:600;line-height:1.7;margin:0 0 6px;letter-spacing:.04em}
+.scroll p.l.empty{color:#a99c84;font-weight:400;font-size:17px}
+.scroll .sig{margin-top:14px;text-align:right;font-size:15px;color:#6f6250}
+.sigin{display:flex;gap:8px;align-items:center;margin:14px 0 0;font-size:14px;color:var(--mute)}
+.sigin input{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px;width:12em}
+/* reveal */
+.rv{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.rv .src{font-size:14px;color:var(--mute)}
+.rv .src i{color:#f3d9a6}
+.row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:4px 12px;padding:9px 0;border-top:1px solid var(--line);align-items:baseline}
+.row:first-of-type{border-top:0}
+.row .who{font-size:14px;color:var(--leaf);line-height:1.4}
+.row .who small{display:block;color:var(--mute);font-size:12px}
+.row .tx{font-size:18px;line-height:1.6}
+.row .tx b{color:#ffb39e;font-weight:600}
+.row .tx.none{font-size:15px;color:var(--mute)}
+.row.me{background:#2c241c;margin:0 -10px;padding:9px 10px;border-radius:6px;border-top:0}
+.row.me .who{color:#ffb39e}
+.why{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.why li{font-size:15px;color:#e1d7c6;padding-left:14px;border-left:2px solid var(--leafd)}
+.tbl{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--leaf);font-weight:600;font-size:13px}
+td:first-child{font-family:"Noto Serif",Georgia,serif;font-style:italic;color:#f3d9a6}
+.close{font-size:clamp(19px,4vw,23px);font-weight:600;border-left:3px solid var(--red);padding:4px 0 4px 16px;margin:28px 0 8px;line-height:1.6}
+.close small{display:block;font-size:14px;color:var(--mute);font-weight:400;margin-top:6px}
+.foot{font-size:13px;color:var(--mute);margin-top:22px}
+.toast{font-size:14px;color:var(--rice)}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}.row .who small{display:inline;margin-left:6px}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.vols{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.vols div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.vols b{display:block;color:var(--leaf)}.vols span{font-size:14px;color:var(--mute)}
+h3.pick{font-size:17px;margin:20px 0 10px}
+.lens{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.len{font:inherit;text-align:left;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;cursor:pointer;min-height:64px}
+.len b{display:block;font-size:20px}.len span{font-size:14px;color:var(--mute);letter-spacing:.06em}
+.len.on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.gin{width:100%;font:inherit;font-size:20px;font-weight:600;color:var(--pink);background:#fffaf0;border:1px solid #cdbf9f;border-radius:6px;padding:8px 10px;margin:6px 0 10px}
+.gin::placeholder{color:#b9ac94;letter-spacing:.2em}
+.gl5{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.gl5 span{width:clamp(40px,11vw,52px);height:clamp(40px,11vw,52px);border:1.5px solid #b9a47c;display:grid;place-items:center;font-size:clamp(22px,6vw,28px);font-weight:600;color:var(--pink);background:#fbf5e6}
+.gl5 span.over{border-color:var(--red);border-style:dashed;color:var(--red)}
+.gl5.past span{width:clamp(30px,8vw,36px);height:clamp(30px,8vw,36px);font-size:clamp(17px,4.4vw,20px);border-color:#d6c8a8;color:#6f6250;background:transparent}
+.poem.big .gl5 span{background:transparent}
+.vgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:16px}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.vcard.me{background:var(--paper);color:var(--pink);border-color:var(--paper)}
+.vcard .vh{font-size:14px;color:var(--leaf);margin-bottom:6px;line-height:1.4}
+.vcard.me .vh{color:var(--red)}
+.vcard .vh small{display:block;color:var(--mute);font-size:12px}
+.vcard.me .vh small{color:#6f6250}
+.dots i.gap{margin-left:8px}
+.bridge{background:#1f1b16;border:1px dashed var(--leafd);border-radius:8px;padding:10px 16px;margin:4px 0 14px}
+.bridge>b{color:var(--leaf);font-size:15px}.bridge p{margin:6px 0 0;color:#dcd2c1;font-size:15px}
+.combo p.l.bridge-l{font-size:14px;font-weight:400;color:#8a7b62;letter-spacing:0;margin:6px 0}
+p.bridge-r{margin:22px 0 -10px;color:var(--mute);font-size:14.5px;text-align:center}
+.sharetag{display:inline-block;margin:0 0 12px;padding:4px 12px;border-radius:14px;background:#2a1c17;border:1px solid var(--red);color:#ffd9cc;font-size:14px}
+#imgdlg .mask{position:fixed;inset:0;background:#000a;z-index:40}
+.imgbox{position:fixed;z-index:41;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 24px));max-height:calc(100svh - 24px);overflow:auto;background:#211d18;border:1px solid var(--leafd);border-radius:12px;padding:12px 16px 16px}
+.imgbox header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.imgbox .x{font:inherit;font-size:22px;width:40px;height:40px;border-radius:50%;border:0;background:#2c261f;color:var(--ink);cursor:pointer}
+.imgbox img{display:block;width:100%;height:auto;border-radius:6px}
+.sharebox{margin:22px 0 0;border:1px solid var(--red);border-radius:10px;padding:14px 18px;background:#2a1c17}
+.sharebox>b{font-size:17px}.sharebox>p{margin:6px 0 10px;color:#e1d7c6;font-size:15px}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.keys span{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 12px;color:var(--ink);font-size:16px}
+.keys small{display:block;font-size:12px;color:var(--mute)}
+.story{margin:14px 0;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--leaf);border-radius:8px;padding:12px 16px}
+.story>b{color:var(--leaf);font-size:16px}.story p{margin:6px 0 0;color:#e1d7c6;font-size:15.5px}.story p i{font-family:"Noto Serif",Georgia,serif;color:#f3d9a6}
+.story ul{margin:6px 0 0;padding-left:20px;color:#e1d7c6;font-size:15.5px}.story li{margin:2px 0}
+details.egg{margin:22px 0 0;border:1px solid var(--leafd);border-radius:10px;padding:10px 18px;background:#1f1b16}
+details.egg summary{cursor:pointer;color:var(--leaf);font-weight:600;font-size:16px;min-height:32px;display:flex;align-items:center}
+details.egg p{margin:10px 0 0;font-size:16.5px;line-height:1.9;color:#ece4d4}
+details.egg hr.eggline{border:0;border-top:1px dashed var(--leafd);margin:16px 0 4px}
+details.egg p.by{text-align:right;color:var(--mute);font-size:14px;margin-bottom:4px}
+a.post.alt{background:transparent;color:var(--ink);border:1px solid var(--leaf);margin-top:12px}
+a.post.alt span{color:var(--leaf)}a.post.alt small{color:#f0b9a8}
+.rv p.en{font-family:"Noto Serif",Georgia,serif;font-style:italic;font-size:17px;line-height:1.7;margin:6px 0 0;color:#f3e6c8}
+a.post{display:block;margin:22px 0 6px;padding:14px 18px;border-radius:10px;background:var(--paper);color:var(--pink);text-decoration:none;border:1px solid var(--paper)}
+a.post span{display:block;font-size:13px;color:#6f6250}a.post b{display:block;font-size:18px;line-height:1.5;margin:2px 0}a.post small{font-size:13px;color:var(--red)}
+a.post:hover{border-color:var(--red)}a.post:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
+.chbox{margin:26px 0 0;border:1px dashed var(--leaf);border-radius:10px;padding:14px 18px}
+.chbox>b{font-size:18px;color:var(--ink)}.chbox>p{margin:6px 0 10px;color:#dcd2c1;font-size:15px}
+.lens.four{grid-template-columns:repeat(4,minmax(0,1fr))}.len.sm{min-height:48px;text-align:center;padding:8px}.len.sm b{font-size:18px}
+.gl5.w6 span,.gl5.w7 span{width:clamp(32px,9vw,46px);height:clamp(32px,9vw,46px);font-size:clamp(19px,5vw,25px)}
+.poem.mini .gl5.w6 span,.poem.mini .gl5.w7 span{width:clamp(26px,7.4vw,34px);height:clamp(26px,7.4vw,34px);font-size:clamp(15px,4vw,19px)}
+.aibox{margin:26px 0 16px;border:1px solid var(--leaf);background:#241f18;border-radius:10px;padding:14px 18px}
+.aibox>b{font-size:18px;color:var(--leaf)}.aibox>p{margin:6px 0 10px;color:#e1d7c6;font-size:15px}.aibox .note{margin:8px 0 0}
+.chip.part{border-style:dashed;background:transparent}
+.chip.part i{color:#d9c08c}
+.vl{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;opacity:.55;padding:2px 0}
+.vl .deva{font-size:clamp(17px,4vw,21px)}.vl i{font-family:"Noto Serif",Georgia,serif;font-size:15px;color:#4a3414}
+.vl.cur{opacity:1;font-weight:600}.vl.cur .deva{font-size:clamp(19px,4.6vw,24px)}
+.kp{margin:10px 0 4px;background:#1d1a16;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.kph{font-size:13px;color:var(--mute);margin-bottom:4px}
+.kpi{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-top:1px dashed var(--line);padding:7px 2px;cursor:pointer}
+.kpi:first-of-type{border-top:0}
+.kpi .mk{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:2px}
+.kpi.ok .mk{background:var(--rice);color:#1a1713}.kpi.miss .mk{border:1.5px solid #e8664a;color:#e8664a}
+.kpi b{font-weight:600;font-size:15.5px}.kpi.ok b{color:#dfe6cf}
+.kpi em{font-style:normal;font-size:12px;color:var(--mute);margin-left:4px}
+.kpi small{display:block;font-size:14px;color:#f0b9a8;line-height:1.55;margin-top:2px}
+.kpi.opt.miss .mk{border-color:var(--mute);color:var(--mute)}.kpi.opt small{color:var(--mute)}
+.kpsum{margin:14px 0 4px;border:1px solid var(--rice);background:#202319;border-radius:10px;padding:12px 16px}
+.kpsum b{font-size:19px;color:#dfe6cf}.kpsum p{margin:4px 0 0;font-size:14px;color:#c9d1b8}
+.kpl{margin-top:12px}.kpl:first-of-type{margin-top:4px}.kpt{margin:0;font-size:15px;color:#dcd2c1}.kpt i{font-family:"Noto Serif",Georgia,serif;color:#f3d9a6}
+.about>p{color:#dcd2c1;margin:0 0 12px}
+.hard{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--leaf);border-radius:8px;padding:12px 16px;margin:0 0 12px}
+.hard>b{color:var(--leaf);font-size:17px}
+.hard p{margin:6px 0 0;color:#e1d7c6;font-size:15.5px}
+.hard.now{border-left-color:var(--rice)}.hard.now>b{color:var(--rice)}
+.yan{font-size:clamp(20px,4.4vw,24px) !important;font-weight:600;border-left:3px solid var(--red);padding:2px 0 2px 14px;margin:10px 0 !important;color:var(--ink) !important}
+.yan small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.sdy{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px}
+.sdy li{font-size:15.5px;color:#e1d7c6}.sdy b{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:8px;background:var(--red);color:#fff;border-radius:4px;font-size:15px}
+ol.how{margin:0 0 14px;padding-left:22px;color:#dcd2c1}ol.how li{margin:4px 0}
+.combo .cbh{font-size:13px;color:#8a6b3a;letter-spacing:.06em;margin:0 0 10px;border-bottom:1px solid #d6c8a8;padding-bottom:8px}
+.combo .cbs{margin-bottom:14px}
+.combo .t{margin:0 0 4px}
+.combo p.l{font-size:clamp(16px,3.9vw,20px);margin:0 0 4px;line-height:1.6}
+.combo p.l.empty{font-size:14px}
+.poem.mini .gl5{gap:4px;margin:3px 0}
+.poem.mini .gl5 span{width:clamp(30px,8vw,38px);height:clamp(30px,8vw,38px);font-size:clamp(17px,4.6vw,21px);background:transparent}
+h3.vol{margin:30px 0 8px;font-size:20px;color:var(--leaf);border-bottom:1px solid var(--line);padding-bottom:6px}
+.vcard p{margin:0;font-size:20px;font-weight:600;letter-spacing:.12em;line-height:1.6}
+.vcard.plain{grid-column:1/-1}.vcard.plain p{font-size:17px;letter-spacing:.02em;font-weight:600}
+.plainprev p{margin:0 0 4px;font-size:15px;color:#6f6250}
+</style>
+</head>
+<body>
+<header class="top"><div><b>譯事三難</b> <span>月下譯經人 Soma</span></div><div class="dots" id="dots" aria-label="進度"></div></header>
+<main class="wrap" id="app"></main>
+<button class="gbtn" id="gbtn" type="button" hidden>格位說明</button>
+<div id="sheet" hidden></div>
+<div id="imgdlg" hidden></div>
+<script>
+{
+const TR1=[
+ {k:'zq',n:'支謙',e:'三國吳・三世紀',w:'《了本生死經》'},
+ {k:'dj',n:'譯者佚名',e:'附東晉錄',w:'《佛說稻芉經》'},
+ {k:'bk',n:'不空',e:'唐・八世紀',w:'《慈氏菩薩所說大乘緣生稻芉喻經》'},
+ {k:'dh',n:'敦煌本',e:'唐・譯者不詳',w:'《佛說大乘稻芉經》'},
+ {k:'sh',n:'施護',e:'北宋・十世紀末',w:'《大乘舍黎娑擔摩經》'}
+];
+const S=[
+{title:'今天，世尊看著稻稈',
+ deva:'अद्यात्र शालिस्तम्बमवलोक्य मैत्रेय भगवता भिक्षुभ्यः सूत्रमिदमुक्तम्',
+ ia:'adyātra śālistambam avalokya maitreya bhagavatā bhikṣubhyaḥ sūtram idam uktam',
+ words:[['adya','今天','副詞・不變化',''],['atra','在這裡','副詞・不變化',''],['śālistambam','稻稈','陽性・單數・業格','受詞：被看的東西'],['avalokya','看了之後','絕對分詞（ava-√lok）','先發生的動作，做的人是世尊'],['maitreya','彌勒','陽性・單數・呼格','喊對方：「彌勒啊」'],['bhagavatā','世尊','陽性・單數・具格','「由誰」做的：動作者'],['bhikṣubhyaḥ','比丘們','陽性・複數・為格','說給誰聽'],['sūtram','經','中性・單數・主格','被動句的主詞'],['idam','這','代名詞・中性・單數・主格','修飾 sūtram'],['uktam','被說出了','過去被動分詞（√vac）・中性・單數・主格','和 sūtram 一致：「這部經被說了」']],
+ hint:'這是舍利弗對彌勒說的話。注意：梵文用的是被動句，直譯是「這部經被世尊說了」。你可以照被動譯，也可以改成主動。',
+ lit:'今天、在這裡、看了稻稈之後——彌勒啊——由世尊、對比丘們、這部經、被說了。',
+ ph:'例：彌勒，今天……',
+ v:{zq:null,dj:'今日世尊，睹見<b>稻芉</b>，而作是說',bk:'今日世尊觀見<b>稻芉</b>，告諸苾芻而說是語',dh:'<b>彌勒！</b>今日世尊觀見<b>稻芉</b>，告諸比丘，作如是說',sh:'爾時世尊觀<b>舍黎娑擔摩</b>已，告諸苾芻言'},
+ none:{zq:'（沒有這一句。支謙本一開頭只寫「佛說是」，沒有稻稈，也沒有彌勒。）'},
+ why:['梵文是被動句：「這部經被世尊說了」。有這一句的四個漢譯全都改成主動，世尊「作是說」「告諸苾芻」。中文很少這樣說話，譯經人幾乎都會換。','「稻稈」這個詞，三家譯成「稻芉」；施護卻沒有翻，直接音譯 śālistamba，寫成「舍黎娑擔摩」，連經名都用它。','呼喚「彌勒啊」在梵文夾在句子中間。只有敦煌本把「彌勒！」留在句首直接喊人；東晉本和不空把它搬進敘述，寫成「問彌勒言」「問慈氏菩薩摩訶薩言」；施護本則改由敘述者直接講出這一幕。']},
+{title:'看見緣起的人',
+ deva:'यो भिक्षवः प्रतीत्यसमुत्पादं पश्यति स धर्मं पश्यति',
+ ia:'yo bhikṣavaḥ pratītyasamutpādaṃ paśyati, sa dharmaṃ paśyati',
+ words:[['yo（yaḥ）','凡是……的人','關係代名詞・陽性・單數・主格','句子的主詞；yaḥ 遇 bh 寫成 yo'],['bhikṣavaḥ','比丘們','陽性・複數・呼格','喊人：「比丘們啊」，不是主詞'],['pratītya-','依靠著','絕對分詞（prati-√i），作複合詞前半','和後半合成一個詞'],['samutpādaṃ','一起生起','陽性・單數・業格','受詞；和前半合起來常譯作「緣起」'],['paśyati','看見','現在式・第三人稱・單數','「他看見」'],['sa（saḥ）','他','指示代名詞・陽性・單數・主格','接回前面那個 yo'],['dharmaṃ','法','陽性・單數・業格','受詞'],['paśyati','看見','現在式・第三人稱・單數','「他看見」']],
+ hint:'這一句是整部經的核心。pratītya（依靠著）＋ samutpāda（一起生起）合成一個詞，意思是「依靠條件而生起」，今天最常見的譯法是「緣起」。你可以直接用，也可以自己想一個叫法。',
+ lit:'凡是——比丘們啊——看見緣起（依靠條件而生起）的人，他就看見法。',
+ ph:'例：比丘們，凡是……',
+ v:{zq:'若比丘見<b>緣起</b>為見法',dj:'汝等比丘，見<b>十二因緣</b>，即是見法',bk:'汝等苾芻！若見<b>緣生</b>，即是見法',dh:'諸比丘！若見<b>因緣</b>，彼即見法',sh:'若有苾芻於<b>十二緣生</b>而能見了，是名見法'},
+ why:['同一個 pratītyasamutpāda，五家譯成五個樣子：緣起、十二因緣、緣生、因緣、十二緣生。「十二」原文沒有，是譯者照後文講的十二支補上的。','bhikṣavaḥ 是在喊「比丘們！」。東晉本、不空、敦煌本都保留了這聲呼喚；支謙和施護把它變成句子的主詞：「若比丘」「若有苾芻」，意思就從「告訴比丘」變成「說的是比丘」。','yo……sa……（凡是……他就……）在漢譯變成「若……即……」「若……彼即……」或「……為……」。']},
+{title:'看見法的人',
+ deva:'यो धर्मं पश्यति स बुद्धं पश्यति',
+ ia:'yo dharmaṃ paśyati, sa buddhaṃ paśyati',
+ words:[['yo（yaḥ）','凡是……的人','關係代名詞・陽性・單數・主格','句子的主詞'],['dharmaṃ','法','陽性・單數・業格','受詞'],['paśyati','看見','現在式・第三人稱・單數','「他看見」'],['sa（saḥ）','他','指示代名詞・陽性・單數・主格','接回前面那個 yo'],['buddhaṃ','佛','陽性・單數・業格','受詞'],['paśyati','看見','現在式・第三人稱・單數','「他看見」']],
+ hint:'句型和上一句一模一樣，只是往上推一層：從「法」推到「佛」。要不要和上一句寫得一樣整齊，由你決定。',
+ lit:'凡是看見法的人，他就看見佛。',
+ ph:'例：凡是看見法的人……',
+ v:{zq:'已見法為見<b>我</b>',dj:'即是見佛',bk:'若見法，即見佛',dh:'若見於法，即能見佛',sh:'見是法已，即名見佛'},
+ why:['支謙譯作「見我」：說話的是佛陀本人，「看見法，就是看見我」。巴利《相應部》22.87 佛陀對跋迦梨也說過：yo dhammaṃ passati so maṃ passati（見法者見我），句型和這裡一模一樣。','東晉本把兩句併成一串「見十二因緣，即是見法，即是見佛」，第二個「凡是看見法的人」整個省掉了。','施護用「見是法已」：「已」是完成，看見之後才「名」為見佛。敦煌本則用「即能見佛」，多了一個「能」。']},
+{title:'然後，佛陀沉默了',
+ deva:'इत्युक्त्वा भगवांस्तूष्णीं बभूव',
+ ia:'ity uktvā bhagavāṃs tūṣṇīṃ babhūva',
+ words:[['iti','這樣','不變詞','標示前面的話到此結束'],['uktvā','說了之後','絕對分詞（√vac）','先發生的動作，做的人是世尊'],['bhagavān','世尊','陽性・單數・主格','主詞；遇 t 寫成 bhagavāṃs'],['tūṣṇīṃ','沉默地','副詞・不變化',''],['babhūva','成為、就那樣待著','完成式（√bhū）・第三人稱・單數','「他成了……」，敘述過去的事']],
+ hint:'佛陀說完這兩句，就不再多說。正是這一份沉默，讓舍利弗後來跑去請教彌勒。',
+ lit:'這樣說了之後，世尊就成了沉默的。',
+ ph:'例：說完，世尊……',
+ v:{zq:null,dj:'爾時，世尊作是說已，默然而住',bk:'<b>婆伽梵</b>如是說已，默然而住',dh:'作是語已，默然<b>無言</b>',sh:'世尊作是說已，默然而住'},
+ none:{zq:'（沒有這一句。支謙本接著就是舍利弗對比丘們解說，佛陀沒有沉默這一幕。）'},
+ why:['tūṣṇīṃ babhūva 字面是「成了沉默的」。三家都寫「默然而住」，用「住」把那段停頓留了下來；敦煌本寫「默然無言」。','bhagavān 這個字，不空在這裡音譯成「婆伽梵」，第一句卻用「世尊」：同一部經裡，同一個人也不一定一路用同一個詞。']},
+{title:'什麼是緣起？',
+ deva:'प्रतीत्यसमुत्पादो नाम यदिदमस्मिन् सति इदं भवति अस्योत्पादादिदमुत्पद्यते',
+ ia:'pratītyasamutpādo nāma yad idam asmin sati idaṃ bhavati, asyotpādād idam utpadyate',
+ words:[['pratītyasamutpādo','緣起','陽性・單數・主格','要被定義的詞；-aḥ 遇 n 寫成 -o'],['nāma','名叫、所謂','不變詞',''],['yad idam','也就是','不變詞（慣用語）','引出定義'],['asmin','這個','代名詞・單數・處格','和 sati 一起：「在這個……時」'],['sati','存在','現在分詞（√as）・單數・處格','asmin sati：「當這個存在時」'],['idaṃ','這個','代名詞・中性・單數・主格','後半的主詞'],['bhavati','有、存在','現在式・第三人稱・單數',''],['asya','這個的','代名詞・單數・屬格',''],['utpādād','生起','陽性・單數・從格','「因為生起」；-āt 遇 i 寫成 -ād'],['idam','這個','代名詞・中性・單數・主格',''],['utpadyate','生起','現在式・第三人稱・單數','']],
+ hint:'佛陀沉默後，舍利弗聽不懂，跑去問彌勒：什麼是緣起？這是彌勒回答的第一句。注意：梵文前後都用 idam「這個」，沒有分「這」和「那」；而且前半講「有」，後半講「生起」。',
+ lit:'所謂緣起，就是：這個存在時，這個就有；因為這個生起，這個就生起。',
+ ph:'例：所謂緣起，就是……',
+ v:{zq:null,dj:'十二因緣者，<b>無明緣行，行緣識</b>……',bk:'緣生者，所謂<b>無明緣行，行緣識</b>……',dh:'言因緣者，<b>此有故彼有，此生故彼生</b>',sh:'十二緣生者，所謂<b>無明緣行，行緣識</b>……'},
+ none:{zq:'（沒有這一句。支謙本只用「從不明有行，從行有識」一支一支往下講，沒有這條通則。）'},
+ why:['大家最熟的「此有故彼有，此生故彼生」，五個譯本裡只有敦煌本有。東晉本、不空、施護都沒有譯出這條通則，直接講十二支的「無明緣行，行緣識……」。','梵文兩邊都用 idam「這個」；漢譯分成「此」與「彼」，讀者才分得清哪個是條件、哪個是結果。','asmin sati（處格：「當這個存在時」）和 asya utpādāt（從格：「因為這個生起」），兩種格位，在漢譯都收成一個「故」字。']}
+];
+const BRIDGE='（中略：佛陀沉默之後，舍利弗不明白，便去請教彌勒：「世尊說的是什麼意思？什麼是緣起？什麼是法？什麼是佛？」彌勒回答——）';
+const TERMS1=[
+ ['śālistamba','（無）','稻芉','稻芉','稻芉','舍黎娑擔摩'],
+ ['bhikṣu','比丘','比丘','苾芻','比丘','苾芻'],
+ ['pratītyasamutpāda','緣起','十二因緣','緣生','因緣','十二緣生'],
+ ['buddha','我','佛','佛','佛','佛'],
+ ['bhagavān','佛','世尊','世尊／婆伽梵','世尊','世尊']
+];
+/* 卷二 */
+const TR2=[
+ {k:'fj',n:'《法句經》',e:'吳・三世紀',x:4},
+ {k:'zy',n:'《增壹阿含經》',e:'東晉・四世紀末',x:5},
+ {k:'cy',n:'《長阿含經・遊行經》',e:'後秦・五世紀初',x:5},
+ {k:'np',n:'《大般涅槃經》',e:'北涼・五世紀初',x:4},
+ {k:'fy',n:'《法集要頌經》',e:'北宋・十世紀末',x:5}
+];
+const VL={
+ fj:['所行非常','謂興衰法','夫生輒死','此滅為樂'],
+ zy:['一切行無常','生者必有死','不生則不死','此滅為最樂'],
+ cy:['陰行無有常','但為興衰法','生者無不死','佛滅之為樂'],
+ np:['諸行無常','是生滅法','生滅滅已','寂滅為樂'],
+ fy:['一切行非常','皆是興衰法','夫生輒還終','寂滅最安樂']
+};
+const VDEVA='अनित्या बत संस्कारा उत्पादव्ययधर्मिणः । उत्पद्य हि निरुध्यन्ते तेषां व्युपशमः सुखम् ॥';
+const VLINES=[['अनित्या बत संस्कारा','anityā bata saṃskārā'],['उत्पादव्ययधर्मिणः','utpāda-vyaya-dharmiṇaḥ'],['उत्पद्य हि निरुध्यन्ते','utpadya hi nirudhyante'],['तेषां व्युपशमः सुखम्','teṣāṃ vyupaśamaḥ sukham']];
+const P=[
+{ia:'anityā bata saṃskārāḥ',
+ words:[['a-','不','否定前綴','加在字前面表示「不」','part'],['nitya','恆常的','形容詞（原形）','','part'],['anityāḥ','無常的','形容詞・陽性・複數・主格','描述 saṃskārāḥ；連聲後寫成 anityā'],['bata','唉、確實','不變詞','一聲感嘆'],['saṃ-','一起、合','前綴','','part'],['√kṛ','做、造作','字根','','part'],['saṃskārāḥ','諸行','陽性・複數・主格','句子的主詞：一切由條件合起來造作出的事物；連聲後寫成 saṃskārā']],
+ hint:'這句沒有動詞「是」：梵文可以把形容詞和名詞直接擺在一起，意思就是「諸行（是）無常的」。bata 是一聲感嘆，要不要譯、格子放不放得下，你決定。',
+ lit:'唉，諸行（是）無常的。'},
+{ia:'utpāda-vyaya-dharmiṇaḥ',
+ words:[['ut-','向上、出','前綴','','part'],['√pad','走、行','字根','','part'],['utpāda','生起、出現','陽性名詞','ut-＋√pad：「走出來」','part'],['vi-','離、散','前綴','','part'],['√i','走','字根','','part'],['vyaya','消逝、耗損','陽性名詞','vi-＋√i：「走散」','part'],['dharma','法、性質','陽性名詞','','part'],['-in','具有……的','後綴','dharma＋-in＝dharmin「具有……性質的」','part'],['utpāda-vyaya-dharmiṇaḥ','具有生起與消逝性質的','複合詞・形容詞・陽性・複數・主格','整個字還在描述第一句的「諸行」；n 受前面 r 影響寫成 ṇ']],
+ hint:'整句只有一個長複合詞，由三段黏成：生起＋消逝＋具有……性質的。它還是在說第一句的「諸行」。可以先把三段各自的意思排出來，再想怎麼說成一句話。',
+ lit:'（諸行是）具有生起與消逝性質的。'},
+{ia:'utpadya hi nirudhyante',
+ words:[['ut-＋√pad','生起','前綴＋字根','和上一句的 utpāda 同一個字根','part'],['utpadya','生起之後','絕對分詞','先發生的事，做的人還是「諸行」'],['hi','因為、確實','不變詞','加強語氣，也帶一點「因為」'],['ni-','向下、止','前綴','','part'],['√rudh','阻擋、遏止','字根','','part'],['nirudhyante','（它們）被止息、滅去','現在式・第三人稱・複數・被動','主詞沒寫出來，仍是「諸行」']],
+ hint:'生起之後，就被止息。主詞沒寫出來，還是第一句的「諸行」。nirudhyante 是被動：不是它們「自己滅」，而是「被止住」；漢語要不要保留這層，由你決定。',
+ lit:'因為（它們）生起之後，就被止息了。'},
+{ia:'teṣāṃ vyupaśamaḥ sukham',
+ words:[['teṣāṃ','它們的','指示代名詞・陽性・複數・屬格','指前面的「諸行」'],['vi-','完全、離','前綴','','part'],['upa-','近、向','前綴','','part'],['√śam','平靜下來','字根','','part'],['vyupaśamaḥ','止息、平息','陽性・單數・主格','vi-＋upa-＋√śam：「完全平靜下來」，句子的主詞'],['sukham','樂、安樂','中性・單數・主格','述語；這句同樣沒有動詞「是」']],
+ hint:'最後一句也沒有動詞：「它們的止息——（是）樂」。這是整首偈的落點：前三句說一切會生會滅，這一句說出路在哪裡。',
+ lit:'它們的止息，（是）樂。'}
+];
+const TERMS2=[
+ ['saṃskārāḥ','所行','一切行','陰行','諸行','一切行'],
+ ['bata','—','—','—','—','—'],
+ ['vyupaśamaḥ','滅','滅','佛滅','寂滅','寂滅'],
+ ['sukham','樂','最樂','樂','樂','最安樂']
+];
+const WHY2=[
+ 'bata（唉、確實）這聲感嘆，五個譯本都沒有譯出來。四個字或五個字的格子裡，放不下一聲嘆息。',
+ '第三句差最多。梵文說「生起之後就滅去」；《法句經》「夫生輒死」最貼；《增壹》反過來說「不生則不死」；《涅槃經》寫「生滅滅已」，連生與滅本身都滅了，意思往前推到了涅槃。',
+ '《長阿含・遊行經》寫「佛滅之為樂」。這部經講的是佛陀入滅，「止息」在這裡直接成了「佛滅」。',
+ '四言還是五言？《法句經》《涅槃經》用四言，另外三家用五言。《法集要頌》的「夫生輒還終」，看得出是從《法句經》「夫生輒死」多補一個字湊滿五言。',
+ '姚秦竺佛念的《出曜經》一字不改沿用《法句經》這四句，還附了一則故事：四位婆羅門供養佛陀，各聽到其中一句，都摀住了耳朵。',
+ '《涅槃經》這一版就是「雪山偈」：經中說，釋迦前世為了聽到後半偈「生滅滅已，寂滅為樂」，願意把身體交給羅剎。巴利本作 aniccā vata saṅkhārā…，和梵文幾乎一樣。'
+];
+const GL=[
+ ['八個格',[
+  ['主格','句子的主詞，做事的人。被動句裡則是「被……的東西」。','<i>bhagavān</i> 沉默了（世尊是主詞）；<i>sūtram</i> 被說了',1],
+  ['業格','受詞：動作落到的對象，回答「看見什麼？」','看見 <i>dharmaṃ</i>（法）',1],
+  ['具格','「用什麼、跟誰一起」。在被動句裡表示「由誰」做的。','<i>bhagavatā</i>：由世尊（說出）',1],
+  ['為格','「給誰、對誰、為了誰」。','對 <i>bhikṣubhyaḥ</i>（比丘們）說',1],
+  ['從格','「從哪裡來、因為什麼」。','<i>utpādāt</i>：因為（這個的）生起（第一卷第五句）',1],
+  ['屬格','「……的」，表示所屬。','<i>asya</i>：這個的；<i>teṣāṃ</i>：它們的',1],
+  ['處格','「在哪裡、在……的時候」。','<i>asmin sati</i>：當這個存在時（第一卷第五句）',1],
+  ['呼格','喊人：「某某啊」。不算句子的主詞或受詞。','<i>maitreya</i> 彌勒啊；<i>bhikṣavaḥ</i> 比丘們啊',1]]],
+ ['數與性',[
+  ['單數','一個。梵文名詞、動詞都要標數。','<i>dharmaṃ</i>：法（單數）',1],
+  ['複數','三個以上。（梵文另有「雙數」，專指兩個。）','<i>bhikṣavaḥ</i>：比丘們',1],
+  ['陽性','名詞的文法性別，跟實際男女不一定有關，決定字尾怎麼變。','<i>dharma</i>、<i>buddha</i> 都是陽性',1],
+  ['中性','第三種文法性別。','<i>sūtram</i>（經）是中性',1]]],
+ ['動詞與其他',[
+  ['第三人稱','動詞的主詞是「他／她／它」，不是「我」或「你」。','<i>paśyati</i>：他看見',1],
+  ['現在式','現在發生、或一般性的事。','<i>paśyati</i>：（凡是……的人）看見',1],
+  ['完成式','敘述過去發生的事，經文常用來講故事。','<i>babhūva</i>：（世尊）成了沉默的',1],
+  ['絕對分詞','「做了……之後」。做這個動作的人，和句子主要動作是同一個人。','<i>avalokya</i>：看了之後；<i>uktvā</i>：說了之後',1],
+  ['被動','動作是「被」做的。梵文動詞本身就有被動的形式。','<i>nirudhyante</i>：（它們）被止息、滅去',1],
+  ['現在分詞','「正在……的」，像形容詞一樣配合性、數、格。','<i>sati</i>：存在著的（和 <i>asmin</i> 一起用處格）',1],
+  ['形容詞','修飾名詞，要跟名詞配合性、數、格。梵文常不用「是」，直接把形容詞和名詞擺在一起。','<i>anityāḥ saṃskārāḥ</i>：諸行（是）無常的',1],
+  ['複合詞','幾個字黏成一個字，只有最後一段有格位變化。','<i>pratītya-samutpāda</i>；<i>utpāda-vyaya-dharmin</i>',1],
+  ['前綴','加在字根前面的小零件，用來改變或加強意思。','<i>ut-</i>（向上、出）＋ <i>√pad</i>（走）→ <i>utpāda</i> 生起',1],
+  ['字根','一個字最核心的意思，習慣標成 √。同一個字根可以長出很多字。','<i>√pad</i> 走：<i>utpāda</i> 生起、<i>utpadya</i> 生起之後',1],
+  ['後綴','接在字後面的零件，把字變成另一種詞。','<i>dharma</i>（性質）＋ <i>-in</i> → <i>dharmin</i> 具有……性質的',1],
+  ['連聲','兩個字連著念時，前一個字的字尾會跟著變，寫出來也跟著變。','<i>anityāḥ bata</i> → <i>anityā bata</i>；<i>yaḥ bhikṣavaḥ</i> → <i>yo bhikṣavaḥ</i>',1],
+  ['過去被動分詞','「被……了」，像形容詞一樣跟名詞配合性、數、格。','<i>uktam</i>：被說了（配合 <i>sūtram</i>）',1],
+  ['關係代名詞','「凡是……的那個」，引出一個條件，後面常用 <i>sa</i> 接回。','<i>yo</i>……<i>sa</i>……：凡是……的人，他就……',1],
+  ['指示代名詞','「這、那、他」。','<i>sa</i>：他；<i>idam</i>：這',1],
+  ['代名詞','代替名詞的字。','<i>idam</i>：這',1],
+  ['不變詞','字形不會變化的詞。','<i>iti</i>：引語到此結束',1],
+  ['副詞','修飾動作，字形不變。','<i>adya</i> 今天；<i>tūṣṇīṃ</i> 沉默地',1]]]
+];
+const GKEYS=GL.flatMap(g=>g[1].map(x=>x[0])).sort((a,b)=>b.length-a.length);
+const GRE=new RegExp(GKEYS.join('|'),'g');
+const gl=t=>t.replace(GRE,m=>`<button type="button" class="gt" data-g="${m}">${m}</button>`);
+function sheetHTML(){
+  return `<div class="mask" data-close="1"></div><aside class="sheet" role="dialog" aria-modal="true" aria-label="格位與文法說明"><header><b>格位與文法說明</b><button class="x" type="button" data-close="1" aria-label="關閉">×</button></header><div class="body">${GL.map(g=>`<h4>${g[0]}</h4>${g[1].map(x=>`<div class="gi" id="g-${x[0]}"><b>${x[0]}</b>${x[3]?'<span class="here">本段有</span>':''}<p>${x[1]}</p><p>例：${x[2]}</p></div>`).join('')}`).join('')}<p class="note">梵文名詞有八個格，靠字尾變化表示它在句子裡的角色；中文則多半靠語序和虛詞。</p></div></aside>`;
+}
+const sh=document.getElementById('sheet');
+function openSheet(k){
+  sh.innerHTML=sheetHTML();sh.hidden=false;
+  const x=sh.querySelector('.x');x&&x.focus();
+  if(k){const el=document.getElementById('g-'+k);if(el){el.classList.add('hl');el.scrollIntoView({block:'center'})}}
+}
+function closeSheet(){sh.hidden=true;sh.innerHTML=''}
+sh.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sh.hidden)closeSheet()});
+document.getElementById('gbtn').addEventListener('click',()=>openSheet());
+
+const BUDDHA=/世尊|佛|如來|薄伽梵|婆伽梵|覺者/;
+const KP1=[
+ [{k:'是看著稻稈說的',re:/稻|禾|芉|秧|稈|穀|苗/,m:'讀者不知道佛陀是看著稻稈說的，也就不知道這部經為什麼叫《稻稈經》。'},
+  {k:'說話的人是世尊',re:BUDDHA,m:'讀者不知道這段話是誰說的。'},
+  {k:'說給比丘們聽',re:/比丘|苾芻|僧|弟子|出家|眾/,m:'讀者看不出佛陀是對著出家弟子說的。'},
+  {k:'這是說給彌勒聽的轉述',re:/彌勒|慈氏/,m:'讀者不知道這是舍利弗在對彌勒轉述，後面彌勒出來解釋就會顯得突兀。'}],
+ [{k:'緣起',re:/緣起|因緣|緣生|緣|條件|依.{0,4}(生|起)/,m:'整部經的主角不見了：讀者不知道要「看見」的是什麼。'},
+  {k:'看見緣起，就看見法',re:/法/,m:'讀者看不出緣起和「法」之間的等號。'},
+  {k:'對比丘們說',re:/比丘|苾芻|弟子|各位|你們|諸位|大家/,m:'讀者看不出這句是佛陀對著比丘們說的。'}],
+ [{k:'從法',re:/法/,m:'讀者不知道「見佛」是從哪裡推上來的。'},
+  {k:'推到佛',re:/佛|如來|世尊|覺者|我/,m:'最後一環「見佛」不見了，整句話停在半路。'}],
+ [{k:'說話的是世尊',re:BUDDHA,m:'讀者不知道是誰沉默了。'},
+  {k:'沉默',re:/默|沉默|不語|不說|無言|靜|不再|沒有再|不發|止語|不出聲/,m:'讀者不知道佛陀沒有解釋，就看不懂舍利弗為什麼要跑去問彌勒。'}],
+ [{k:'這個存在，那個就存在',re:/有|存在/,m:'讀者看不到「這個存在，那個就存在」的依存關係。'},
+  {k:'這個生起，那個就生起',re:/(生|起).*(生|起)/,m:'讀者只看到靜態的依存，看不到「一個生起，帶動另一個生起」的過程。'},
+  {k:'條件與結果',re:/故|因|所以|就|則|才|便|導致|使|會/,m:'兩件事擺在一起，卻看不出哪個是條件、哪個是結果。'}]
+];
+const KP2=[
+ [{k:'無常',re:/無常|非常|不常|不恆|不久|會變|變化|不長久|不永|易逝/,m:'讀者讀不到整首偈的主題：一切都不會長久。'},
+  {k:'說的是「諸行」',re:/行|一切|萬|所有|事物|諸|凡|物/,m:'讀者不知道是什麼東西無常。'},
+  {k:'一聲感嘆',re:/唉|啊|確實|真|的確|實在|嗚呼|哉|矣|呀|噫/,m:'那聲感嘆不見了。不過五個古譯本也全都沒有譯出它。',opt:1}],
+ [{k:'生起',re:/生|起|興|成|來/,m:'讀者只看到消逝，看不到事物也會生起。'},
+  {k:'消逝',re:/滅|衰|壞|消|散|逝|死|亡|去|終|盡/,m:'讀者只看到生起，看不到事物也會消逝。'}],
+ [{k:'滅去',re:/滅|死|終|消|盡|散|止|亡|逝|去|沒/,m:'讀者讀不到這句的轉折：生起的，終究會滅去。'},
+  {k:'生起之後就……',re:/之後|後|已|就|即|輒|便|則|旋|隨|才|必|生/,m:'看不出「一生起，就走向滅去」的先後。'}],
+ [{k:'止息',re:/寂|息|滅|止|靜|歇|平|熄|盡|停/,m:'讀者不知道「樂」指的是什麼：是諸行的止息。'},
+  {k:'樂',re:/樂|安|快|好|喜|自在|幸福|舒/,m:'整首偈的落點不見了：讀者只讀到無常，讀不到出路。'}]
+];
+const kpOK=(vol,i,j,txt)=>{const id=`${vol}-${i}-${j}`;if(id in st.kpo)return st.kpo[id];const it=(vol===1?KP1:KP2)[i][j];return !!txt.trim()&&it.re.test(txt)};
+function kpBox(vol,i,txt){
+  const L=(vol===1?KP1:KP2)[i];
+  return `<div class="kp"><div class="kph">這一句的關鍵點</div>${L.map((it,j)=>{const ok=kpOK(vol,i,j,txt);return `<button type="button" class="kpi ${ok?'ok':'miss'} ${it.opt?'opt':''}" data-kp="${vol}-${i}-${j}" aria-pressed="${ok}"><span class="mk">${ok?'✓':'○'}</span><span><b>${it.k}</b>${it.opt?'<em>（加分）</em>':''}${ok?'':`<small>讀者讀到你的版本，會少了：${it.m}</small>`}</span></button>`}).join('')}</div>`;
+}
+function clearKpo(v,i){Object.keys(st.kpo).forEach(k=>{if(k.startsWith(v+'-'+i+'-'))delete st.kpo[k]})}
+function kpCount(){let ok=0,n=0;[[1,KP1,st.a1],[2,KP2,st.a2]].forEach(([v,K,A])=>K.forEach((L,i)=>L.forEach((it,j)=>{if(it.opt)return;n++;if(kpOK(v,i,j,A[i]))ok++})));return [ok,n]}
+const KEY='daogan-v2';
+let st={page:'cover',i:0,a1:['','','','',''],a2:['','','',''],n:5,mode:'verse',sig:'',copied:false,kpo:{},a3:['','','',''],cmode:'verse',cn:7};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.a1)&&d.a1.length===5&&Array.isArray(d.a2)){st.a1=d.a1;st.a2=d.a2;st.n=d.n===4?4:5;st.mode=d.mode==='plain'?'plain':'verse';st.sig=d.sig||'';if(Array.isArray(d.a3)&&d.a3.length===4)st.a3=d.a3;st.cmode=d.cmode==='plain'?'plain':'verse';st.cn=[4,5,6,7].includes(d.cn)?d.cn:7}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({a1:st.a1,a2:st.a2,n:st.n,mode:st.mode,sig:st.sig,a3:st.a3,cmode:st.cmode,cn:st.cn}))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ML=()=>st.mode==='plain'?'白話':st.n===4?'四言':'五言';
+const len=s=>Array.from(s.replace(/\s/g,'')).length;
+const app=document.getElementById('app');
+function dots(){
+  const d=document.getElementById('dots');let cur=-1,done=0;
+  if(['cover','about','ch','s3','chres'].includes(st.page)){d.innerHTML='';return}
+  if(st.page==='s1'){cur=st.i;done=st.i}else if(st.page==='intro2'){done=5}else if(st.page==='s2'){cur=5+st.i;done=5+st.i}else{done=9}
+  d.innerHTML=Array.from({length:9},(_,i)=>`<i class="${i<done?'on':''} ${i===cur?'now':''} ${i===5?'gap':''}"></i>`).join('');
+}
+const STALK=`<svg class="stalk" viewBox="0 0 56 90" aria-hidden="true"><path d="M28 88C28 60 27 38 31 12" stroke="#9bb06a" stroke-width="2.2" fill="none"/><path d="M28 70C18 64 12 56 10 46C20 50 26 58 28 70Z" fill="#7f9455"/><path d="M29 58C38 52 44 44 46 34C36 38 30 46 29 58Z" fill="#7f9455"/>${[0,1,2,3,4,5].map(i=>`<ellipse cx="${33-i%2*6}" cy="${10+i*6}" rx="3.2" ry="5" fill="#c49b5a" transform="rotate(${i%2?-25:25} ${33-i%2*6} ${10+i*6})"/>`).join('')}</svg>`;
+function chipsHTML(ws){return `<div class="chips">${ws.map(w=>`<div class="chip ${w[4]||''}"><i>${w[0]}</i><b>${w[1]}</b><em>${gl(w[2])}</em>${w[3]?`<small>${w[3]}</small>`:''}</div>`).join('')}</div><p class="note" style="margin:-6px 0 14px">綠色的語法詞可以點，會打開說明；右下角「格位說明」可以看全部。</p>`}
+function cover(){
+  const any=st.a1.some(a=>a.trim());
+  return `<section class="cover">
+  ${STALK}
+  <div class="brand">月下譯經人 Soma・佛教歷史互動企劃</div>
+  <h1>譯事三難</h1>
+  <p class="sub">換你來譯一段經、一首偈</p>
+  <div class="intro"><p>梵本就在你的案頭，每個字的意思都查好了。剩下的，是古代譯經人花了八百年也沒有完全解決的那件事：怎麼譯，才算譯好？</p></div>
+  <div class="btns"><button class="btn" data-a="about">進入譯場</button>${any?'<button class="btn ghost" data-a="mine">看我上次的譯本</button>':''}</div>
+  <div class="tags">兩卷 · 自己動筆 · 對照古代譯本</div>
+  </section>`;
+}
+function about(){
+  return `<section class="about">
+  <div class="era">開始之前</div><h2>翻譯一部經，難在哪裡？</h2>
+  <p>對古代譯經人來說，難處有兩重。</p>
+  <div class="hard"><b>第一難：拿到經本</b><p>經本在印度和西域，要靠人走過去、背回來、抄回來。法顯為了求得完整的戒律，一去十幾年；玄奘往返十七年。有些經，連梵本都沒能留到今天。我們這一卷的《稻稈經》，梵本就只剩別的論書引文，靠學者一段段拼回來。</p></div>
+  <div class="hard"><b>第二難：譯得好</b><p>拿到了經本，還得把它變成讀得懂的中文。清末嚴復把這件事說成三個字：</p>
+   <p class="yan">譯事三難：信、達、雅。<small>嚴復《天演論・譯例言》</small></p>
+   <ul class="sdy"><li><b>信</b>忠於原文，不多不少，不走樣。</li><li><b>達</b>讀的人讀得懂，句子通順。</li><li><b>雅</b>文辭有分寸、有美感，經得起念誦。</li></ul>
+   <p>難的是，這三件事常常互相拉扯：太忠實就讀不順，太通順又容易添東西，要好聽還得受字數限制。</p></div>
+  <div class="hard now"><b>今天呢？</b><p>第一難幾乎消失了：梵本可以在網路上查到，字典、文法書一應俱全。但第二難一點也沒有變。信、達、雅之間的取捨，一千多年前的譯經人遇過，今天的你也會遇到。</p></div>
+  <h3 class="vol" style="margin-top:22px">這個遊戲怎麼玩</h3>
+  <ol class="how"><li>經本已經放在你手上：每個梵文字的意思、格位、人稱都會告訴你。</li><li>你自己動筆，一句一句譯。沒有標準答案。</li><li>兩卷譯完，先看看自己的譯本，再揭曉古代譯經人當年怎麼譯。</li><li>最後，把你的譯文丟給你常用的 AI，請它扮演一位不懂佛經的讀者，說說它讀到了什麼。你心裡的意思，和別人讀到的，差多少？要怎麼問，遊戲會幫你整理好。</li></ol>
+  <div class="vols"><div><b>第一卷・一株稻稈</b><span>《稻稈經》五句散文，譯到「此有故彼有」</span></div><div><b>第二卷・一首偈</b><span>四句，可選四言、五言格子，或白話</span></div></div>
+  <div class="nav"><button class="btn ghost" data-a="home">回到封面</button><button class="btn" data-a="start1">開始第一卷</button></div>
+  </section>`;
+}
+function s1View(i){
+  const s=S[i];
+  return `<section>
+  <div class="era">第一卷・一株稻稈・第 ${i+1} 句，共 5 句</div><h2>${s.title}</h2>
+  ${i===4?`<div class="bridge"><b>中間略過的經文（白話大意）</b><p>佛陀說完那兩句就沉默了。舍利弗不明白，便去請教彌勒：「世尊這段話是什麼意思？什麼是緣起？什麼是法？什麼是佛？為什麼看見緣起就看見法，看見法就看見佛？」</p><p>接下來這一句，是彌勒回答的開頭。</p></div>`:''}
+  <div class="leaf"><div class="lab">梵本</div><div class="deva">${s.deva}</div><div class="ia">${s.ia}</div></div>
+  ${chipsHTML(s.words)}
+  <p class="hint"><b>這一句的重點</b>${s.hint}</p>
+  <details class="lit"><summary>卡住了？看逐字直譯</summary><p>${s.lit}</p></details>
+  <div class="paper"><label for="tx">你的譯文（沒有標準答案，照你的理解寫）</label>
+   <textarea id="tx" placeholder="${s.ph}">${esc(st.a1[i])}</textarea>
+   <div class="count" id="cnt">${len(st.a1[i])} 字</div></div>
+  <div class="nav"><button class="btn ghost" data-a="prev">${i===0?'回到說明':'上一句'}</button><button class="btn" data-a="next">${i===4?'完成第一卷，接著譯偈':'下一句'}</button></div>
+  <p class="note">留白也可以往下走，不過最後的對照會少一行你的版本。</p>
+  </section>`;
+}
+function scroll(title,lines,sig){
+  const ls=lines.map(a=>a.trim()?`<p class="l">${esc(a.trim())}</p>`:`<p class="l empty">（這一句留白）</p>`).join('');
+  return `<div class="scroll"><p class="t">${title}</p>${ls}<div class="sig">${sig&&st.sig.trim()?esc(st.sig.trim())+' 譯':''}</div></div>`;
+}
+function rowsHTML(me,TR,get,noneOf){
+  return `<div class="row me"><div class="who">你</div><div class="tx ${me?'':'none'}">${me?esc(me):'（留白）'}</div></div>`+
+   TR.map(t=>{const x=get(t);return `<div class="row"><div class="who">${t.n}<small>${t.e}</small></div><div class="tx ${x?'':'none'}">${x||noneOf(t)}</div></div>`}).join('');
+}
+function table(TR,TERMS){
+  return `<div class="tbl"><table><thead><tr><th>梵文</th>${TR.map(t=>`<th>${t.n}</th>`).join('')}</tr></thead><tbody>${TERMS.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function intro2(){
+  return `<section>
+  <div class="era">第二卷・一首偈</div><h2>散文譯完了，換一首偈</h2>
+  <p class="note" style="margin:0 0 10px">第一卷的結果先收起來，等你譯完這首偈，兩卷一起揭曉。</p>
+  <p style="color:#dcd2c1">偈和散文最大的不同：<b>每一句的字數是固定的</b>。古代譯經人譯偈，常常一句只有四個字或五個字，再多的意思也得塞進這幾個格子裡，放不下的就得捨掉。</p>
+  <div class="leaf"><div class="lab">這一卷要譯的偈（出自《優陀那品》Udānavarga 1.3）</div><div class="deva">${VDEVA}</div></div>
+  <p class="hint" style="margin-top:14px"><b>這首偈的核心</b>它講的是上一卷「生起」的另一面：一切由條件生起的，也都會滅去；而它們的止息，才是安樂。</p>
+  <h3 class="pick">選一種譯法</h3>
+  <div class="lens"><button class="len ${st.mode==='verse'?'on':''}" data-a="mverse"><b>偈頌模式</b><span>一句只有固定幾個格子，像古人一樣湊字數（預設）</span></button><button class="len ${st.mode==='plain'?'on':''}" data-a="mplain"><b>白話模式</b><span>不限字數，用現代的話把意思說清楚</span></button></div>
+  ${st.mode==='verse'?`<h3 class="pick">一句幾個字？</h3><div class="lens"><button class="len ${st.n===4?'on':''}" data-a="n4"><b>四言</b><span>□□□□　一句四字，最精簡</span></button><button class="len ${st.n===5?'on':''}" data-a="n5"><b>五言</b><span>□□□□□　一句五字，多一點空間</span></button></div>`:`<p class="note">白話模式沒有格子。揭曉時可以看看：古人為了塞進四、五個字，捨掉了哪些你寫得出來的東西。</p>`}
+  <div class="nav"><button class="btn ghost" data-a="back1">回第一卷</button><button class="btn" data-a="start2">開始譯偈</button></div>
+  </section>`;
+}
+function gridLine(t,n,cls){const ch=Array.from(t.replace(/\s/g,''));return `<div class="gl5 ${cls||''}">${Array.from({length:Math.max(n,ch.length)},(_,k)=>`<span class="${k>=n?'over':''}">${ch[k]?esc(ch[k]):''}</span>`).join('')}</div>`}
+function s2View(i){
+  const p=P[i],n=st.n,c=len(st.a2[i]);
+  const prev=st.a2.slice(0,i).map(t=>gridLine(t,n,'past')).join('');
+  return `<section>
+  <div class="era">第二卷・第 ${i+1} 句，共 4 句・${ML()}</div><h2 class="iast" style="font-weight:600">${p.ia}</h2>
+  <div class="leaf"><div class="lab">整首偈・正在譯第 ${i+1} 句</div>${VLINES.map((v,k)=>`<div class="vl ${k===i?'cur':''}"><span class="deva">${v[0]}</span><i>${v[1]}</i></div>`).join('')}</div>
+  <p class="note" style="margin:10px 0 0">虛線框是「拆開來看」的零件，實線框是句子裡真正出現的字。</p>
+  ${chipsHTML(p.words)}
+  <p class="hint"><b>這一句的重點</b>${p.hint}</p>
+  <details class="lit"><summary>卡住了？看逐字直譯</summary><p>${p.lit}</p></details>
+  ${st.mode==='plain'?`<div class="paper"><label for="tx2">你的白話譯文（不限字數）</label>
+   <div class="plainprev">${st.a2.slice(0,i).map(t=>`<p>${t.trim()?esc(t.trim()):'（留白）'}</p>`).join('')}</div>
+   <textarea id="tx2" placeholder="用現代的話說說看……">${esc(st.a2[i])}</textarea>
+   <div class="count" id="cnt3">${c} 字</div></div>`:`<div class="paper"><label for="gx">你的偈（${n} 個格子）</label>
+   <div class="poem">${prev}</div>
+   <input id="gx" class="gin" autocomplete="off" value="${esc(st.a2[i])}" placeholder="${n===4?'□□□□':'□□□□□'}">
+   <div id="gv">${gridLine(st.a2[i],n,'cur')}</div>
+   <div class="count" id="cnt2">${c}／${n} 字${c>n?'・超出格子了':c===n?'・剛好填滿':''}</div></div>`}
+  <div class="nav"><button class="btn ghost" data-a="prev2">${i===0?'重選譯法':'上一句'}</button><button class="btn" data-a="next2">${i===3?'收卷，看我的兩卷譯本':'下一句'}</button></div>
+  ${st.mode==='plain'?'':'<p class="note">超出格子也能往下走，但古人可沒有這個選項。</p>'}
+  </section>`;
+}
+function verseBlock(cls){
+  return st.mode==='plain'?st.a2.map(t=>t.trim()?`<p class="l">${esc(t.trim())}</p>`:`<p class="l empty">（這一句留白）</p>`).join(''):`<div class="poem ${cls}">${st.a2.map(t=>gridLine(t,st.n,'')).join('')}</div>`;
+}
+function mine(){
+  const l1=st.a1.map((a,i)=>(i===4?`<p class="l bridge-l">${BRIDGE}</p>`:'')+(a.trim()?`<p class="l">${esc(a.trim())}</p>`:`<p class="l empty">（這一句留白）</p>`)).join('');
+  return `<section>
+  <div class="era">收卷</div><h2>這是你譯的兩卷</h2>
+  <p class="sharetag">歡迎截圖分享 📷</p>
+  <div class="scroll combo">
+   <p class="cbh">月下譯經人 Soma・譯事三難・我的譯本</p>
+   <div class="cbs"><p class="t">第一卷・一株稻稈（《稻稈經》五句）</p>${l1}</div>
+   <div class="cbs"><p class="t">第二卷・一首偈（${ML()}）</p>${verseBlock('mini')}</div>
+   <div class="sig">${st.sig.trim()?esc(st.sig.trim())+' 譯':''}</div>
+  </div>
+  <label class="sigin">署名（可不填）<input id="sig" maxlength="16" value="${esc(st.sig)}" placeholder="你的名字"></label>
+  <div class="btns" style="margin-top:12px"><button class="btn" data-a="img2">存成圖片分享</button></div>
+  <p class="note">貼出來看看別人譯得跟你有多不一樣。下一步，把古代譯經人的版本放在你旁邊。</p>
+  <div class="nav"><button class="btn ghost" data-a="edit1">改第一卷</button><button class="btn ghost" data-a="edit2">改第二卷</button><button class="btn" data-a="rev">看看古人怎麼譯</button></div>
+  </section>`;
+}
+function rev(){
+  const blocks=S.map((s,i)=>(i===4?`<p class="bridge-r">${BRIDGE}</p>`:'')+`<div class="rv"><div class="src">第 ${i+1} 句・<i>${s.ia}</i></div>${rowsHTML(st.a1[i].trim(),TR1,t=>s.v[t.k],t=>(s.none||{})[t.k]||'（無）')}${kpBox(1,i,st.a1[i])}<ul class="why">${s.why.map(w=>`<li>${w}</li>`).join('')}</ul></div>`).join('');
+  const cards=`<div class="vcard me ${st.mode==='plain'?'plain':''}"><div class="vh">你<small>${ML()}</small></div>${st.a2.map(t=>`<p>${t.trim()?esc(t.trim()):'（留白）'}</p>`).join('')}</div>`+
+   TR2.map(t=>`<div class="vcard"><div class="vh">${t.n}<small>${t.e}・${t.x===4?'四言':'五言'}</small></div>${VL[t.k].map(l=>`<p>${l}</p>`).join('')}</div>`).join('');
+  return `<section>
+  <div class="era">揭曉</div><h2>你和古代譯經人，譯了同一段經、同一首偈</h2>
+  ${(()=>{const [ok,n]=kpCount();return `<div class="kpsum"><b>你的譯本帶到了 ${ok}／${n} 個關鍵點</b><p>這不是分數，也沒有標準答案。只是想讓你看看：哪些意思如果沒譯出來，讀者讀到你的版本就會少了什麼。系統只比對字面，判斷錯了可以點一下修正。</p></div>`})()}
+  <h3 class="vol">第一卷・一株稻稈</h3>
+  <p style="margin:0;color:#dcd2c1">你的版本放在最上面。下面依年代排列：${TR1.map(t=>`${t.n}${t.w}`).join('、')}。</p>
+  ${blocks}
+  <div class="rv"><div class="src">一個詞，幾種叫法</div>${table(TR1,TERMS1)}</div>
+  <p class="close">從三世紀到十世紀末，這段經文至少被譯了五次，沒有一個版本是標準答案。要不要留下那聲呼喚、被動要不要改主動、稻稈要翻還是照音寫、那句「此有故彼有」要不要譯出來，每一位譯經人都在取捨。</p>
+  <h3 class="vol">第二卷・一首偈</h3>
+  <p style="margin:0;color:#dcd2c1">這首偈散見在好幾部經裡，被譯了很多次。第四個譯本你也許念過。</p>
+  <div class="vgrid">${cards}</div>
+  <div class="rv"><div class="src">你的偈，逐句關鍵點</div>${P.map((p,i)=>`<div class="kpl"><p class="kpt"><i>${p.ia}</i>　你：${st.a2[i].trim()?esc(st.a2[i].trim()):'（留白）'}</p>${kpBox(2,i,st.a2[i])}</div>`).join('')}</div>
+  ${st.mode==='plain'?'<p class="hint" style="margin-top:16px"><b>你沒有字數限制，古人有</b>對照看看：哪些你寫得出來的意思，他們為了四、五個字捨掉了。</p>':''}<div class="rv"><div class="src">逐句看差別</div><ul class="why">${WHY2.map(w=>`<li>${w}</li>`).join('')}</ul></div>
+  <div class="rv"><div class="src">一個詞，幾種叫法</div>${table(TR2,TERMS2)}</div>
+  <p class="close">散文的難處是怎麼說清楚；偈的難處是，只有這麼幾個格子。<small>經本放到你手上之後，剩下的難處古今都一樣：你心裡的意思，和讀的人讀到的，總是差一點。你和別人、和古人，也總是不一樣。</small></p>
+  <div class="chbox"><b>進階挑戰：一段沒有古人譯過的話</b><p>出自《大事》的四句格言。這部書從來沒有漢譯，這次沒有古代譯經人可以對照；對照的是月下譯經人 Soma 的中文譯本，以及 J. J. Jones 的英譯本。想挑戰再點，不玩也完全沒關係。</p><div class="btns"><button class="btn ghost" data-a="ch">${st.a3.some(x=>x.trim())?'看我的挑戰結果／再挑戰':'我來挑戰看看！'}</button></div></div>
+  <div class="aibox"><b>不懂的人，會讀到什麼？</b><p>你知道自己想說什麼，但讀的人呢？把你的譯文貼給你常用的 AI（ChatGPT、Claude、Gemini 都可以），請它扮演一位完全不懂佛經的讀者：不查資料、不靠背景知識，只說第一次讀到時的理解和感受。</p><p>看看它讀到的，和你心裡的意思差了多少。那種寫出去就沒辦法完全掌控的感覺，古代譯經人也一樣。</p><div class="btns"><button class="btn" data-a="copyai">複製給 AI 的問題</button></div><p class="note">AI 也只是一位讀者。真人的反應更有意思：把你的譯本貼出來，看看別人怎麼讀、又怎麼譯。</p></div>
+  <div class="btns"><button class="btn" data-a="mine">回到我的兩卷譯本（截圖分享）</button><button class="btn ghost" data-a="copy">複製文字版</button><button class="btn ghost" data-a="restart">重新譯一次</button><span class="toast" id="toast"></span></div>
+  <p class="foot">第一卷梵文依 Vaidya 校本（Mahāyānasūtrasaṃgraha，1961）。此經梵本不全，約九成靠其他梵文論書引用保存。第二卷梵文依 Bernhard 校訂的《優陀那品》。漢譯依 CBETA《大正藏》；「稻芉」依經題用字。</p>
+  </section>`;
+}
+
+/* 進階挑戰：《大事》 */
+const CLINES=[['मनसा देवानां','manasā devānāṃ'],['वचसा पार्थिवानां','vacasā pārthivānāṃ'],['नचिरेणाढ्यानां','nacireṇāḍhyānāṃ'],['कर्मणा दरिद्राणाम् इति','karmaṇā daridrāṇām iti']];
+const CP=[
+ {words:[['manasā','心意、念頭','中性・單數・具格','「靠」心念'],['deva','天神','陽性名詞','','part'],['devānāṃ','天神們','陽性・複數・屬格','天神們「的」']],lit:'天神們的（心願），靠心念（就成了）。'},
+ {words:[['vacasā','言語、一句話','中性・單數・具格','「靠」一句話'],['pṛthivī','大地','陰性名詞','','part'],['pārthiva','屬於大地的 → 大地之主、國王','陽性名詞','由 pṛthivī 變來','part'],['pārthivānāṃ','國王們','陽性・複數・屬格','國王們「的」']],lit:'國王們的（心願），靠一句話（就成了）。'},
+ {words:[['na-','不','否定前綴','','part'],['cira','長久','形容詞','','part'],['nacireṇa','不久、很快','具格作副詞','「用不了多久」；連聲後與下一字連寫'],['āḍhya','富有的 → 富人','形容詞作名詞','','part'],['āḍhyānāṃ','富人們','陽性・複數・屬格','富人們「的」']],lit:'富人們的（心願），不用多久（就成了）。'},
+ {words:[['karmaṇā','作為、勞作','中性・單數・具格','「靠」親手去做'],['daridra','貧窮的 → 窮人','形容詞作名詞','','part'],['daridrāṇām','窮人們','陽性・複數・屬格','窮人們「的」；n 受前面 r 影響寫成 ṇ'],['iti','（引語到此結束）','不變詞','']],lit:'窮人們的（心願），靠親手勞作（才成）。'}
+];
+const CKEY=[['天神','靠心念','就成'],['國王','靠一句話','就成'],['富人','很快、不用多久','就成'],['窮人','靠自己動手','才成']];
+const CTIP=['前三句都很輕鬆：一動念、一句話、不用等。','這句和上一句句型一樣，可以寫得對稱。','注意：這句沒有「靠什麼」，換成了「多快」。','語氣轉了：前面都輕鬆，這一句要費力。「就」和「才」的差別，就在這裡。'];
+const SOMA=['諸天動念即成就，','君王一語事已成；','富者不待多時日，','貧者還須親手營。'];
+const JONES='The desires of devas are fulfilled by their minds; those of kings by their word of command; those of rich men speedily, and those of poor men by their own work.';
+const POST='https://vocus.cc/article/6b1408ebfd897800014d3dbb';
+const PLAIN='天神想要什麼，心念一動就有了；國王想要什麼，一句話就辦成了；有錢人想要什麼，不用多久就能得到；窮人想要什麼，只能靠自己一雙手去做。';
+const CML=()=>st.cmode==='plain'?'白話':['','','','','四言','五言','六言','七言'][st.cn];
+function chIntro(){
+  return `<section>
+  <div class="era">進階挑戰・可以跳過</div><h2>一段沒有古人譯過的話</h2>
+  <p style="color:#dcd2c1">前面兩卷，你都有古人的漢譯可以參照。這一段不一樣：它出自說出世部的《大事》（Mahāvastu），這部書從來沒有漢譯，也沒有藏譯。</p>
+  <p style="color:#dcd2c1">沒有古人漢譯的時候，譯得夠不夠精準，能依靠的就只有梵文、其他語言的版本，以及你自己對法義的理解。譯完之後，會拿月下譯經人 Soma 的中文譯本和 J. J. Jones 的英譯本跟你對照。</p>
+  <div class="leaf"><div class="lab">《大事》裡反覆出現的四句</div>${CLINES.map(v=>`<div class="vl cur" style="opacity:1"><span class="deva">${v[0]}</span><i>${v[1]}</i></div>`).join('')}</div>
+  <div class="story"><b>故事走到這裡</b>
+   <p>這段出自《大事》的〈寶蓋事〉。頻婆娑羅王答應讓佛陀前往毘舍離，接著對大臣們下了一長串命令：</p>
+   <ul><li>從王舍城到恆河渡口，把路整得像手掌一樣平；</li><li>沿路張起華蓋、圍上彩幔、點香、灑水掃地、撒滿鮮花；</li><li>搭好船橋，讓佛陀和僧團渡過恆河；</li><li>每隔半由旬搭一座棚子，備好飲食和床座。</li></ul>
+   <p>命令說完，經文就插進這四句格言。格言之後的下一句是：<i>rājñā ca āṇattaṃ amātyehi ca sarvaṃ pratijāgṛtaṃ yathā āṇattaṃ</i>，國王一下令，大臣們就照命令全部辦妥了。</p>
+   <p class="note" style="margin-top:6px">這四句在《大事》裡不只出現一次，常常就放在「國王下令、事情立刻辦成」的地方。</p></div>
+  <p class="hint"><b>譯法提示</b>四句都沒有動詞，也沒寫出「什麼」被成就；每句都是「靠什麼（具格）＋誰的（屬格）」。依漢譯的習慣，這類話語常用整齊的短句偈語呈現。</p>
+  <h3 class="pick">選一種譯法</h3>
+  <div class="lens"><button class="len ${st.cmode==='verse'?'on':''}" data-a="cverse"><b>偈語</b><span>固定字數，四到七言任選</span></button><button class="len ${st.cmode==='plain'?'on':''}" data-a="cplain"><b>白話</b><span>不限字數</span></button></div>
+  ${st.cmode==='verse'?`<div class="lens four" style="margin-top:10px">${[4,5,6,7].map(n=>`<button class="len sm ${st.cn===n?'on':''}" data-a="cn${n}"><b>${['','','','','四','五','六','七'][n]}言</b></button>`).join('')}</div><p class="note" style="margin-top:8px">字數少也譯得出來：每句只要裝得下「誰、靠什麼、成」三樣東西。</p>`:''}
+  <div class="nav"><button class="btn ghost" data-a="rev">回到揭曉</button><button class="btn" data-a="start3">開始挑戰</button></div>
+  </section>`;
+}
+function s3View(i){
+  const c=len(st.a3[i]),n=st.cn,v=st.cmode==='verse';
+  return `<section>
+  <div class="era">進階挑戰・第 ${i+1} 句，共 4 句・${CML()}</div><h2 class="iast" style="font-weight:600">${CLINES[i][1]}</h2>
+  <div class="leaf"><div class="lab">整段・正在譯第 ${i+1} 句</div>${CLINES.map((x,k)=>`<div class="vl ${k===i?'cur':''}"><span class="deva">${x[0]}</span><i>${x[1]}</i></div>`).join('')}</div>
+  ${chipsHTML(CP[i].words)}
+  <details class="lit"><summary>卡住了？看逐字直譯</summary><p>${CP[i].lit}</p></details>
+  <details class="lit key"><summary>真的譯不出來？看文義重點</summary><div class="keys">${['誰','怎麼','結果'].map((h,k)=>`<span><small>${h}</small>${CKEY[i][k]}</span>`).join('')}</div><p>${CTIP[i]}${v?`每句只要裝得下這三樣，${n} 個字也夠用。`:''}</p></details>
+  ${v?`<div class="paper"><label for="cx">你的偈（${n} 個格子）</label>
+   <div class="poem">${st.a3.slice(0,i).map(t=>gridLine(t,n,'past w'+n)).join('')}</div>
+   <input id="cx" class="gin" autocomplete="off" value="${esc(st.a3[i])}" placeholder="${'□'.repeat(n)}">
+   <div id="cv">${gridLine(st.a3[i],n,'cur w'+n)}</div>
+   <div class="count" id="cnt4">${c}／${n} 字${c>n?'・超出格子了':c===n?'・剛好填滿':''}</div></div>`:`<div class="paper"><label for="cx2">你的白話譯文</label>
+   <div class="plainprev">${st.a3.slice(0,i).map(t=>`<p>${t.trim()?esc(t.trim()):'（留白）'}</p>`).join('')}</div>
+   <textarea id="cx2" placeholder="用現代的話說說看……">${esc(st.a3[i])}</textarea>
+   <div class="count" id="cnt5">${c} 字</div></div>`}
+  <div class="nav"><button class="btn ghost" data-a="prev3">${i===0?'重選譯法':'上一句'}</button><button class="btn" data-a="next3">${i===3?'完成挑戰':'下一句'}</button></div>
+  </section>`;
+}
+function chRes(){
+  const mine=st.cmode==='verse'?`<div class="poem mini">${st.a3.map(t=>gridLine(t,st.cn,'w'+st.cn)).join('')}</div>`:st.a3.map(t=>`<p class="l">${t.trim()?esc(t.trim()):'（留白）'}</p>`).join('');
+  return `<section>
+  <div class="era">進階挑戰・對照</div><h2>沒有古人的時候，你和月下譯經人</h2>
+  <p class="sharetag">歡迎截圖分享 📷</p>
+  <div class="scroll combo">
+   <p class="cbh">月下譯經人 Soma・譯事三難・進階挑戰：沒有古人譯過的四句（《大事》）</p>
+   <div class="cbs"><p class="t">你的譯本（${CML()}）${st.sig.trim()?'・'+esc(st.sig.trim())+' 譯':''}</p>${mine}</div>
+   <div class="cbs"><p class="t">月下譯經人 Soma 的譯本（七言）</p>${SOMA.map(l=>`<p class="l">${l}</p>`).join('')}</div>
+  </div>
+  <div class="rv"><div class="src">英譯對照・J. J. Jones（1949–56）</div><p class="en">${JONES}</p>
+   <ul class="why"><li>Jones 把省略的主詞補成 desires（心願），句子變成「心願由……實現」；同一處省略，你和月下譯經人又各自補了什麼？</li><li>英文要求完整句子，所以補上了動詞 are fulfilled；漢語的偈句可以不補，讓讀者自己意會。</li></ul></div>
+  <div class="rv"><div class="src">最白話的意思</div><p style="margin:6px 0 0;font-size:17px;line-height:1.8">${PLAIN}</p>
+   <ul class="why"><li>四句都省略了「什麼」被成就。從書裡的用法看，說的是心願、要辦的事：身分越高，越不費力；越窮，越得自己動手。</li><li>月下譯經人的版本，把省略的部分補成「即成就」「事已成」，最後一句再用「還須親手營」收回到窮人身上。這是一種譯法，不是標準答案。</li><li>《大事》沒有漢譯，所以這一次，沒有古人替你決定。你寫下的，就是這四句的一個漢譯本。</li></ul></div>
+  <a class="post" href="${POST}" target="_blank" rel="noopener"><span>想看這四句的前後故事？</span><b>《大事》吉祥偈前傳故事（二）：迎請佛陀的兩國之約</b><small>月下譯經人・方格子 ↗</small></a>
+  <details class="egg"><summary>✦ 一點 Soma 的話</summary>
+   <p>沒有人能告訴你標準答案，你也無法保證絕對不會有人誤解。</p>
+   <p>但你能做的，是把你所理解的盡可能譯出來，留下路標，給未來讀到的人。</p>
+   <p>他們看見你留下的翻譯，未必會知道短短幾句話，你反覆斟酌了多久。但如果他們能從中有所體悟，或許一切都是值得的。</p>
+   <hr class="eggline">
+   <p>說真的，雖然我也讀過不少經，文言文也不算太差，但畢竟生活在用白話文的現代。字數一限制在五言以內，我也覺得很難譯。</p>
+   <p>所以面對這類偈語，像《大事》的吉祥偈、《僧伽吒經》的偈語，或其他經論裡的偈頌段落，我個人傾向用七言來譯，在唸誦的節律和意思的展現之間取得平衡。</p>
+   <p>能用更少字數譯好的朋友，我真的深感佩服。</p>
+   <p class="by">—— 月下譯經人 Soma</p>
+  </details>
+  <a class="post alt" href="https://portaly.cc/soma_sanskrit" target="_blank" rel="noopener"><span>月下譯經人的翻譯計畫</span><b>翻譯計畫、《大事》故事翻譯雲端，都在這裡</b><small>如果這個遊戲讓你有一點感觸，也歡迎在這裡支持月下譯經人繼續譯下去 ↗</small></a>
+  <div class="sharebox"><b>想分享的話</b><p>你有兩張圖可以分享：這張挑戰卡，是你和月下譯經人譯同四句；另一張是你的「兩卷譯本」，一段經、一首偈，都是你自己譯的。</p><div class="btns"><button class="btn" data-a="imgc">挑戰卡存成圖片</button><button class="btn ghost" data-a="img2">兩卷譯本存成圖片</button></div></div>
+  <div class="nav"><button class="btn ghost" data-a="edit3">修改挑戰譯文</button><button class="btn ghost" data-a="rev">回到揭曉</button></div>
+  </section>`;
+}
+
+/* ---- 存成圖片 ---- */
+let DL=null;(async()=>{try{DL=await window.claude?.use?.("downloads")}catch(e){DL=null}})();
+const FONT='"Noto Serif TC","Songti TC",serif';
+function wrapText(ctx,t,maxW){const out=[];let line='';for(const ch of Array.from(t)){if(ctx.measureText(line+ch).width>maxW&&line){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out.length?out:['']}
+function cardBlocks(kind){
+  const B=[];const sig=st.sig.trim();
+  const verse=(arr,n)=>({t:'grid',lines:arr,n});
+  const prose=arr=>arr.map(x=>({t:'p',s:x.trim()||'（這一句留白）',empty:!x.trim()}));
+  if(kind==='two'){
+    B.push({t:'title',s:'譯事三難・我的譯本'});
+    const p1=prose(st.a1);p1.splice(4,0,{t:'br',s:BRIDGE});B.push({t:'h',s:'第一卷・一株稻稈（《稻稈經》五句）'},...p1);
+    B.push({t:'h',s:`第二卷・一首偈（${ML()}）`});
+    if(st.mode==='plain')B.push(...prose(st.a2));else B.push(verse(st.a2,st.n));
+  }else{
+    B.push({t:'title',s:'進階挑戰：沒有古人譯過的四句'},{t:'sub',s:'出自說出世部《大事》（Mahāvastu），此書從無漢譯'});
+    B.push({t:'h',s:`我的譯本（${CML()}）`});
+    if(st.cmode==='plain')B.push(...prose(st.a3));else B.push(verse(st.a3,st.cn));
+    if(sig)B.push({t:'sig',s:'—— '+sig+' 譯'});
+    B.push({t:'h',s:'月下譯經人 Soma 的譯本（七言）'},...SOMA.map(x=>({t:'p',s:x})));
+    return B;
+  }
+  if(sig)B.push({t:'sig',s:'—— '+sig+' 譯'});
+  return B;
+}
+async function makeCard(kind){
+  const W=1080,P=72,IW=W-P*2-64;
+  const B=cardBlocks(kind);
+  const all=B.map(b=>b.s||(b.lines||[]).join('')).join('')+'月下譯經人Soma佛教歷史互動企劃譯事三難第一二卷';
+  try{await Promise.all([document.fonts.load(`600 44px "Noto Serif TC"`,all),document.fonts.load(`400 30px "Noto Serif TC"`,all),document.fonts.load(`900 64px "Noto Serif TC"`,all)])}catch(e){}
+  const c=document.createElement('canvas'),x=c.getContext('2d');
+  const F={br:`400 26px ${FONT}`,title:`900 60px ${FONT}`,sub:`400 28px ${FONT}`,h:`600 30px ${FONT}`,p:`600 40px ${FONT}`,sig:`400 30px ${FONT}`};
+  // measure
+  const items=[];let h=0;
+  for(const b of B){
+    if(b.t==='grid'){const n=b.n,box=Math.min(78,Math.floor((IW-(n+1)*10)/Math.max(n,...b.lines.map(l=>Array.from(l.replace(/\s/g,'')).length)))) ;b.lines.forEach(l=>{items.push({t:'g',l,n,box,y:h});h+=box+14});h+=10;continue}
+    x.font=F[b.t]||F.p;const lh={title:80,sub:42,h:46,p:58,sig:48,br:38}[b.t];const gapTop={title:0,sub:4,h:30,p:0,sig:24,br:6}[b.t];
+    h+=gapTop;wrapText(x,b.s,IW).forEach(l=>{items.push({t:b.t,l,y:h,empty:b.empty});h+=lh});
+  }
+  const top=150,bottom=120,H=top+h+bottom+P;
+  c.width=W;c.height=H;
+  x.fillStyle='#1a1713';x.fillRect(0,0,W,H);
+  x.fillStyle='#c8402a';x.font=`600 28px ${FONT}`;x.textBaseline='top';x.fillText('月下譯經人 Soma・佛教歷史互動企劃',P,52);
+  const cx=P,cy=100,cw=W-P*2,ch=h+80;
+  x.fillStyle='#f0e7d3';x.fillRect(cx,cy,cw,ch);
+  x.strokeStyle='#e2d6bd';x.lineWidth=1;for(let gx=cx+48;gx<cx+cw;gx+=48){x.beginPath();x.moveTo(gx,cy);x.lineTo(gx,cy+ch);x.stroke()}
+  const ox=cx+32,oy=cy+40;
+  for(const it of items){
+    if(it.t==='g'){const ch2=Array.from(it.l.replace(/\s/g,''));const k=Math.max(it.n,ch2.length);for(let i=0;i<k;i++){const bx=ox+i*(it.box+10),by=oy+it.y;x.fillStyle='#fbf5e6';x.fillRect(bx,by,it.box,it.box);x.strokeStyle=i>=it.n?'#c8402a':'#b9a47c';x.lineWidth=2;x.strokeRect(bx,by,it.box,it.box);if(ch2[i]){x.fillStyle=i>=it.n?'#c8402a':'#2a2118';x.font=`600 ${Math.round(it.box*0.62)}px ${FONT}`;x.textAlign='center';x.textBaseline='middle';x.fillText(ch2[i],bx+it.box/2,by+it.box/2+2);x.textAlign='left';x.textBaseline='top'}}continue}
+    x.font=F[it.t]||F.p;x.fillStyle={title:'#2a2118',sub:'#6f6250',h:'#8a6b3a',p:it.empty?'#a99c84':'#2a2118',sig:'#6f6250',br:'#8a7b62'}[it.t];
+    if(it.t==='sig'){x.textAlign='right';x.fillText(it.l,ox+IW,oy+it.y);x.textAlign='left'}else x.fillText(it.l,ox,oy+it.y);
+  }
+  x.fillStyle='#aa9f8d';x.font=`400 26px ${FONT}`;x.fillText('〈譯事三難〉換你來譯一段經、一首偈　soma_sanskrit',P,cy+ch+40);
+  return c;
+}
+const dlg=document.getElementById('imgdlg');
+async function showCard(kind){
+  dlg.hidden=false;dlg.innerHTML='<div class="mask" data-close="1"></div><div class="imgbox"><p class="quiet">圖片產生中……</p></div>';
+  let url='',blob=null;
+  try{const c=await makeCard(kind);url=c.toDataURL('image/png');blob=await new Promise(r=>c.toBlob(r,'image/png'))}catch(e){}
+  const name=kind==='two'?'譯事三難_我的兩卷譯本.png':'譯事三難_進階挑戰.png';
+  dlg.innerHTML=`<div class="mask" data-close="1"></div><div class="imgbox" role="dialog" aria-modal="true" aria-label="分享圖片"><header><b>存成圖片分享</b><button class="x" type="button" data-close="1" aria-label="關閉">×</button></header>${url?`<img src="${url}" alt="我的譯本圖片">`:'<p>這個瀏覽器沒辦法產生圖片，請直接截圖上一頁的卡片。</p>'}<p class="note">手機可以長按圖片儲存；也可以直接截圖。</p><div class="btns">${DL&&blob?'<button class="btn" type="button" data-save="1">下載圖片</button>':''}<span class="toast" id="dltoast"></span></div></div>`;
+  const sb=dlg.querySelector('[data-save]');
+  if(sb)sb.addEventListener('click',async()=>{const t=document.getElementById('dltoast');try{await DL.save({filename:name,data:blob});t.textContent='已存好。'}catch(err){const code=err&&err.code;t.textContent=code==='declined'?'已取消。':code==='rate_limited'?'稍等一下再試一次。':code==='host_unavailable'?'這個 App 無法存檔，請改用長按圖片或截圖。':'這裡無法下載，請長按圖片儲存或截圖。'}});
+}
+dlg.addEventListener('click',e=>{if(e.target.closest('[data-close]')){dlg.hidden=true;dlg.innerHTML=''}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden){dlg.hidden=true;dlg.innerHTML=''}});
+function aiPrompt(){
+  const ln=A=>A.map((x,i)=>`${i+1}. ${x.trim()||'（這句我留白）'}`).join('\n');
+  return `下面是我自己譯的一段古代經文和一首偈。請你扮演一位完全不懂佛經、也從來沒讀過這段文字的普通讀者。
+
+規則：
+・不要查資料，也不要用你知道的佛教知識去補充、推測原文。
+・只根據字面，說出你第一次讀到時真實的理解和感受。
+
+請告訴我：
+1. 你讀完覺得它在講什麼？用你自己的話說一遍。
+2. 整體讀起來給你什麼感覺？（例如莊嚴、親切、像說教、像詩、很難懂……）
+3. 如果只能記住一句，你會記住哪一句？為什麼？
+
+請不要評分，也不要告訴我「正確」的譯法。我只想知道，一個不懂的人讀到我的文字，會讀到什麼。
+
+【一段經文】
+${ln(st.a1.slice(0,4))}
+${BRIDGE}
+5. ${st.a1[4].trim()||'（這句我留白）'}
+
+【一首偈】
+${ln(st.a2)}${st.a3.some(x=>x.trim())?`
+
+【一段格言】
+${ln(st.a3)}`:''}`;
+}
+function shareText(){
+  const a=st.a1.map((x,i)=>(i===4?BRIDGE+'\n':'')+(x.trim()||'（留白）')).join('\n');
+  const b=st.a2.some(x=>x.trim())?`\n\n我譯的偈（${ML()}）：\n${st.a2.map(x=>x.trim()||'（留白）').join('\n')}`:'';
+  const c3=st.a3.some(x=>x.trim())?`\n\n進階挑戰《大事》（${CML()}）：\n${st.a3.map(x=>x.trim()||'（留白）').join('\n')}`:'';
+  return `我譯的《稻稈經》五句：\n${a}${b}${c3}${st.sig.trim()?`\n\n—— ${st.sig.trim()} 譯`:''}\n\n月下譯經人 Soma・佛教歷史互動企劃〈譯事三難〉`;
+}
+function render(){
+  dots();
+  document.getElementById('gbtn').hidden=!(st.page==='s1'||st.page==='s2'||st.page==='s3');
+  const v={cover,about,intro2,mine,rev,ch:chIntro,chres:chRes}[st.page]||cover;
+  app.innerHTML=st.page==='s1'?s1View(st.i):st.page==='s2'?s2View(st.i):st.page==='s3'?s3View(st.i):v();
+}
+function go(p,i){st.page=p;if(i!==undefined)st.i=i;render();window.scrollTo({top:0,behavior:'smooth'})}
+app.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='tx'){st.a1[st.i]=t.value;clearKpo(1,st.i);document.getElementById('cnt').textContent=len(t.value)+' 字';save()}
+  if(t.id==='gx'){st.a2[st.i]=t.value;clearKpo(2,st.i);const c=len(t.value),n=st.n;document.getElementById('gv').innerHTML=gridLine(t.value,n,'cur');document.getElementById('cnt2').textContent=`${c}／${n} 字${c>n?'・超出格子了':c===n?'・剛好填滿':''}`;save()}
+  if(t.id==='tx2'){st.a2[st.i]=t.value;clearKpo(2,st.i);document.getElementById('cnt3').textContent=len(t.value)+' 字';save()}
+  if(t.id==='cx'){st.a3[st.i]=t.value;const c=len(t.value),n=st.cn;document.getElementById('cv').innerHTML=gridLine(t.value,n,'cur w'+n);document.getElementById('cnt4').textContent=`${c}／${n} 字${c>n?'・超出格子了':c===n?'・剛好填滿':''}`;save()}
+  if(t.id==='cx2'){st.a3[st.i]=t.value;document.getElementById('cnt5').textContent=len(t.value)+' 字';save()}
+  if(t.id==='sig'){st.sig=t.value;const g=app.querySelector('.sig');if(g)g.textContent=st.sig.trim()?st.sig.trim()+' 譯':'';save()}
+});
+app.addEventListener('click',async e=>{
+  const g=e.target.closest('[data-g]');if(g){openSheet(g.dataset.g);return}
+  const kp=e.target.closest('[data-kp]');if(kp){const id=kp.dataset.kp,[v,i,j]=id.split('-').map(Number);const cur=kpOK(v,i,j,(v===1?st.a1:st.a2)[i]);st.kpo[id]=!cur;const y=window.scrollY;render();window.scrollTo(0,y);return}
+  const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  const A={
+   start1:()=>go('s1',0),mine:()=>go('mine'),about:()=>go('about'),home:()=>go('cover'),
+   prev:()=>st.i===0?go('about'):go('s1',st.i-1),
+   next:()=>st.i===4?go('intro2'):go('s1',st.i+1),
+   edit1:()=>go('s1',0),back1:()=>go('s1',4),
+   mverse:()=>{st.mode='verse';save();render()},mplain:()=>{st.mode='plain';save();render()},
+   n4:()=>{st.n=4;save();render()},n5:()=>{st.n=5;save();render()},
+   start2:()=>go('s2',0),
+   prev2:()=>st.i===0?go('intro2'):go('s2',st.i-1),
+   next2:()=>st.i===3?go('mine'):go('s2',st.i+1),
+   edit2:()=>go('s2',0),rev:()=>go('rev'),
+   ch:()=>go('ch'),img2:()=>showCard('two'),imgc:()=>showCard('ch'),cverse:()=>{st.cmode='verse';save();render()},cplain:()=>{st.cmode='plain';save();render()},
+   cn4:()=>{st.cn=4;save();render()},cn5:()=>{st.cn=5;save();render()},cn6:()=>{st.cn=6;save();render()},cn7:()=>{st.cn=7;save();render()},
+   start3:()=>go('s3',0),prev3:()=>st.i===0?go('ch'):go('s3',st.i-1),next3:()=>st.i===3?go('chres'):go('s3',st.i+1),edit3:()=>go('s3',0),
+   restart:()=>{st.a1=['','','','',''];st.a2=['','','',''];st.a3=['','','',''];st.sig='';st.kpo={};save();go('s1',0)}
+  };
+  if(a==='copy'||a==='copyai'){
+    const txt=a==='copy'?shareText():aiPrompt();
+    let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(err){}
+    if(!ok){try{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(err){}}
+    const el=document.getElementById('toast');if(el)el.textContent=ok?(a==='copyai'?'已複製，貼到你常用的 AI，看看它讀到什麼。':'已複製，可以貼到任何地方。'):'這個瀏覽器不讓我複製，請長按譯文自行複製。';
+    return;
+  }
+  if(A[a])A[a]();
+});
+window.claude?.hot?.snapshot?.(()=>st);
+const start=d=>{if(d&&['cover','about','s1','intro2','s2','mine','rev','ch','s3','chres'].includes(d.page)&&Array.isArray(d.a1)&&d.a1.length===5)st=Object.assign(st,d);render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+
+</script>
+</body>
+</html>

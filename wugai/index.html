@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你的修行卡在哪裡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one reading column of debate cards; sticky progress bar; result = friend card + opponent card + ranked bars + per-question review. Palette: palm-leaf ochre on slate, a debate-hall feel. */
+:root{
+  --paper:#f0efe9;
+  --leaf:#fbfaf6;
+  --ink:#20232b;
+  --muted:#5f6472;
+  --rule:#d6d4ca;
+  --accent:#8a5a0c;
+  --accent-soft:#f3e7cf;
+  --far:#3d5a80;
+  --display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#16181d; --leaf:#1f2229; --ink:#ebe9e3; --muted:#a2a6b1; --rule:#343843;
+    --accent:#e0b062; --accent-soft:#3b3020; --far:#8fb0d8;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#16181d; --leaf:#1f2229; --ink:#ebe9e3; --muted:#a2a6b1; --rule:#343843;
+  --accent:#e0b062; --accent-soft:#3b3020; --far:#8fb0d8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;padding-bottom:96px}
+.wrap{max-width:720px;margin:0 auto;padding:32px 18px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:1.8rem}
+h2{font-size:1.3rem}
+.sub{color:var(--muted);margin:6px 0 0}
+.box{background:var(--leaf);border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
+.box ul{margin:6px 0 0;padding-left:1.2em}
+.intro{display:grid;gap:12px;margin:20px 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.82rem;border:1px solid var(--rule);border-radius:999px;padding:0 10px;background:var(--leaf)}
+.q{background:var(--leaf);border:1px solid var(--rule);border-radius:10px;padding:16px 16px 12px;margin:12px 0;display:grid;gap:10px}
+.q.done{border-color:var(--accent)}
+.qhead{display:flex;gap:10px;align-items:flex-start}
+.num{font-family:var(--display);font-weight:900;color:var(--accent);min-width:2.2em;font-variant-numeric:tabular-nums}
+.topic{font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:.05em}
+.qtext{font-weight:500}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;cursor:pointer;font-size:.95rem}
+.opt:hover{border-color:var(--accent)}
+.opt input{margin-top:6px;accent-color:var(--accent);flex:none}
+.opt:has(input:checked){background:var(--accent-soft);border-color:var(--accent)}
+.opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--leaf);border-top:1px solid var(--rule);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.prog{flex:1;display:grid;gap:4px;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.track{height:6px;background:var(--rule);border-radius:3px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);transition:width .2s}
+button{font-family:var(--body);font-size:.95rem;font-weight:700;border:0;border-radius:8px;padding:10px 16px;background:var(--accent);color:var(--leaf);cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#result{margin-top:36px;display:grid;gap:14px}
+.card{background:var(--leaf);border:1px solid var(--rule);border-radius:12px;padding:18px;display:grid;gap:8px}
+.card.friend{border:2px solid var(--accent)}
+.card.far{border-left:4px solid var(--far)}
+.eyebrow{font-size:.82rem;font-weight:700;color:var(--muted)}
+.big{font-family:var(--display);font-weight:900;font-size:1.9rem;line-height:1.2;color:var(--accent)}
+.far .big{font-size:1.4rem;color:var(--far)}
+.nick{font-family:var(--display);font-size:1.05rem}
+.card p{margin:0}
+.card ul{margin:0;padding-left:1.2em}
+.rank{display:grid;gap:8px}
+.rrow{display:grid;grid-template-columns:7.5em 1fr 3.2em;gap:8px;align-items:center;font-size:.9rem;font-variant-numeric:tabular-nums}
+.rtrack{height:10px;background:var(--rule);border-radius:5px;overflow:hidden}
+.rfill{height:100%;border-radius:5px;background:var(--muted)}
+.rrow.top .rfill{background:var(--accent)} .rrow.top span:first-child{font-weight:700;color:var(--accent)}
+.rrow.bot .rfill{background:var(--far)} .rrow.bot span:first-child{font-weight:700;color:var(--far)}
+.review{display:grid;gap:10px;font-size:.9rem}
+.schools{display:grid;gap:14px}
+.school{border-top:1px solid var(--rule);padding-top:12px;display:grid;gap:6px}
+.school ul{margin:0;padding-left:1.2em}
+.shead{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.shead b{font-family:var(--display);font-size:1.1rem}
+.rk{font-size:.78rem;font-weight:700;border-radius:999px;padding:0 8px;border:1px solid var(--rule);color:var(--muted);font-variant-numeric:tabular-nums}
+.rk.f{border-color:var(--accent);color:var(--accent)}
+.rk.b{border-color:var(--far);color:var(--far)}
+.school details summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:.92rem}
+.school details[open]{display:grid;gap:6px}
+.review div{border-top:1px solid var(--rule);padding-top:8px}
+.muted{color:var(--muted)}
+.src{font-size:.8rem;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.sources{margin-top:40px;display:grid;gap:14px}
+.sources p{margin:0}
+@media (prefers-reduced-motion: reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>你的修行卡在哪裡？</h1>
+    <p class="sub">15 個修行與生活的情境。佛陀說有五種東西會蓋住心，讓它安定不下來、看不清楚。看看哪一個最常擋住你。</p>
+  </header>
+
+  <section class="intro">
+    <div class="chips" aria-label="五蓋">
+      <span class="chip">貪欲</span><span class="chip">瞋恚</span><span class="chip">昏沉睡眠</span><span class="chip">掉舉後悔</span><span class="chip">疑</span>
+    </div>
+    <div class="box">
+      <b>怎麼玩</b>
+      <ul>
+        <li>依最近一兩個月的真實狀況作答，不是你希望自己怎麼樣。</li>
+        <li>如果某一題的情境都不像你，可以選「跳過」，不會影響結果。</li>
+        <li>結果會告訴你最主要的卡點、經中的比喻、什麼會餵養它、什麼能讓它消退，以及可以馬上試試看的方法。</li>
+        <li>五蓋人人都有，連目犍連也曾在打坐時打瞌睡。知道自己卡在哪裡，就是對治的開始。</li>
+      </ul>
+    </div>
+  </section>
+
+  <main id="quiz"></main>
+
+  <section id="result" aria-live="polite">
+    <div class="card">
+      <h2>結果</h2>
+      <p class="muted">答完 15 題後按「看結果」，這裡會揭曉你最主要的卡點、目前最不困擾你的蓋、五蓋的分布，以及對治的方法。</p>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>經典依據</h2>
+    <div class="box">
+      <p>五蓋與它們的「食」（餵養它的條件）和「非食」（讓它消退的條件），見相應部 46.51《食經》。五種水的比喻見相應部 46.55《傷歌邏經》：心被五蓋覆蓋時，就像一盆染了色、沸騰、長滿青苔、被風吹動、混濁的水，照不出自己的臉。負債、疾病、牢獄、奴役、沙漠迷途五種比喻，見長部 2《沙門果經》。對治昏沉的八個方法見增支部 7.58，琴弦之喻見增支部 6.55，卡拉瑪人的故事見增支部 3.65。</p>
+    </div>
+    <details class="box">
+      <summary style="cursor:pointer;font-weight:700">選項與五蓋對照（作答後再看）</summary>
+      <div id="key" class="review" style="margin-top:10px"></div>
+    </details>
+  </section>
+</div>
+
+<div class="bar">
+  <div class="in">
+    <div class="prog">
+      <span id="progText">已答 0 / 15</span>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+    <button id="go" disabled>看結果</button>
+  </div>
+</div>
+
+<script>
+const S = {
+  KAMA:{name:"貪欲", nick:"心被拉走的人", line:"心一直往想要的東西跑：好吃的、好看的、舒服的、被喜歡的感覺。",
+    tenets:["容易被享受、物品、關注吸走","修行時想著修行以外的快樂","追求「感覺好」的體驗"], texts:"相應部 46.51、46.55；長部 2", today:""},
+  BYAP:{name:"瞋恚", nick:"心裡在吵架的人", line:"心一直在和人、和事、甚至和自己對抗：煩躁、不耐、看不順眼。",
+    tenets:["容易煩躁、不耐、看不順眼","在腦中和人爭辯","對自己也很嚴厲"], texts:"相應部 46.51、46.55；長部 2", today:""},
+  THIN:{name:"昏沉睡眠", nick:"打瞌睡的人", line:"心沉沉的、懶懶的；不是累到需要休息，而是提不起勁，一坐就昏。",
+    tenets:["一靜下來就想睡","做功課提不起勁","容易拖延、恍神"], texts:"相應部 46.51、46.55；增支部 7.58", today:""},
+  UDDH:{name:"掉舉後悔", nick:"停不下來的人", line:"心像被風吹動的水，一直在動：想東想西、坐立不安，或反覆懊悔做錯的事。",
+    tenets:["坐不住，念頭一直跳","急著求進步","反覆懊悔過去的錯"], texts:"相應部 46.51、46.55；增支部 6.55", today:""},
+  VICI:{name:"疑", nick:"站在十字路口的人", line:"心一直在懷疑：法門對不對、老師可不可信、自己適不適合，所以走不下去。",
+    tenets:["對法門、老師、自己反覆懷疑","比較很多，遲遲不決定","一有不順就想換路"], texts:"相應部 46.51、46.55；增支部 3.65", today:""}
+};
+const DETAIL = {
+  KAMA:{simile:"佛陀說，被貪欲蓋住的心，就像一盆混了紅、黃、藍各種顏料的水，照不出自己的臉（相應部 46.55）；也像一個背著債的人，永遠覺得還欠一點（長部 2）。",
+    feed:"對可愛、可欲的樣子，一再不如理地注意它、放大它。",
+    starve:"看清它的另一面：想要的東西也會變、也會壞；守護眼耳等感官，不一直餵它新的刺激；飲食知量。",
+    tips:["想要的念頭一出現，先停三個呼吸，問自己：我真正想要的是什麼感覺？","滑手機前，先說出你打開它的目的。","打坐時想到想吃想買的，就輕輕標記「想要」，再回到所緣。"],
+    figure:"難陀（《自說經》3.2）：佛陀的異母弟，出家後一直想著還俗，回去娶美麗的未婚妻。佛陀沒有責罵他，而是陪他看清欲望的本質；他後來精進修行，證得阿羅漢。"},
+  BYAP:{simile:"被瞋恚蓋住的心，像一盆被火燒得沸騰冒泡的水，照不出自己的臉（相應部 46.55）；也像一個生了病的人，吃什麼都沒味道（長部 2）。",
+    feed:"對讓人反感的樣子，一再不如理地注意它、反芻它。",
+    starve:"慈心：刻意培養對自己、對他人的善意，從容易的人開始，慢慢擴展到不喜歡的人。",
+    tips:["生氣時在心裡說：「現在在生氣。」看見它，而不是跟著它跑。","每天為一個讓你不愉快的人，真心祝福一次。","對自己也練習慈心：犯錯時，用對朋友說話的語氣對自己說話。"],
+    figure:"罵人的婆羅門（相應部 7.2）：一位婆羅門當面辱罵佛陀。佛陀問他：「你準備食物招待客人，客人不吃，食物歸誰？」「歸我。」「你的辱罵我不接受，它也仍然歸你。」這位婆羅門後來出家，證得阿羅漢。"},
+  THIN:{simile:"被昏沉蓋住的心，像一盆長滿青苔水草的水，照不出自己的臉（相應部 46.55）；也像被關在牢裡的人，動彈不得（長部 2）。",
+    feed:"不樂、懶散、伸懶腰、吃太飽，以及心的退縮。",
+    starve:"發起精進：開始的力量、持續的力量、突破的力量。",
+    tips:["佛陀教目犍連的方法：換一個念頭、背誦一段經文、拉拉耳朵搓搓手腳、起身洗臉看看星空、作光明想、經行；真的不行，才躺下並設好起床的時間。","打坐前不要吃太飽。","把功課縮短但每天做，先恢復持續的力量。"],
+    figure:"目犍連（增支部 7.58）：後來的神通第一，剛出家時打坐常常點頭打瞌睡。佛陀親自教了他八個對治昏沉的方法。"},
+  UDDH:{simile:"被掉舉後悔蓋住的心，像一盆被風吹起波浪的水，照不出自己的臉（相應部 46.55）；也像一個奴隸，無法自己作主（長部 2）。",
+    feed:"心沒有寂靜下來。",
+    starve:"讓心寂靜：修止，專注在單一的所緣上；生活上做減法。至於後悔，如法懺悔之後就放下。",
+    tips:["一次只做一件事，做完再做下一件。","打坐時把吐氣拉長一點，讓身體先慢下來。","上座前先把待辦事項寫下來，告訴自己：它們在紙上，等一下再處理。","做錯的事：承認、彌補、決定不再犯，然後放下。反覆懊悔不會讓它變好。"],
+    figure:"二十億耳（增支部 6.55）：他精進到經行時腳都走出血，卻遲遲無法證果，想要還俗。佛陀問他：琴弦太緊會怎樣？太鬆呢？——太緊會斷，太鬆不響，要調得剛好。他依此調整，後來證得阿羅漢。"},
+  VICI:{simile:"被疑蓋住的心，像一盆混濁、被攪動、又放在暗處的泥水，照不出自己的臉（相應部 46.55）；也像在沙漠中迷路的旅人，不知道該往哪走（長部 2）。",
+    feed:"對引起疑惑的事，一再不如理地反覆思量。",
+    starve:"如理地分辨：什麼是善、什麼是不善，什麼讓貪瞋癡減少；並親近可信賴的善知識。",
+    tips:["給一個法門固定的試驗期，例如三個月，期間不換。","評估的標準不是有沒有特殊體驗，而是貪瞋癡有沒有減少。","把疑問寫下來，找一位可信的老師請教，而不是在網路上越看越多。"],
+    figure:"卡拉瑪人（增支部 3.65）：各家導師來來去去，說法互相矛盾，讓他們無所適從。佛陀沒有要他們相信自己，而是教他們用親身觀察去檢驗：什麼讓貪、瞋、癡減少，就去做。"}
+};
+function detail(k){
+  const d=DETAIL[k], x=S[k];
+  return `<p><b>經中的比喻</b></p><p>${d.simile}</p><p><b>什麼會餵養它</b></p><p>${d.feed}</p><p><b>什麼能讓它消退</b></p><p>${d.starve}</p><p><b>可以試試看</b></p><ul>${d.tips.map(t=>`<li>${t}</li>`).join("")}</ul><p><b>經中的人物</b></p><p>${d.figure}</p><p class="src">經典出處：${x.texts}</p>`;
+}
+const NONE = {name:"沒有特別突出的卡點", nick:"五蓋輪流來訪的人", line:"五蓋在你身上都出現過，但沒有哪一個特別突出。這很常見：多數人的障礙會隨著時期和處境輪替。過一陣子可以再測一次，看看哪一個開始變得明顯。"};
+
+const SK={x:"這題都不太像我（跳過，不計分）",s:[],skip:true};
+const Q = [
+ {t:"打坐的前十分鐘",q:"打坐開始後的前十分鐘，最常發生的是？",src:"相應部 46.51；相應部 46.55",o:[
+  {x:"想到等一下想吃的、想買的、想見的人。",s:["KAMA"]},
+  {x:"想起讓你不舒服的人或事，在腦中和對方理論。",s:["BYAP"]},
+  {x:"開始點頭、打瞌睡，或腦袋一片霧茫茫。",s:["THIN"]},
+  {x:"坐不住，想動、想看時間，腦中一直跳出待辦事項。",s:["UDDH"]},
+  {x:"懷疑這樣坐到底有沒有用，是不是方法錯了。",s:["VICI"]},SK]},
+ {t:"讀經或聽法",q:"讀經或聽法時，你最常遇到的狀況是？",src:"相應部 46.55（五蓋令心不見）",o:[
+  {x:"心飄到聽完之後要做的享受，或忍不住拿起手機。",s:["KAMA"]},
+  {x:"覺得講的人哪裡有問題，越聽越看不順眼。",s:["BYAP"]},
+  {x:"讀兩頁、聽十分鐘就開始想睡。",s:["THIN"]},
+  {x:"一直跳來跳去，沒辦法專心讀完一段。",s:["UDDH"]},
+  {x:"懷疑這是不是佛說的、這個法門適不適合我。",s:["VICI"]},SK]},
+ {t:"獨處的空檔",q:"一個人獨處的空檔，你最常做的是？",src:"相應部 46.51",o:[
+  {x:"滑美食、購物，或喜歡的人的動態。",s:["KAMA"]},
+  {x:"在腦中重播不愉快的對話，想著當時應該怎麼回嘴。",s:["BYAP"]},
+  {x:"發呆、躺著，什麼都不想做。",s:["THIN"]},
+  {x:"這件做一點、那件做一點，停不下來。",s:["UDDH"]},
+  {x:"想著自己選的路到底對不對。",s:["VICI"]},SK]},
+ {t:"修行計畫怎麼結束",q:"你過去的修行計畫，通常是怎麼中斷的？",src:"相應部 46.51",o:[
+  {x:"被更好玩、更舒服的事吸走了。",s:["KAMA"]},
+  {x:"跟道場或同修起了衝突，就不想去了。",s:["BYAP"]},
+  {x:"越來越懶，提不起勁，就慢慢停了。",s:["THIN"]},
+  {x:"一下想學這個、一下想學那個，換來換去。",s:["UDDH"]},
+  {x:"不確定有沒有效，就停了。",s:["VICI"]},SK]},
+ {t:"嚴厲的老師",q:"遇到一位很嚴厲的老師，你的第一反應是？",src:"中部 122（如陶師之於陶器）",o:[
+  {x:"希望他特別關照我、肯定我。",s:["KAMA"]},
+  {x:"覺得他不尊重人，心裡很不服氣。",s:["BYAP"]},
+  {x:"被說了也沒什麼反應，懶得改。",s:["THIN"]},
+  {x:"很緊張，一直擔心自己哪裡又做錯了。",s:["UDDH"]},
+  {x:"懷疑他到底有沒有真的修到。",s:["VICI"]},SK]},
+ {t:"很累的時候",q:"身體很累的時候，你最常怎麼樣？",src:"增支部 7.58（目犍連的瞌睡）",o:[
+  {x:"想用好吃的、好玩的犒賞自己。",s:["KAMA"]},
+  {x:"特別容易煩躁，一點小事就不耐煩。",s:["BYAP"]},
+  {x:"直接放棄當天的功課。",s:["THIN"]},
+  {x:"越累越停不下來，腦子轉個不停。",s:["UDDH"]},
+  {x:"開始想：修行到底有什麼用。",s:["VICI"]},SK]},
+ {t:"手機",q:"你和手機的關係，最接近哪一種？",src:"相應部 35（守護根門）",o:[
+  {x:"一直被想看的內容拉走，一滑就停不下來。",s:["KAMA"]},
+  {x:"常看讓自己生氣的新聞或留言，還會忍不住回嘴。",s:["BYAP"]},
+  {x:"無意識地滑到很晚，昏昏沉沉的。",s:["THIN"]},
+  {x:"同時開很多視窗，一個都沒看完。",s:["UDDH"]},
+  {x:"一直看不同老師的說法，越看越不知道該信誰。",s:["VICI"]},SK]},
+ {t:"走路的時候",q:"走路或通勤的時候，你的心通常在哪裡？",src:"中部 10 念處經（行時知行）",o:[
+  {x:"被好看的、好吃的、想要的東西吸過去。",s:["KAMA"]},
+  {x:"被路人沒禮貌的行為激怒。",s:["BYAP"]},
+  {x:"恍神，不太知道自己走到哪了。",s:["THIN"]},
+  {x:"一直在排等一下、明天的行程。",s:["UDDH"]},
+  {x:"想著到底要不要繼續修現在這個法門。",s:["VICI"]},SK]},
+ {t:"遇到瓶頸",q:"修行遇到瓶頸，很久沒有進步，你會？",src:"增支部 6.55（琴弦之喻）",o:[
+  {x:"想去找一個更舒服、更有感覺的法門。",s:["KAMA"]},
+  {x:"怪環境、怪老師，或對自己很生氣。",s:["BYAP"]},
+  {x:"乾脆先放著，等有心情再說。",s:["THIN"]},
+  {x:"很急，想趕快突破，越用力越亂。",s:["UDDH"]},
+  {x:"懷疑自己根器不夠，根本不適合修行。",s:["VICI"]},SK]},
+ {t:"做錯事之後",q:"做錯一件事之後，你通常會？",src:"相應部 46.51（掉舉後悔）",o:[
+  {x:"想用好吃的、好玩的把心情轉開。",s:["KAMA"]},
+  {x:"生自己的氣，覺得自己很糟。",s:["BYAP"]},
+  {x:"不想面對，先睡一覺再說。",s:["THIN"]},
+  {x:"反覆回想、坐立難安，一直後悔。",s:["UDDH"]},
+  {x:"懷疑自己是不是根本不該修行。",s:["VICI"]},SK]},
+ {t:"一次好的禪修之後",q:"有一次打坐特別好、心很安靜，之後你會？",src:"中部 128；增支部 6.55",o:[
+  {x:"一直想再找回那種舒服的感覺。",s:["KAMA"]},
+  {x:"對後來打擾你的人特別生氣。",s:["BYAP"]},
+  {x:"很快又回到昏昏沉沉的狀態。",s:["THIN"]},
+  {x:"興奮地想告訴別人，心又散了。",s:["UDDH"]},
+  {x:"懷疑那是不是錯覺，或是不是走偏了。",s:["VICI"]},SK]},
+ {t:"選法門",q:"你選擇法門時，最常見的模式是？",src:"增支部 3.65 卡拉瑪經",o:[
+  {x:"喜歡讓自己感覺好的那種。",s:["KAMA"]},
+  {x:"對其他法門常有批評。",s:["BYAP"]},
+  {x:"選最輕鬆、最不費力的。",s:["THIN"]},
+  {x:"學了很多種，每樣都淺淺的。",s:["UDDH"]},
+  {x:"一直比較，遲遲沒辦法決定。",s:["VICI"]},SK]},
+ {t:"同修的進步",q:"看到一起修行的人進步得比你快，你的心是？",src:"相應部 46.51",o:[
+  {x:"羨慕他得到的讚美和關注，也想要。",s:["KAMA"]},
+  {x:"有點不服氣，覺得他也沒多厲害。",s:["BYAP"]},
+  {x:"沒什麼感覺，也懶得多想。",s:["THIN"]},
+  {x:"開始焦慮，覺得自己做得不夠，急著加碼。",s:["UDDH"]},
+  {x:"懷疑他是不是真的那麼好，也懷疑自己的方法。",s:["VICI"]},SK]},
+ {t:"早晨",q:"早上醒來，準備做早課的時候，你通常？",src:"增支部 7.58",o:[
+  {x:"想先做點讓自己開心的事，例如吃早餐、看手機。",s:["KAMA"]},
+  {x:"一想到今天要面對的人就煩。",s:["BYAP"]},
+  {x:"賴床，起不來，或做早課時一直打哈欠。",s:["THIN"]},
+  {x:"腦中已經開始跑一整天的行程。",s:["UDDH"]},
+  {x:"想著做這個早課到底有什麼意義。",s:["VICI"]},SK]},
+ {t:"最熟悉的心情",q:"如果用一種天氣形容你最常有的心情，最接近？",src:"相應部 46.55（五種水）",o:[
+  {x:"渴望：總覺得還少了點什麼。",s:["KAMA"]},
+  {x:"煩躁：很容易不耐煩。",s:["BYAP"]},
+  {x:"沉悶：灰灰的、提不起勁。",s:["THIN"]},
+  {x:"焦慮：心定不下來。",s:["UDDH"]},
+  {x:"迷惘：不確定該往哪裡走。",s:["VICI"]},SK]}
+];
+
+const answers = new Array(Q.length).fill(null);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const quiz = document.getElementById("quiz");
+Q.forEach((item,i)=>{
+  const card = document.createElement("fieldset");
+  card.className="q"; card.style.margin="12px 0";
+  const idx = shuffle(item.o.map((_,k)=>k));
+  card.innerHTML = `<div class="qhead"><span class="num">${String(i+1).padStart(2,"0")}</span>
+    <div><div class="topic">${item.t}</div><div class="qtext">${item.q}</div></div></div>
+    <div class="opts">${idx.map(k=>`<label class="opt" for="q${i}-${k}"><input type="radio" name="q${i}" id="q${i}-${k}" value="${k}"><span>${item.o[k].x}</span></label>`).join("")}</div>`;
+  card.addEventListener("change", e=>{ answers[i]=+e.target.value; card.classList.add("done"); update(); });
+  quiz.appendChild(card);
+});
+const fill=document.getElementById("fill"), progText=document.getElementById("progText"), go=document.getElementById("go");
+function update(){ const n=answers.filter(a=>a!==null).length; progText.textContent=`已答 ${n} / ${Q.length}`; fill.style.width=(n/Q.length*100)+"%"; go.disabled=n<Q.length; }
+
+function score(ans){
+  const keys=Object.keys(S); const res={};
+  keys.forEach(k=>{
+    const wt=(o)=>o.s.includes(k)?1:((o.p&&o.p[k])||0);
+    const mapped=Q.map((q,i)=>i).filter(i=>Q[i].o.some(o=>o.s.includes(k)) && !Q[i].o[ans[i]].skip);
+    const hit=mapped.filter(i=>wt(Q[i].o[ans[i]])===1);
+    const part=mapped.filter(i=>{const w=wt(Q[i].o[ans[i]]); return w>0&&w<1;});
+    const miss=mapped.filter(i=>wt(Q[i].o[ans[i]])===0);
+    let sum=0, E=0, V=0;
+    mapped.forEach(i=>{
+      const opts=Q[i].o.filter(o=>!o.skip); const ws=opts.map(wt);
+      const m=ws.reduce((a,b)=>a+b,0)/ws.length; const m2=ws.reduce((a,b)=>a+b*b,0)/ws.length;
+      E+=m; V+=m2-m*m; sum+=wt(Q[i].o[ans[i]]);
+    });
+    const z = V>0 ? (sum-E)/Math.sqrt(V) : 0;
+    res[k]={pct: mapped.length? sum/mapped.length : 0, z, hit, part, miss, n:mapped.length};
+  });
+  const rank=keys.slice().sort((a,b)=>res[b].z-res[a].z);
+  const top=res[rank[0]].z, second=res[rank[1]].z;
+  const gap=top-second;
+  let tier;
+  if (top<ZT.flat) tier="flat";
+  else if (gap<ZT.close) tier="close";
+  else if (top>=ZT.strong && gap>=ZT.strongGap) tier="strong";
+  else tier="lean";
+  const low=Math.min(...keys.map(k=>res[k].z));
+  const bottoms=keys.filter(k=>res[k].z-low<0.15).sort((a,b)=>res[a].z-res[b].z);
+  return {res, rank, tier, gap, bottom:bottoms[0], bottoms};
+}
+const ZT={flat:1.6, close:0.35, strong:3.2, strongGap:1.0};
+const pctText=p=>Math.round(p*100)+"%";
+const listQ=arr=>arr.map(i=>`第 ${i+1} 題（${Q[i].t}）`).join("、");
+
+go.addEventListener("click", ()=>{
+  const r=score(answers); const R=document.getElementById("result");
+  const f=r.rank[0], fr=S[f], b=r.bottom, br=S[b];
+  const eggs=answers.map((a,i)=>Q[i].o[a].egg?{i,egg:Q[i].o[a].egg}:null).filter(Boolean);
+  const TIER={strong:"鐵桿",lean:"傾向",close:"險勝"};
+  let friendHTML;
+  if (r.tier==="flat"){
+    friendHTML=`<div class="card friend"><span class="eyebrow">你的結果</span><div class="big">${NONE.name}</div><div class="nick">稱號：${NONE.nick}</div><p>${NONE.line}</p><p class="muted">你和每一派的吻合程度，都沒有明顯超出隨機作答的範圍。</p><p><b>雖然拉不開差距，但出現最多的是${fr.name}（${fr.nick}）</b></p>${detail(f)}</div>`;
+  } else {
+    const s2=S[r.rank[1]];
+    const tierLine = r.tier==="strong" ? `${fr.name}在你的作答中特別突出，明顯多過其他四蓋，是目前最常擋住你的那一蓋。`
+      : r.tier==="close" ? `和第二名的${s2.name}（${pctText(r.res[r.rank[1]].pct)}）幾乎並列，兩者輪流擋住你，可以兩個一起留意。`
+      : `你最常被${fr.name}卡住；第二名是${s2.name}（${pctText(r.res[r.rank[1]].pct)}）。`;
+    friendHTML=`<div class="card friend"><span class="eyebrow">你最主要的卡點・${TIER[r.tier]}</span><div class="big">${r.tier==="close"?"險勝：":""}${fr.name}</div><div class="nick">稱號：${fr.nick}　吻合度 ${pctText(r.res[f].pct)}（${r.res[f].hit.length}/${r.res[f].n} 題）</div><p>${fr.line}</p><p class="muted">${tierLine}</p>
+      ${detail(f)}
+      <p><b>出現它的題目：</b>${listQ(r.res[f].hit)||"無"}</p></div>`;
+  }
+  const farHTML=`<div class="card far"><span class="eyebrow">目前最不困擾你的</span><div class="big">${br.name}</div>${r.bottoms.length>1?`<p class="muted">同樣墊底的還有${r.bottoms.slice(1).map(k=>S[k].name).join("、")}。</p>`:""}<div class="nick">稱號：${br.nick}　吻合度 ${pctText(r.res[b].pct)}</div><p>${br.line}</p>
+    ${detail(b)}
+    <p><b>沒有出現它的題目：</b>${listQ(r.res[b].miss)||"無"}</p></div>`;
+  const rankHTML=`<div class="card"><h3>五蓋的分布</h3><div class="rank">${r.rank.map(k=>`<div class="rrow ${k===f&&r.tier!=="flat"?"top":""} ${k===b?"bot":""}"><span>${S[k].name}</span><div class="rtrack"><div class="rfill" style="width:${r.res[k].pct*100}%"></div></div><span>${pctText(r.res[k].pct)}</span></div>`).join("")}</div>
+    <p class="src">比例＝你選了這一蓋的題數 ÷ 你作答（沒有跳過）的題數。排名比的是「你比隨機作答多吻合多少」，所以出現次數少的類型不會因此佔便宜或吃虧，偶爾會出現百分比較低、排名卻較前面的情況。</p></div>`;
+  const eggHTML = eggs.length ? `<div class="card"><span class="eyebrow">彩蛋</span>${eggs.map(e=>`<p>第 ${e.i+1} 題你選的立場，屬於<b>${e.egg}</b>。${e.egg}留下的獨特主張太少，不列入排行。</p>`).join("")}</div>` : "";
+  const reviewHTML=`<div class="card"><h3>每一題對應的蓋</h3><div class="review">${Q.map((q,i)=>{const o=q.o[answers[i]]; const who=(o.skip?"跳過，不計分":o.s.length?o.s.map(k=>S[k].name).join("、"):(o.egg+"（不計分）"))+(o.p?"；與"+Object.keys(o.p).map(k=>S[k].name).join("、")+"部分相容":""); return `<div><b>${i+1}. ${q.t}</b>：${who}<br><span class="muted">${o.x}</span><br><span class="src">${q.src}</span></div>`;}).join("")}</div></div>`;
+  const allHTML=`<div class="card"><h3>認識五蓋</h3><p class="muted">依出現的程度排序。每一種都可以展開，看經中的比喻與對治的方法。</p><div class="schools">${r.rank.map((k,i)=>{
+    const tag = (k===f && r.tier!=="flat") ? `<span class="rk f">主要卡點</span>` : (k===b ? `<span class="rk b">最少出現</span>` : "");
+    return `<div class="school"><div class="shead"><span class="rk">第 ${i+1} 名・${pctText(r.res[k].pct)}</span><b>${S[k].name}</b><span class="muted">${S[k].nick}</span>${tag}</div>
+      <p>${S[k].line}</p><ul>${S[k].tenets.map(t=>`<li>${t}</li>`).join("")}</ul>
+      <p class="src">你們立場相同 ${r.res[k].hit.length} 題、相反 ${r.res[k].miss.length} 題（他有立場的題目共 ${r.res[k].n} 題）</p>
+      <details><summary>看比喻與對治方法</summary>${detail(k)}</details></div>`;}).join("")}</div></div>`;
+  R.innerHTML = friendHTML + farHTML + eggHTML + rankHTML + allHTML + reviewHTML +
+    `<div class="actions"><button id="copy" class="ghost">複製結果</button><button id="reset" class="ghost">重新作答</button></div><p id="copied" class="muted" style="margin:0;font-size:.85rem"></p>`;
+  R.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  document.getElementById("copy").onclick=async()=>{
+    const txt = `你的修行卡在哪裡？\n` + (r.tier==="flat"?`結果：${NONE.name}（${NONE.nick}）`:`我最主要的卡點（${TIER[r.tier]}）：${fr.name}（${fr.nick}）${pctText(r.res[f].pct)}`) + `\n最少出現：${br.name}（${br.nick}）${pctText(r.res[b].pct)}\n` + r.rank.map(k=>`${S[k].name} ${pctText(r.res[k].pct)}`).join("｜");
+    try{ await navigator.clipboard.writeText(txt); document.getElementById("copied").textContent="已複製。"; }catch(e){ document.getElementById("copied").textContent="瀏覽器不允許複製，請手動選取上方文字。"; }
+  };
+  document.getElementById("reset").onclick=()=>location.reload();
+});
+document.getElementById("key").innerHTML = Q.map((q,i)=>`<div><b>${i+1}. ${q.t}</b>　${q.q}${q.o.map(o=>`<br>・${o.x}<span class="src">　→ ${o.skip?"跳過，不計分":o.s.length?o.s.map(k=>S[k].name).join("、"):o.egg+"（不計分）"}${o.p?"；"+Object.keys(o.p).map(k=>S[k].name).join("、")+"計半題":""}</span>`).join("")}<br><span class="src">${q.src}</span></div>`).join("");
+update();
+</script>
+</body>
+</html>

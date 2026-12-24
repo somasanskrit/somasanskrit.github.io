@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>出家一千七百年</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one narrow reading column like an evening sutra hall; each scene is a card with era tag, narration, choices; after a choice the history panel unfolds. Single dark theme by choice: lamp-lit ochre on night stone. */
+:root{
+  --night:#191816;
+  --stone:#23211d;
+  --stone2:#2c2924;
+  --text:#ece5d6;
+  --muted:#a9a091;
+  --saffron:#d9a24a;
+  --robe:#b4573a;
+  --line:#3b372f;
+  --display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--night);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:32px 18px 64px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.35}
+h1{font-size:1.9rem;font-weight:900;color:var(--saffron)}
+.sub{color:var(--muted);margin:8px 0 0}
+.intro{margin:18px 0 26px;padding:14px 16px;border-left:3px solid var(--robe);background:var(--stone);border-radius:0 8px 8px 0;font-size:.95rem}
+.intro p{margin:0}
+.dots{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.dot{width:26px;height:6px;border-radius:3px;background:var(--line)}
+.dot.on{background:var(--saffron)}
+.scene{background:var(--stone);border:1px solid var(--line);border-radius:12px;padding:20px 18px;display:grid;gap:14px;margin-bottom:18px}
+.scene.seed{border-style:dashed;background:transparent}
+.scene.seed h2{font-size:1.2rem}
+.era{font-size:.8rem;letter-spacing:.08em;color:var(--saffron);font-weight:700}
+.scene h2{font-size:1.45rem}
+.narr{font-family:var(--display);font-size:1.02rem;display:grid;gap:10px}
+.narr p{margin:0}
+.choices{display:grid;gap:10px}
+.choice{font:inherit;text-align:left;color:var(--text);background:var(--stone2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;line-height:1.7}
+.choice:hover:not(:disabled){border-color:var(--saffron)}
+.choice:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+.choice.picked{border-color:var(--saffron);background:#3a3122}
+.choice:disabled:not(.picked){opacity:.45;cursor:default}
+.after{display:grid;gap:12px}
+.you{font-family:var(--display);border-left:3px solid var(--saffron);padding:2px 0 2px 12px}
+.hist{background:var(--night);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:6px;font-size:.93rem}
+.hist b{color:var(--saffron)}
+.hist p{margin:0}
+.src{font-size:.8rem;color:var(--muted)}
+.next{font:inherit;font-weight:700;justify-self:start;background:var(--saffron);color:#1a140a;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
+.next:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.ending{border:2px solid var(--saffron)}
+.ending .big{font-family:var(--display);font-size:1.8rem;font-weight:900;color:var(--saffron);line-height:1.3}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:5.5em 1fr 1.6em;gap:8px;align-items:center;font-size:.9rem;font-variant-numeric:tabular-nums}
+.track{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.fill{height:100%;background:var(--muted);border-radius:5px}
+.bar.top .fill{background:var(--saffron)} .bar.top span:first-child{color:var(--saffron);font-weight:700}
+.keys{margin:6px 0 0;padding-left:1.2em;display:grid;gap:6px;font-size:.95rem}
+.ending h3{margin-top:10px;color:var(--saffron)}
+.ending .label{font-size:.8rem;letter-spacing:.08em;color:var(--muted)}
+.recap{display:grid;gap:10px;font-size:.92rem}
+.recap div{border-top:1px solid var(--line);padding-top:8px}
+.recap p{margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.ghost{font:inherit;font-weight:700;background:transparent;color:var(--saffron);border:1px solid var(--saffron);border-radius:8px;padding:9px 16px;cursor:pointer}
+.muted{color:var(--muted)}
+.foot{margin-top:28px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
+.foot p{margin:0}
+@media (prefers-reduced-motion: no-preference){.after,.scene.new{animation:rise .35s ease-out}@keyframes rise{from{transform:translateY(6px)}to{transform:none}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>出家一千七百年</h1>
+    <p class="sub">從佛陀在世、僧團分裂、大乘與密教興起，一直到那爛陀的最後歲月，你會在不同的時代一次次成為出家人。每一個轉折點，你都得做出選擇。</p>
+  </header>
+  <div class="intro"><p>這是一段依經律與史料改寫的旅程，共二十幕，橫跨一千七百年；其中六幕是「心裡的一念」，只問你聽到一件事時的第一個反應。每一幕都真實發生過；你做出選擇之後，會看到當年的人怎麼選、後來發生了什麼。沒有標準答案。走到最後，你會得到兩個答案：你的<b>思想</b>最接近哪一個傳統，以及你是<b>什麼樣的出家人</b>。</p></div>
+  <div class="dots" id="dots" aria-label="進度"></div>
+  <main id="story"></main>
+  <section class="foot">
+    <p>主要依據：律藏大品第 10 章、小品第 7、10、11、12 章；長部 16；增支部 8.51；中阿含 116；《異部宗輪論》；《舍利弗問經》；南傳《島史》；《大毘婆沙論》；《俱舍論》；《八千頌般若》；龍樹《中論》；《彌蘭王問經》；《論事》；《大史》；《法顯傳》；《大唐西域記》；《南海寄歸內法傳》；阿底峽《菩提道燈論》；明哈吉《納昔兒史話》；《法主傳》；多羅那他《印度佛教史》。故事中的對話依經律文意改寫，細節有所簡化；大乘經興起、佛像出現等年代，學界仍有不同看法。</p>
+  </section>
+</div>
+
+<script>
+const T = {
+  VIN:{name:"守律", short:"守住佛陀定下的規矩，不增不減"},
+  ADA:{name:"隨方", short:"重視精神，讓戒律回應時代"},
+  STR:{name:"出離", short:"遠離紛爭，修得更清淨、更嚴格"},
+  HAR:{name:"和合", short:"在不一致中，讓大家能繼續共住"}
+};
+
+const SCENES = {
+ kosambi:{era:"佛陀在世・拘睒彌", title:"一瓶沒倒掉的水",
+  text:["你出家第三年，住在拘睒彌的瞿師羅園。這裡住著好幾百位比丘，其中兩位長老最受尊敬：一位精通經法，一位精通戒律。",
+        "有一天，精通經法的長老用完廁所，把剩下的水留在水瓶裡。精通戒律的長老看見了，說這是犯戒。經法長老說：我不知道這算犯戒；如果算，我願意懺悔。戒律長老說：你既然不知道，就不算犯。",
+        "可是後來，戒律長老對自己的弟子說：那位長老犯了戒，自己卻不承認。消息傳開，兩邊的弟子吵了起來。戒律長老一派決定對經法長老作「舉罪」，把他排除在僧團的活動之外。整座寺院分成兩邊，連托缽、吃飯都不坐在一起。",
+        "兩邊的人都來找你，希望你表態。"],
+  choices:[
+   {t:"站在戒律長老這邊。戒就是戒，犯了就要依律處理，不然以後誰都可以說「我不知道」。", w:{VIN:1}, e:{"THER": 0.35, "SARV": 0.45}, you:"你站到戒律長老的弟子中間。你知道規矩一旦鬆動，就很難再收緊。"},
+   {t:"站在經法長老這邊。他不是故意的，也願意懺悔；為了這種小事把人排除，太過分了。", w:{ADA:1}, e:{"MAHAS": 1.15}, you:"你替經法長老說話。在你看來，戒律是為了調伏心，不是為了把人逼走。"},
+   {t:"兩邊都去拜訪，請他們先各退一步，不要讓僧團裂開。", w:{HAR:1}, e:{"MAHAS": 0.6}, you:"你在兩邊之間奔走。沒有人感謝你，但你覺得總要有人先開口。"},
+   {t:"離開這個是非之地，到森林裡獨自修行。", w:{STR:1}, e:{"THER": 0.35}, you:"你收拾好缽和衣，走進森林。吵鬧聲遠了，心才慢慢靜下來。"}],
+  hist:"佛陀三次勸雙方和解，說：「以怨止怨，怨終不息；唯以忍止怨，這是古老的常法。」兩邊都不聽，甚至請佛陀不要管。佛陀於是獨自離開，到波利耶森林安住，據說有一頭大象照顧他。後來拘睒彌的居士不再供養這些比丘，他們才去向佛陀懺悔，重新和合。",
+  src:"律藏大品第 10 章；中部 128；《法句經》第 5 偈"},
+ women:{era:"佛陀在世・毘舍離", title:"腫了雙腳的女眾",
+  text:["幾年後，你住在毘舍離的大林重閣講堂。這天門口來了一群女眾，為首的是佛陀的姨母，也是把佛陀撫養長大的摩訶波闍波提。",
+        "她們剃了頭、穿上袈裟，從迦毘羅衛一路走來，腳都腫了，滿身塵土。摩訶波闍波提曾三次請求佛陀讓女眾出家，佛陀都沒有答應。",
+        "這一次，阿難替她去問：女人出家修行，能不能證得果位？佛陀說：能。阿難說：那麼，她是養育您長大的人……",
+        "佛陀最後答應了，但附帶八條規定（八敬法），其中一條是：比丘尼即使受戒百年，見到剛受戒的比丘，也要起身禮敬。你身邊的比丘們議論紛紛。"],
+  choices:[
+   {t:"佛陀既然答應了，就照佛陀定下的條件去做，不多也不少。", w:{VIN:1}, e:{"THER": 0.35, "SAUT": 0.5}, you:"你對自己說：條件是佛陀定的，照著做，就不會錯。"},
+   {t:"她們走了那麼遠的路，修行的能力和我們一樣；那些條件，應該隨著時代慢慢調整。", w:{ADA:1}, e:{"MAHAS": 0.6, "MAHAY": 1.25}, you:"你看著她們腫起來的腳，覺得規定再嚴，也不該擋住想修行的人。"},
+   {t:"我擔心僧團變大、事情變多，會讓修行變複雜；我寧可更嚴格地守好自己。", w:{STR:1}, e:{"SARV": 0.45}, you:"你把心收回來。僧團怎麼變，你都決定守好自己的那一份清淨。"},
+   {t:"她們是新加入的同修。我該做的，是幫她們安頓下來，讓兩個僧團都能好好修行。", w:{HAR:1}, e:{"MAHAY": 0.6}, you:"你去幫忙找住處、安排托缽的路線。新的僧團，需要有人搭橋。"}],
+  hist:"經文還記載，佛陀說因為女眾出家，正法會從住世一千年減為五百年。近代學者對八敬法與「正法減半」是否為佛陀原意多有討論，認為其中可能加入了後來僧團的觀點。比丘尼的傳承在南傳與藏傳一度中斷，近代才陸續恢復，至今仍有爭議。",
+  src:"律藏小品第 10 章；增支部 8.51；中阿含 116《瞿曇彌經》"},
+ devadatta:{era:"佛陀晚年・王舍城", title:"更嚴格的五條規定",
+  text:["佛陀年事已高。他的堂弟提婆達多，在僧團中很有聲望。這天，他在大眾面前向佛陀提出五個要求，說這樣才能讓僧團更少欲、更清淨：",
+        "比丘一生住在森林，不住村落；一生只靠托缽，不接受邀請應供；一生只穿撿來的糞掃衣，不接受居士供養的衣服；一生住在樹下，不住屋裡；一生不吃魚和肉。",
+        "佛陀拒絕了。他說：想住森林的可以住森林，想住村落的可以住村落；想托缽的就托缽，想應供的就應供；不必規定所有人都這樣。",
+        "提婆達多說：佛陀不同意，我們自己來。他帶著五百位剛出家的比丘，往象頭山去。有人拉著你，要你一起走。"],
+  choices:[
+   {t:"跟提婆達多走。他說的都是苦行的好事，比現在更清淨，有什麼不對？", w:{STR:1}, e:{"THER": 0.35}, next:"gaya", you:"你跟著隊伍往象頭山走。腳下的路越來越荒，你心裡卻有一種踏實。"},
+   {t:"留下來。佛陀已經把這些列為可以自由選擇的修行，不需要另外加嚴。", w:{VIN:1}, e:{"SARV": 0.45, "THER": 0.35}, you:"你留在竹林。佛陀定下的已經足夠，不需要別人再加一層。"},
+   {t:"留下來。修行本來就因人而異，硬性規定所有人苦行，反而不合中道。", w:{ADA:1}, e:{"MAHAS": 0.6, "MADH": 0.65}, you:"你留下來。你相信同一條路，可以有不同的走法。"},
+   {t:"留下來，並且去勸那些年輕比丘，別因為這件事讓僧團分裂。", w:{HAR:1}, you:"你追上幾位年輕比丘，陪他們走了一段路，勸他們再想一想。"}],
+  hist:"提婆達多以這五事為號召，帶走了五百位比丘，這是佛陀在世時唯一一次真正的破僧。後來舍利弗與目犍連前往象頭山，向這些比丘說法，把大多數人帶了回來。",
+  src:"律藏小品第 7 章"},
+ gaya:{era:"佛陀晚年・象頭山", title:"兩位尊者來了",
+  text:["你跟著到了象頭山。這裡的生活確實很苦，大家都很認真。",
+        "有一天傍晚，舍利弗和目犍連也來了。提婆達多以為他們是來投靠的，很高興，請舍利弗代他說法，自己去休息。",
+        "舍利弗開始說法，說的是怎麼認識自己的心。很多人聽著聽著，眼睛亮了起來。",
+        "說完法，舍利弗起身說：願意回到佛陀身邊的，跟我們走。"],
+  choices:[
+   {t:"跟舍利弗回去。苦行是好的，但讓僧團分裂不是。", w:{HAR:1}, you:"你站起來，跟著兩位尊者走出山洞。回頭看了一眼，還有幾個人沒有動。"},
+   {t:"留下來。我是為了更清淨的修行才來的，不會因為一場說法就改變。", w:{STR:1}, flag:"devadatta", you:"你留在山上。人少了很多，但你覺得留下的，才是真正想苦行的人。"}],
+  hist:"大多數比丘跟著兩位尊者回到佛陀身邊。不過提婆達多的追隨者並沒有完全消失：五世紀的法顯與七世紀的玄奘，都在印度見過仍奉行提婆達多教法的出家團體。",
+  src:"律藏小品第 7 章；《法顯傳》；《大唐西域記》卷 10"},
+ council:{era:"佛陀入滅後三個月・王舍城七葉窟", title:"沒有問清楚的一句話",
+  text:["佛陀在拘尸那羅入滅了。三個月後，五百位阿羅漢在王舍城的七葉窟集合，由大迦葉主持，要把佛陀的法與律誦出來、定下來。你被派去窟外護持。",
+        "誦律的時候，阿難說了一件事：佛陀臨終前曾告訴他，我滅度後，如果僧團願意，小小戒可以捨去。",
+        "大家問：哪些是小小戒？阿難說：我當時太悲傷，沒有問。",
+        "有人說，除了四根本戒以外都算；有人說，除了四根本戒和十三僧殘以外都算。各說各的，沒有結論。大迦葉請大家表態。"],
+  choices:[
+   {t:"既然說不清楚，就一條都不要捨。佛陀制定的，我們不增、不減。", w:{VIN:1}, e:{"THER": 0.75}, you:"你在窟外合掌。說不清楚的事，寧可不動。"},
+   {t:"佛陀既然說可以捨，就應該討論出哪些已經不合時宜，把它們捨掉。", w:{ADA:1}, e:{"MAHAS": 1.15}, you:"你心想：佛陀留下這句話，就是希望我們用智慧去判斷。"},
+   {t:"先不急著決定；與其在這裡爭，不如讓各地的僧團依自己的情況斟酌。", w:{HAR:1}, e:{"MAHAS": 0.6}, you:"你覺得，比起一次定下所有答案，讓大家都能接受更重要。"},
+   {t:"不但不捨，還應該把模糊的地方規定得更嚴，免得以後有人藉口放鬆。", w:{STR:1}, e:{"THER": 0.35, "SARV": 0.45}, you:"你想到以後可能有人拿這句話當藉口，覺得應該把門關得更緊。"}],
+  hist:"大迦葉最後提議：如果我們捨掉一些戒，外人會說，佛陀一走，弟子就放鬆了。所以結集決定：佛陀沒有制定的不增加，佛陀已經制定的不廢除。阿難也因為沒問清楚，被要求懺悔。後來各部派對「小小戒」的範圍，仍然各有不同的理解。",
+  src:"律藏小品第 11 章；長部 16"},
+ purana:{era:"第一次結集之後・王舍城", title:"我會依我親耳聽到的",
+  text:["結集結束後不久，一位名叫富蘭那的長老，帶著五百位比丘從南方遊行回來。",
+        "長老們請他接受剛剛誦定的法與律。富蘭那說：你們誦得很好；但我會依照我親耳從佛陀那裡聽到的來受持。",
+        "你也剛從外地回來，結集時你不在場。有人問你：你接受七葉窟誦定的版本嗎？"],
+  choices:[
+   {t:"接受。五百位阿羅漢共同誦定的，比任何一個人的記憶都可靠。", w:{VIN:1}, e:{"THER": 0.35, "SARV": 0.45}, you:"你點頭接受。一個人的記憶會錯，五百個人共同確認的，比較穩當。"},
+   {t:"像富蘭那一樣，依我親耳聽到的受持。每個人從佛陀聽到的不盡相同，這也是傳承的一部分。", w:{ADA:1}, e:{"MAHAS": 1.15, "SAUT": 0.5}, you:"你想起佛陀對不同的人說過不同的話。你決定守住自己聽到的那一份。"},
+   {t:"接受結集的版本，同時把富蘭那的說法也記下來，讓後人可以對照。", w:{HAR:1}, e:{"SAUT": 0.5, "NALANDA": 1}, you:"你兩邊都記了下來。你相信，留下不同的聲音，後人才看得清楚。"}],
+  hist:"律藏小品第 11 章記下了富蘭那的這句話。據部分部派的律藏記載，他特別堅持幾件關於飲食的開許，例如在寺內儲存與烹煮食物，是佛陀在饑荒時親口允許的。從一開始，佛陀的教法就以不只一種方式在流傳。",
+  src:"律藏小品第 11 章；《五分律》《四分律》的五百結集記載"},
+ vesali:{era:"佛陀入滅後一百年・毘舍離", title:"銅缽裡的錢",
+  text:["佛陀入滅一百年後，你來到毘舍離，正好碰上布薩日。",
+        "你看到當地的跋耆族比丘，在大堂中放了一個裝滿水的銅缽，對來參加的居士說：請布施一些錢給僧團，可以用來修房子、添衣物。居士們紛紛把錢幣丟進缽裡。",
+        "一位名叫耶舍的比丘站出來反對：佛陀說過，出家人不可以接受金銀。跋耆比丘們反而認為耶舍冒犯了居士，要他去向居士道歉。",
+        "除了金銀，他們還主張另外九件事也可以：例如過了正午，只要日影還沒超過兩指寬，還可以進食；未發酵的棕櫚汁可以喝……他們說：時代不同了，這些都是小事。"],
+  choices:[
+   {t:"站在耶舍這邊。不持金銀是佛陀明確的規定，不能因為方便就打開缺口。", w:{VIN:1}, e:{"THER": 0.75}, you:"你走到耶舍身邊。他看起來很孤單，你不想讓他一個人站著。"},
+   {t:"站在跋耆比丘這邊。寺院要運作、要修繕，完全不碰錢在現實中做不到；精神比形式重要。", w:{ADA:1}, e:{"MAHAS": 1.15}, you:"你看著那些需要修補的屋頂，覺得佛陀也會希望僧團活下去。"},
+   {t:"提議請各地的資深長老組成小組，依律逐條審議，用程序解決爭議。", w:{HAR:1, VIN:0.5}, e:{"THER": 0.35, "SARV": 0.45}, you:"你建議找長老們一起來判。吵是吵不出結果的，要有一個大家都認的方式。"},
+   {t:"這裡已經不清淨了。我要到森林去嚴格持守，不跟他們混在一起。", w:{STR:1}, e:{"THER": 0.35}, you:"你轉身離開毘舍離。銅缽裡的錢幣聲，你不想再聽到。"}],
+  hist:"這場爭議召集了七百位比丘，最後由八位長老組成審議小組，逐條判定十事都不合律，史稱第二次結集。根據南傳《島史》的記載，不服判決的比丘另外召開大會，形成了大眾部；也有學者認為，十事爭議與後來的根本分裂未必直接相關。",
+  src:"律藏小品第 12 章；《島史》第 5 章"},
+ schism:{era:"佛陀入滅後一百多年・華氏城", title:"上座與大眾",
+  text:["又過了一些年，你住在華氏城的雞園寺。一場大會上，僧團徹底分成了兩邊。",
+        "奇怪的是，你聽到的說法不只一種。有人說，起因是一位叫大天的比丘主張：阿羅漢也會夢遺、也有不知道的事、也會疑惑；年長的上座們無法接受。也有人說，起因是上座們想要增補、整理戒律，人數較多的大眾反對：佛陀沒說的，憑什麼加進來？",
+        "不管起因是什麼，人數少的一邊被稱為「上座」，人數多的一邊被稱為「大眾」。兩邊都說自己才是佛陀的正統。",
+        "你必須決定，要跟哪一邊住在一起。"],
+  choices:[
+   {t:"跟上座們。他們守著佛陀時代的老規矩，我寧可保守，也不要走偏。", w:{VIN:1}, e:{"THER": 0.75, "SARV": 0.9, "SAUT": 1}, flag:"sthavira", you:"你搬到上座們那一邊。人雖然少，但你覺得心裡踏實。"},
+   {t:"跟大眾。大家的共識比少數長老的堅持更能代表僧團，佛法也要能適應眾人。", w:{ADA:1}, e:{"MAHAS": 1.75, "MAHAY": 0.6}, flag:"mahas", you:"你和大眾站在一起。人多聲雜，但你覺得這才是活生生的僧團。"},
+   {t:"哪一邊都不加入，繼續和兩邊的朋友來往，各自修行。", w:{HAR:1}, e:{"NALANDA": 1, "MAHAS": 0.6}, you:"你兩邊都不選。早上和上座的朋友一起托缽，傍晚和大眾的朋友一起經行。"},
+   {t:"離開這場爭論，去找一處清淨的地方，專心禪修。", w:{STR:1}, you:"你離開了雞園寺。分裂的消息後來傳到森林裡，你只是聽著。"}],
+  hist:"根本分裂的原因至少有三種記載：有部的《異部宗輪論》說是大天五事；接近大眾部的《舍利弗問經》說是上座們擅自增補戒律；南傳《島史》則說是第二次結集後，不服判決的比丘另立大眾部。每一部的記載，都讓自己站在比較正統的一邊。此後兩百年間，兩邊又各自分裂，形成十八部、二十部。不過七世紀的玄奘與義淨都記載，許多寺院中，不同部派的比丘其實同住一寺，各依自己的律修行。",
+  src:"《異部宗輪論》；《舍利弗問經》；《島史》；《南海寄歸內法傳》"},
+ abhi:{era:"佛陀入滅後約二、三百年・各地僧院", title:"厚厚的論書",
+  text:["分裂之後，各部派的論師開始做一件新的事：把佛陀散在各部經裡的教法，整理成精密的系統。心有幾種、心理作用有幾種、物質由什麼構成，他們寫成一部又一部的「論」，稱為阿毘達摩。",
+        "一位論師把厚厚的論書放在你面前：要真正懂佛法，就要讀這個。這些分析佛陀當年都說過，所以論也是佛說。",
+        "另一位比丘在旁邊小聲說：經是佛陀親口說的，論是後人整理的，怎麼能一樣？"],
+  choices:[
+   {t:"論也是佛說的，而且說得更精確：過去、未來的法都真實存在，只是作用不同。", w:{VIN:1}, e:{"SARV": 2.2}, flag:"sarva", you:"你捧起論書，一讀就是好幾年。三世的法，在你眼前排列得井然有序。"},
+   {t:"論也是佛說的。不過依我們的傳承，過去已經過去，真正存在的只有現在。", w:{VIN:1}, e:{"THER": 1.85}, flag:"thera", you:"你接受了自己傳承的論書，也守住了傳承的看法：過去已經過去。"},
+   {t:"只以經為準。論書可以參考，但不能和佛陀親口說的經相提並論。", w:{VIN:0.5, ADA:0.5}, e:{"SAUT": 2.55}, flag:"sutra", you:"你把論書放到一邊，重新打開經。你相信源頭比任何整理都可靠。"},
+   {t:"這些分析和解脫有什麼關係？我只想安靜地修行。", w:{STR:1}, e:{"SAUT": 1, "MADH": 0.65}, you:"你合上論書，回到樹下。心有幾種，坐下來看就知道了。"}],
+  hist:"這就是阿毘達摩的時代。說一切有部的《大毘婆沙論》主張三世實有；南傳上座部則以七部論為佛說。也有一群比丘堅持「以經為準量」，後來被稱為經量部。論書讓佛法變得精密，也讓部派之間的差異越來越大。",
+  src:"《大毘婆沙論》；《俱舍論》；《論事》"},
+ statue:{era:"約西元一世紀・犍陀羅與秣菟羅", title:"第一尊佛像",
+  text:["幾百年來，寺院裡從來沒有佛陀的形象。佛塔上的浮雕，只用一個空座、一個法輪、一棵菩提樹、一對足印，來表示佛陀在場。",
+        "這一年，北方來的商隊帶來消息：犍陀羅的工匠開始雕刻佛陀的樣子了，有鬈髮、披著袈裟，看起來像一個真人。",
+        "寺院的施主問你：我們也請一尊來供奉，好嗎？"],
+  choices:[
+   {t:"好。看到佛陀的樣子，人們會更容易生起信心。", w:{ADA:1}, e:{"MAHAS": 1.15, "MAHAY": 1.25}, you:"佛像運到的那天，村裡的人圍著它看了一整天。你看見很多人哭了。"},
+   {t:"不好。幾百年來都只用法輪和足印；佛陀已經入滅，不該雕出他的樣子。", w:{VIN:1}, e:{"THER": 0.35, "SAUT": 0.5}, you:"你婉拒了施主。佛塔上的法輪，依然安靜地轉著。"},
+   {t:"如果能幫助大家修行，有沒有佛像都好；別為這件事吵起來。", w:{HAR:1}, e:{"MAHAY": 0.6}, you:"你讓施主自己決定。有人在佛像前禮拜，有人仍然對著法輪禮拜，都好。"},
+   {t:"真正的佛陀在法裡，也在自己心裡；外面的形象，我不需要。", w:{STR:1}, e:{"MAHAS": 0.6, "MADH": 0.65}, you:"你繼續閉上眼睛禪坐。你要找的佛陀，不在石頭裡。"}],
+  hist:"早期佛教藝術有很長一段時間不直接表現佛陀的形象，原因學界仍有爭論。大約西元一世紀前後，犍陀羅與秣菟羅幾乎同時出現了佛像；從此，佛像成為佛教傳播最有力的媒介之一。",
+  src:"桑奇、巴爾胡特佛塔浮雕；犍陀羅與秣菟羅佛教藝術"},
+ newsutra:{era:"約西元前一世紀至西元一世紀・恆河流域", title:"從未聽過的經",
+  text:["有一天，一位你很信任的同修神情激動地來找你，手裡拿著一卷新抄的經。",
+        "他說：這是佛陀當年對許多菩薩說的法，一直沒有公開。經裡說，阿羅漢不是終點；每個人都應該發起菩提心，像佛陀一樣，生生世世度化一切眾生，直到成佛。經裡也說，一切法都是空的。",
+        "你從來沒有在任何一次結集的經藏裡聽過這部經。他問你：你願意和我一起讀讀看嗎？"],
+  choices:[
+   {t:"願意。如果它讓人更慈悲、更有智慧，為什麼不讀？", w:{ADA:1}, e:{"MAHAY": 2.95, "MADH": 0.65}, flag:"maha", you:"你們在油燈下讀了一整夜。讀到「度一切眾生」那一句，你停了很久。"},
+   {t:"不讀。結集定下的經藏才是佛說，憑空多出來的經不能算數。", w:{VIN:1}, e:{"THER": 0.75, "SARV": 0.45, "SAUT": 0.5}, you:"你搖搖頭。同修有點失望，但你覺得總要有人守住邊界。"},
+   {t:"先讀，再拿佛陀定下的經與律來比對：合的就接受，不合的就放下。", w:{HAR:1}, e:{"SAUT": 1, "NALANDA": 1}, flag:"mahaTest", you:"你接過經卷，一句一句對照舊有的經律。有些地方讓你點頭，有些讓你皺眉。"},
+   {t:"新經舊經，都比不上專心修行；我把時間留給禪修。", w:{STR:1}, you:"你把經卷還給他。你想，無論哪一部經，終究要回到自己的心上。"}],
+  hist:"這就是大乘佛教興起的時代。《般若經》《法華經》等大乘經典，大約在西元前一世紀以後陸續出現，傳統上說是佛陀為菩薩所說、後來才傳出。它們是否為佛說，從古印度一直爭論到今天，部派論師多不接受。早期讀大乘經的比丘，很可能就住在部派的寺院、持部派的律，同時讀這些新經。",
+  src:"《八千頌般若》；《法華經》；增支部 4.180（大教法）"},
+ nagarjuna:{era:"約西元二世紀・南印度", title:"一切都沒有自性",
+  text:["你已經老了。這些年，各部派的論師越辯越細：過去的法是不是實有？一剎那有多長？有沒有一個不可說的「我」？",
+        "這時，一位名叫龍樹的論師寫了一部論，一條一條拆解這些主張。他說：你們爭的每一樣東西，都是依條件而有的，本身都沒有自性；正因為沒有自性，因果、修行、解脫才能成立。這就是佛陀說的緣起，也就是空。",
+        "有人說他破壞了佛法，有人說他回到了佛陀的本意。"],
+  choices:[
+   {t:"他說得對。這幾百年的爭論，其實都忘了緣起。", w:{ADA:1}, e:{"MADH": 3.45}, flag:"madh", you:"你讀著他的偈頌，像是有人替你說出了心裡想了很久的話。"},
+   {t:"他太過了。如果一切都是空的，修行和戒律還有什麼依據？", w:{VIN:1}, e:{"SARV": 1.3, "THER": 0.35}, you:"你擔心年輕的比丘讀了以後，會以為什麼都不必守了。"},
+   {t:"他和論師們，或許是從不同的角度看同一件事；兩邊我都願意讀。", w:{HAR:1}, e:{"NALANDA": 1, "MADH": 0.65}, you:"你把龍樹的論和論師們的論並排放在桌上，一起讀。"},
+   {t:"空不空，坐下來看看自己的心就知道了，不必再寫論。", w:{STR:1}, e:{"MADH": 0.65, "SAUT": 0.5}, you:"你沒有加入爭論。夜裡你坐下來，看著念頭一個個生起、滅去。"}],
+  hist:"龍樹的《中論》以「眾因緣生法，我說即是空」為核心，批判了說一切有部等部派的實在論，成為中觀學派的根本論典。部派論師多把他視為大乘的代表；他自己則認為，是在闡明佛陀所說的緣起。",
+  src:"龍樹《中論》24.18；《迴諍論》"},
+ nalanda:{era:"約西元七世紀・那爛陀", title:"大學裡的辯論",
+  text:["很多個世代過去了。這一生，你來到那爛陀寺。這裡住著幾千位學僧，來自印度各地，也有一位從遙遠的中國走來的玄奘。",
+        "在這裡，大乘與部派的比丘同住一寺，讀中觀、讀唯識、讀說一切有部的論，也學因明邏輯。每天都有辯論，輸的一方，有時要改信對方的宗派。",
+        "你的老師問你：你打算怎麼在這裡學習？"],
+  choices:[
+   {t:"什麼都學。中觀、唯識、阿毘達摩、因明，每一家都有值得學的地方。", w:{HAR:1}, e:{"NALANDA": 5.1}, flag:"nalanda", you:"你的書架越來越滿。你發現，每一家都在回答同一個問題，只是用了不同的語言。"},
+   {t:"守住自己的傳承，把它學到最深，辯論時為它辯護。", w:{VIN:1}, e:{"THER": 0.35, "SARV": 0.45, "SAUT": 0.5, "MAHAS": 0.6}, you:"你在辯論場上站了一次又一次。你守住的不只是一個宗派，而是一條傳承。"},
+   {t:"專學大乘：讀《般若》、讀《中論》，走菩薩道。", w:{ADA:1}, e:{"MAHAY": 1.85, "MADH": 2.05}, flag:"maha2", you:"你發願走菩薩道。那爛陀的鐘聲裡，你想起那卷很多世以前讀過的新經。"},
+   {t:"辯論太多了。我想去山裡找一位老師，專心修行。", w:{STR:1}, e:{"MAHAY": 0.6, "THER": 0.35}, you:"你離開那爛陀，往北邊的山裡走。身後的辯論聲，越來越遠。"}],
+  hist:"玄奘在 7 世紀於那爛陀學習了五年，他和義淨都記載，那裡兼學大小乘與各家論典。它的學問隨著玄奘、義淨，以及後來的藏地譯師，傳到了東亞與西藏。",
+  src:"《大唐西域記》卷 9；《大慈恩寺三藏法師傳》；《南海寄歸內法傳》"},
+ liuqun:{seed:true, era:"佛陀在世・舍衛城", title:"又是那六個人",
+  text:["祇園精舍裡有六位比丘，總是惹出事情：衣服穿得太講究、在路上嬉鬧、和人爭吵。每一次有人去向佛陀報告，佛陀就召集僧眾，問清楚經過，然後制定一條新的戒。",
+        "今天你聽說，因為他們，又多了一條戒。你心裡第一個念頭是："],
+  choices:[
+   {t:"戒是佛陀親自定的，每一條都有它的道理；我一條一條守好就是了。", e:{"THER": 0.9}, you:"一條一條守好、不增不減，這是後來上座系最堅持的態度。"},
+   {t:"原來戒是因為發生了事情才制定的；那時代改變了，戒也應該可以跟著調整。", e:{"MAHAS": 1.05, "MAHAY": 0.5}, you:"看見戒是「隨犯隨制」，因此重視戒背後的精神：這是後來大眾系的出發點。"},
+   {t:"這麼多條戒，應該好好整理：哪些是根本、哪些是枝末，分門別類講清楚。", e:{"SARV": 0.9}, you:"想把一切分類、定義清楚，這是後來說一切有部論師們最擅長的事。"},
+   {t:"戒條越來越多，但我更想記住佛陀平常說法時講的道理；每一條戒，都該回到那些話裡去理解。", e:{"SAUT": 1}, you:"凡事回到佛陀親口說的話找根據：後來佛陀入滅、經被誦定之後，這就成了經量部「以經為量」的態度。"}],
+  hist:"律藏的結構本身就是「隨犯隨制」：先有事件，再有戒條；許多戒條的制定因緣，都和六群比丘有關。後來各部派保存了各自的律，條數並不相同：南傳比丘戒 227 條，法藏部的《四分律》250 條，大眾部的《摩訶僧祇律》218 條。",
+  src:"律藏〈經分別〉；《四分律》；《摩訶僧祇律》"},
+ xinxing:{seed:true, era:"第一次結集之後・各地僧院", title:"一句經文，四種讀法",
+  text:["晚課時，你們誦到一句佛陀的話：「比丘們，這心是明亮的，只是被外來的煩惱染污了。」",
+        "同住的比丘為這句話爭了一整晚。他們爭的其實是兩件事：第一，這裡說的「明亮」，是心本來的樣子，還是只是一個比方？第二，如果心念是一個接一個生起又滅去的，那麼被擦乾淨的，到底是哪一顆心？",
+        "於是有人說，這就像鏡子上蒙了灰，鏡子本來就是亮的；有人說，根本沒有那面鏡子，只有一個接一個的念頭；有人說，要先把「心」和「煩惱」當成兩種不同的東西分清楚，才談得上誰染污了誰；也有人說，清淨或染污，都只是依條件說的。",
+        "輪到你說的時候，你說："],
+  choices:[
+   {t:"心的本性就是清淨的。修行不是造出什麼新的東西，而是把灰塵擦掉。", e:{"MAHAS": 1.05, "MAHAY": 1}, you:"「心性本淨，客塵所染」，後來成為大眾系的主張，也在大乘的如來藏思想中被大大發揮。"},
+   {t:"這是比喻。心念念生滅，前一念和後一念不是同一個心，談不上有一個本來清淨的心。", e:{"SAUT": 1, "THER": 0.45}, you:"重視心的剎那生滅，不承認有一個不變的本心：經量部把這一點推得最遠。"},
+   {t:"要先說清楚：心和煩惱是兩種不同的法；說心「本淨」，只是說心不等於煩惱，並不是說心原本是清淨的。", e:{"SARV": 0.9}, you:"把心和煩惱分成不同的法來分析，並且反對「心性本淨」：這正是說一切有部的立場。"},
+   {t:"清淨或染污，都是依條件說的；心本身並沒有一個固定的本性。", e:{"MADH": 1.05}, you:"連「清淨的本性」也不承認有自性：這是後來中觀的看法。"}],
+  hist:"這句經文出自《增支部》1.51–52。據《異部宗輪論》，大眾部等主張「心性本淨，客隨煩惱之所雜染」；《大毘婆沙論》則批評這種說法。南傳的註釋書把這裡的「心」解釋為「有分心」。這句話後來成為大乘如來藏思想的重要經證。",
+  src:"增支部 1.51–52；《異部宗輪論》；《大毘婆沙論》卷 27"},
+ mahadeva:{seed:true, era:"佛陀入滅後一百多年・華氏城", title:"大天的五句話",
+  text:["華氏城裡，一位名叫大天的比丘說了五句話，在僧團裡掀起軒然大波：",
+        "阿羅漢也可能在夢中漏失不淨；阿羅漢也有不知道的事；阿羅漢也會有疑惑；阿羅漢有時要靠別人指點，才知道自己已經證果；道，可以因為一聲「苦啊」而生起。",
+        "你聽完，心裡想："],
+  choices:[
+   {t:"他說得有道理。阿羅漢已經解脫，但不是什麼都知道；真正圓滿的，只有佛陀。", e:{"MAHAS": 1.55, "MAHAY": 0.5}, you:"讓阿羅漢回到「已解脫但不圓滿」的位置，把佛陀抬得更高：這是大眾系的方向。"},
+   {t:"這是在貶低阿羅漢。阿羅漢已經斷盡煩惱，怎麼可能還有疑惑？", e:{"THER": 1.4, "SAUT": 0.5}, you:"堅持阿羅漢的圓滿：南傳《論事》就逐條反駁了這類說法。"},
+   {t:"要看「不知道」指的是什麼。如果是解脫的事，那就不對；如果只是世間瑣事，阿羅漢不知道也無妨。", e:{"SARV": 1.3}, you:"把「無知」分成染污的和不染污的：阿羅漢斷了前者，還有後者。這正是說一切有部後來的解法。"},
+   {t:"如果連阿羅漢都還不圓滿，那我要的就不只是阿羅漢；我想走到佛陀那裡。", e:{"MAHAY": 1.55}, you:"不以阿羅漢為終點，而要成佛：這個念頭，就是後來菩薩道的起點。"}],
+  hist:"大天五事見於北傳的《大毘婆沙論》與《異部宗輪論》，被說成根本分裂的原因之一；記載者是說一切有部，對大天的描寫帶有強烈敵意。南傳《論事》也駁斥了類似的主張，並把它們歸給大眾系的派別。現代學者多認為，五事反映的是阿羅漢地位的下降，以及人們對佛陀更高的崇敬。",
+  src:"《大毘婆沙論》卷 99；《異部宗輪論》；《論事》第二品"},
+ foshen:{seed:true, era:"根本分裂之後・恆河兩岸", title:"佛陀會生病嗎",
+  text:["分裂之後，兩邊的比丘仍會在路上相遇。一位大眾系的比丘對你說：",
+        "「佛陀晚年背痛、吃了鐵匠的供養之後生病，這些都只是示現。佛陀的身體是出世間的，沒有任何煩惱和缺陷；他的壽命、威力都沒有邊際。」",
+        "你回答："],
+  choices:[
+   {t:"我相信。佛陀是那樣的存在，怎麼會和我們一樣受苦？", e:{"MAHAS": 1.05, "MAHAY": 1}, you:"「諸佛世尊皆是出世」：這是大眾部、說出世部的佛陀觀，後來也流進了大乘。"},
+   {t:"佛陀和我們一樣是人，會老、會病、會入滅；正因為這樣，他的證悟對我們才有意義。", e:{"THER": 0.9, "SAUT": 0.5}, you:"把佛陀看成一位真實走過這條路的人：這是上座系的看法，今天南傳仍然這樣理解。"},
+   {t:"佛陀的肉身是業報所成，會老會病；但他成就的智慧與功德，才是我們真正歸依的佛。", e:{"SARV": 1.3}, you:"區分佛的生身與功德，歸依的是後者：這是說一切有部的解法。"},
+   {t:"說佛身是世間的、出世間的，都還是執著；佛陀說法，是要我們放下執著。", e:{"MADH": 1.05}, you:"不站在任何一邊，而是指出兩邊的執著：這是後來中觀的路數。"}],
+  hist:"《異部宗輪論》記載，大眾部、一說部、說出世部、雞胤部共同主張「諸佛世尊皆是出世，一切如來無有漏法」，佛的色身、威力、壽量都沒有邊際。說一切有部則認為佛的生身仍是有漏，所歸依的是佛的無學功德。長部 16 記載了佛陀晚年的病與衰老；說出世部的《大事》保存了「出世間佛陀」的傳記。",
+  src:"《異部宗輪論》；長部 16；《大毘婆沙論》卷 34；《大事》"},
+ lunshi:{seed:true, era:"約西元前三世紀・阿育王時代的華氏城", title:"國王召集的審查",
+  text:["阿育王對僧團的供養極為豐厚，許多人為了衣食而出家，寺院裡的說法變得五花八門。",
+        "據說國王請來一位長老，目犍連子帝須，主持一場審查：每位比丘都被問「佛陀說的是什麼」。之後，他寫下一部書，逐條駁斥不同的主張。其中一條是：「過去、未來的法也存在嗎？」他的回答是：不。",
+        "你心裡的反應是："],
+  choices:[
+   {t:"他說得對。過去已經滅了，未來還沒生起，存在的只有現在。", e:{"THER": 1.4, "SAUT": 0.5}, you:"「只有現在存在」：這是南傳上座部的立場，經量部也站在這一邊。"},
+   {t:"他太快下結論了。如果過去的業已經完全不存在，它怎麼還能結果？過去和未來一定也以某種方式存在。", e:{"SARV": 1.3}, you:"「三世實有」，正是說一切有部之所以叫這個名字的原因。"},
+   {t:"用國王的力量來決定誰是正統，讓我不安；這種問題，應該回到經裡找答案。", e:{"SAUT": 1}, you:"不依權威、只依經：這是後來經量部的性格。"},
+   {t:"一邊說有、一邊說無，兩邊都把「法」看得太實在了。", e:{"MADH": 1.05}, you:"不站有、也不站無：幾百年後，龍樹會把這個念頭說得非常清楚。"}],
+  hist:"這是南傳傳說中的第三次結集，見於《島史》、《大史》與《善見律毘婆沙》；據說目犍連子帝須在會後編成《論事》，第一品中就駁斥了「一切都存在」的主張。北傳不記載這次結集，說一切有部另有在迦濕彌羅編纂《大毘婆沙論》的傳說。也是在這個時代，據說阿育王之子摩哂陀把佛法帶到了斯里蘭卡。",
+  src:"《島史》；《大史》；《善見律毘婆沙》；《論事》第一品"},
+ karma:{seed:true, era:"約西元一、二世紀・西北印度", title:"誰在輪迴",
+  text:["一位在家居士來問你：「師父，如果沒有我，那這一世造業的，和下一世受報的，是同一個人嗎？如果不是，我為什麼要為別人的果報負責？」",
+        "你想了想，回答："],
+  choices:[
+   {t:"不是同一個，也不是另一個。就像一盞燈燒了一整夜，初夜的火和後夜的火不同，卻是一個接著一個傳下來的。", e:{"THER": 1.4}, you:"燈火的比喻出自那先比丘：這是南傳最常用的回答。"},
+   {t:"業造完之後，像種子一樣留在心的相續裡，一念影響一念，等條件成熟就結果。", e:{"SAUT": 1.55}, you:"「種子」與「相續」，是經量部對業的說明，後來被唯識繼承。"},
+   {t:"過去的業雖然已經過去，但它仍然真實存在，所以能和果連在一起。", e:{"SARV": 1.3}, you:"以三世實有來保證業果相連：這是說一切有部的回答。"},
+   {t:"連「相續」本身也沒有自性。正因為沒有一個不變的人，業和果才能依條件成立。", e:{"MADH": 1.6}, you:"不替業找一個載體，而是說：正因為空，業果才成立。這是龍樹的回答。"}],
+  hist:"燈火的比喻出自《彌蘭王問經》，那先比丘回答國王：「既不是同一個，也不是另一個。」經量部以種子與相續說明業的延續；說一切有部以三世實有來說明；犢子部則立一個「非即蘊、非離蘊」的補特伽羅，因此被其他各派批評。龍樹在《中論》第十七品〈觀業品〉中，檢討了各派的業論。",
+  src:"《彌蘭王問經》；《俱舍論・破執我品》；《中論》第十七品"},
+ vajra:{era:"約西元八至十一世紀・超戒寺", title:"一條更快的路",
+  text:["那爛陀與新建的超戒寺裡，出現了一種新的修法。老師在壇城前為弟子灌頂，傳授真言、手印，教人觀想自己就是本尊。",
+        "據說這條路，可以在一生之中成佛。有些密續甚至說，修行者在特定的時候要做出違反常規的事，來斷除分別心。",
+        "有人深受吸引，也有人搖頭。你的老師問你：你想求灌頂嗎？"],
+  choices:[
+   {t:"我想。如果真有一條更快的路能利益眾生，我願意在老師的指導下走。", w:{ADA:1}, e:{"MAHAY": 1.55}, flag:"vajra", you:"灌頂那天，壇城上的五色沙在燈下閃著光。你在心裡發了一個很長的願。"},
+   {t:"真言和壇城可以學，但必須在戒律和中觀的見地之內；超出這個範圍的，我不碰。", w:{HAR:1}, e:{"NALANDA": 1.4, "MADH": 0.55}, flag:"vajraLite", you:"你持著比丘戒，也學了密法。老師說，這樣的人，正是寺院需要的。"},
+   {t:"這離佛陀教的太遠了。我守著我的戒、我的經、我的論就好。", w:{VIN:1}, e:{"THER": 0.45, "SARV": 0.45, "SAUT": 0.5}, you:"你婉拒了老師。寺院裡的鼓聲越來越密，你仍然在清晨誦著古老的經。"},
+   {t:"不管是哪一乘，最後都得自己坐下來面對這顆心。", w:{STR:1}, e:{"MADH": 0.55, "MAHAS": 0.5}, you:"你沒有求灌頂，也沒有反對。你只是每天坐下來，看著心起起落落。"}],
+  hist:"金剛乘約在七、八世紀興起於印度，波羅王朝時期的那爛陀與超戒寺都傳授密法。超戒寺的阿底峽一生持守比丘戒，同時是密法上師，1042 年入藏，強調以戒律與菩提心為基礎修學密法。印度的密教後來隨著佛教在印度衰落而大多消失，但完整傳入了西藏；也有一部分在唐代傳入漢地，再傳到日本，成為真言宗。",
+  src:"《大日經》；《金剛頂經》；阿底峽《菩提道燈論》；多羅那他《印度佛教史》"},
+ fall:{era:"約西元 1200 年・摩揭陀", title:"北方來的火光",
+  text:["北方傳來消息：一支突厥軍隊已經攻進恆河平原，攻下了附近的歐丹多富梨寺，那裡的僧人幾乎無人倖存。",
+        "你住的寺院裡，藏經樓有幾百年來的抄本。年長的法師們開會：有人要留下，有人要帶著經典往北，越過喜馬拉雅山；也有人說，可以往東南走，去緬甸、去錫蘭。",
+        "輪到你做決定了。"],
+  choices:[
+   {t:"我留下。經典在這裡，老師在這裡；我和這座寺院在一起。", w:{VIN:1}, you:"你留在了摩揭陀。三十多年後，藏地的譯師法主來到那爛陀，還見到九十多歲的羅睺羅室利跋陀羅，帶著七十位弟子在殘破的寺院裡講學。也許你就是其中之一。"},
+   {t:"我背著經卷往北走。只要經還在，佛法就還在。", w:{ADA:1}, you:"你背著經卷越過山口。許多在印度失傳的梵文佛典，後來是在尼泊爾的寺院和西藏的經藏裡保存下來的。1204 年，超戒寺的大師釋迦室利跋陀羅也到了西藏。"},
+   {t:"我往東南走，去錫蘭、去緬甸，和那裡的僧團一起修行。", w:{HAR:1}, you:"你往東南走。在錫蘭和緬甸，上座部的僧團依然興盛；十一世紀錫蘭的比丘傳承一度中斷，就是從緬甸請回比丘重建的。佛法在那裡，繼續用巴利語念誦。"},
+   {t:"我躲進山裡。寺院可以被燒，但修行不需要寺院。", w:{STR:1}, you:"你躲進了山裡。寺院一座座消失，但不是一夜之間：失去王室護持、與印度教融合、寺院和村落脫節，都讓佛教慢慢退出了這片土地。七百年後，才又有人在菩提伽耶重新點起燈。"}],
+  hist:"十二世紀末，廓爾王朝將領巴赫提亞爾・卡爾吉的軍隊攻入比哈爾。波斯史家明哈吉在《納昔兒史話》中記載，軍隊攻下一座看似堡壘的「寺院」，裡面多是剃髮的居民，幾乎全被殺害；學者多認為這指的是歐丹多富梨寺。超戒寺約在十三世紀初被毀。但佛教在印度的衰落並非單一事件造成：王室護持的轉移、印度教的復興與吸收、寺院集中於少數大寺而與村落脫節，都是長期的原因。1234 年前後，藏地譯師法主到訪那爛陀時，那裡仍有少數僧人在講學。",
+  src:"明哈吉《納昔兒史話》；《法主傳》；多羅那他《印度佛教史》"}
+};
+
+const ORDER=["kosambi","women","liuqun","devadatta","council","purana","xinxing","vesali","mahadeva","schism","foshen","lunshi","abhi","statue","newsutra","karma","nagarjuna","nalanda","vajra","fall"];
+
+const ENDINGS = {
+  THER:{title:"你成了南傳上座部的祖先", body:"你一次又一次選擇守住佛陀定下的規矩，不增也不減，也守住了自己傳承的論。上座系中有一支傳到斯里蘭卡，就是今天的南傳上座部：以巴利三藏為依據，直到現在仍依兩千多年前的戒律生活，包括不持金銀。", figure:"和你同路的人：主持第一次結集的大迦葉、在毘舍離站出來的耶舍，以及後來整理南傳教法的覺音。", today:"今天：斯里蘭卡、緬甸、泰國、寮國、柬埔寨的主流佛教。"},
+  SARV:{title:"你成了說一切有部的論師", body:"你相信佛法可以被分析得井然有序，也相信過去與未來的法都真實存在。說一切有部是部派時代最有影響力的學派之一，它的論書體系龐大而精密，後來成為各家辯論的共同基礎。", figure:"和你同路的人：編纂《發智論》的迦多衍尼子，以及《大毘婆沙論》的論師們。", today:"今天：世親的《俱舍論》以有部為骨架，至今仍是漢傳與藏傳佛學的基礎課；藏傳僧團持守的，正是有部系統的根本說一切有部律。"},
+  SAUT:{title:"你成了經量部的一員", body:"你相信源頭比任何整理都可靠，所以只以經為準量，對論書保持距離。經量部沒有留下完整的論書，卻是部派時代最犀利的批評者之一：它主張只有現在存在，業以種子延續。", figure:"和你同路的人：在《俱舍論》中常站在經量部立場說話的世親。", today:"今天：經量部的種子說被唯識吸收，成為阿賴耶識理論的前身之一。"},
+  MAHAS:{title:"你加入了大眾部", body:"你看重戒律背後的精神，也相信佛法要能回應不同的時代與不同的人。大眾部人數多、視野寬，對佛陀的理解也更理想化：佛身無漏，心性本淨。", figure:"和你同路的人：堅持依自己所聞受持的富蘭那，以及想讓寺院在現實中活下去的跋耆比丘。", today:"今天：大眾部的律以漢譯《摩訶僧祇律》保存；它的佛身觀與心性本淨說，被認為影響了大乘佛教的形成。"},
+  MAHAY:{title:"你成了最早讀大乘經的那群人", body:"當同修拿著那卷從未聽過的經來找你時，你沒有拒絕。你被「度一切眾生」打動，願意走一條更長的路：不只是自己解脫，而是生生世世陪著眾生，直到成佛。早期讀大乘經的人，很可能就住在部派的寺院、持部派的律，在油燈下讀著新抄的經。", figure:"和你同路的人：大乘經中為人說法的法師們，以及《般若經》裡為求法不惜一切的常啼菩薩。", today:"今天：漢傳、藏傳，以及日本、韓國、越南的佛教。"},
+  MADH:{title:"你成了龍樹的追隨者", body:"你讀了新經，也接受了龍樹的話：一切依條件而有，本身都沒有自性；正因為空，因果與解脫才能成立。在你看來，部派幾百年的爭論，其實都忘了緣起。", figure:"和你同路的人：龍樹，以及他的弟子提婆。", today:"今天：中觀是藏傳佛教的核心見地，也是漢傳三論宗的根本。"},
+  NALANDA:{title:"你成了那爛陀的學僧", body:"你一路上都在讓不同的聲音共存，最後在那爛陀找到了家：大乘與部派同住，中觀、唯識、阿毘達摩、因明一起學，天天辯論，卻也天天一起生活。", figure:"和你同路的人：在那爛陀學了五年的玄奘，以及後來把那爛陀的學問帶進西藏的寂護。", today:"今天：藏傳佛教的大學問寺，延續著那爛陀兼學各家、以辯論學習的傳統。"}
+};
+const SCHOOLS={THER:{name:"上座部",short:"守住古老的戒與經，論依自己的傳承"},SARV:{name:"說一切有部",short:"把法分析得井然有序，相信三世實有"},SAUT:{name:"經量部",short:"只以經為準，對論書保持距離"},MAHAS:{name:"大眾部",short:"重視戒律的精神，讓佛法回應時代"},MAHAY:{name:"大乘",short:"願意讀新的經，走度一切眾生的長路"},MADH:{name:"中觀",short:"以緣起看一切，一切都沒有自性"},NALANDA:{name:"那爛陀",short:"兼學各家，在辯論中一起生活"}};
+const STYLES={
+  VIN:{name:"持律者", body:"你重視準則與精確。在律上，佛陀制定的不增也不減；在法上，你希望每個概念都說得清清楚楚。對你來說，規矩不是束縛，而是讓後人還能找到原路的記號。", figure:"和你同路的人：持律第一的優波離，第一次結集時由他誦出律藏。", today:"今天：各傳承中專研戒律、主持羯磨、為新戒授戒的長老們。"},
+  ADA:{name:"弘法者", body:"你一路上最在意的，是佛法能不能真的走到人面前：女眾能不能出家、寺院能不能在現實裡活下去、新的經能不能讓人更慈悲。你看重戒律背後的精神，也願意為不同的時代與不同的人調整做法。", figure:"和你同路的人：把佛法帶到斯里蘭卡的摩哂陀，以及後來翻山越嶺、把經典譯成新語言的譯經僧。", today:"今天：每一位把佛法說給新的一代、帶到新的地方的人。"},
+  STR:{name:"森林比丘", body:"每到爭論升溫的時候，你總是選擇離開，把心力放在更清淨、更嚴格的修行上。這是頭陀行者的道路。大迦葉一生住在森林、穿糞掃衣、只靠托缽，佛陀稱他頭陀第一，卻從不要求所有人都這樣做。", figure:"和你同路的人：頭陀第一的大迦葉。", today:"今天：泰國、斯里蘭卡的森林傳統，以及各傳承中隱居山林的修行者。"},
+  HAR:{name:"和合者", body:"每到僧團快要裂開的時候，你總是選擇讓步、溝通、找一個大家都認的方式。和阿難一樣，你在意的是大家能不能繼續一起修行。分裂還是發生了；但玄奘與義淨都記載，許多寺院中，不同部派的比丘同住一寺，各依自己的律修行。和合不一定是意見一致，而是能在不一致中共住。", figure:"和你同路的人：在佛陀與摩訶波闍波提之間傳話的阿難，以及去象頭山把人帶回來的舍利弗、目犍連。", today:"今天：每一個同時容納不同傳統的道場與學院。"}
+};
+const DEVA={went:"，曾經跟著提婆達多走過一段路", stayed:"，曾經留在象頭山沒有回頭",
+  body:"你曾經選擇比佛陀規定更嚴格的道路。在佛典中，提婆達多是破僧的代表，後來他因為其他事件失去了僧團的支持。但他的追隨者並沒有消失：五世紀的法顯與七世紀的玄奘，都在印度見過仍奉行他的教法的出家團體。他們怎麼看待自己，今天已無從得知，因為留下來的，只有論敵的記載。"};
+const SPRI=["NALANDA","MADH","MAHAY","SAUT","SARV","THER","MAHAS"];
+function rankSchools(eb){ return Object.keys(SCHOOLS).map(k=>[k,eb[k]||0]).sort((a,b)=>b[1]-a[1]||SPRI.indexOf(a[0])-SPRI.indexOf(b[0])); }
+const TPRI=["HAR","STR","ADA","VIN"];
+function decideStyle(score){ return Object.keys(score).sort((a,b)=>score[b]-score[a]||TPRI.indexOf(a)-TPRI.indexOf(b))[0]; }
+function styleName(st,school){ return (st==="VIN" && (school==="SARV"||school==="SAUT")) ? "論師" : STYLES[st].name; }
+const story=document.getElementById("story"), dots=document.getElementById("dots");
+let path=[], picks=[], score={VIN:0,ADA:0,STR:0,HAR:0}, flags={}, eb={};
+function drawDots(){ const total=ORDER.length+(path.includes("gaya")?1:0); dots.innerHTML=Array.from({length:total},(_,i)=>`<span class="dot ${i<picks.length?"on":""}"></span>`).join(""); }
+
+function renderScene(id){
+  path.push(id); drawDots();
+  const sc=SCENES[id];
+  const el=document.createElement("section");
+  el.className="scene new"+(sc.seed?" seed":""); el.id="sc-"+id;
+  el.innerHTML=`<span class="era">${sc.seed?"心裡的一念・":""}${sc.era}</span><h2>${sc.title}</h2>
+    <div class="narr">${sc.text.map(p=>`<p>${p}</p>`).join("")}</div>
+    <div class="choices">${sc.choices.map((c,i)=>`<button class="choice" data-i="${i}">${c.t}</button>`).join("")}</div>`;
+  story.appendChild(el);
+  el.querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>choose(id,+b.dataset.i,el)));
+  return el;
+}
+function choose(id,i,el){
+  const sc=SCENES[id], c=sc.choices[i];
+  el.querySelectorAll(".choice").forEach((b,k)=>{ b.disabled=true; if(k===i) b.classList.add("picked"); });
+  for(const k in c.w) score[k]+=c.w[k];
+  for(const k in (c.e||{})) eb[k]=(eb[k]||0)+c.e[k];
+  if(c.flag) flags[c.flag]=true;
+  picks.push({id,i}); drawDots();
+  const nextId = c.next || nextInOrder(id);
+  const after=document.createElement("div"); after.className="after";
+  after.innerHTML=`<p class="you">${sc.seed?"<b>你的一念</b>　":""}${c.you}</p>
+    <div class="hist"><b>歷史上</b><p>${sc.hist}</p><p class="src">${sc.src}</p></div>
+    <button class="next">${nextId?"下一幕":"看看你成了誰"}</button>`;
+  el.appendChild(after);
+  const btn=after.querySelector(".next");
+  btn.addEventListener("click",()=>{ btn.remove(); const n = nextId ? renderScene(nextId) : renderEnding(); n.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"start"}); });
+  btn.focus({preventScroll:true});
+}
+function nextInOrder(id){
+  if(id==="gaya") return "council";
+  const k=ORDER.indexOf(id); return k>=0 && k<ORDER.length-1 ? ORDER[k+1] : null;
+}
+function renderEnding(){
+  const rk=rankSchools(eb), key=rk[0][0], sec=rk[1][0];
+  const st=decideStyle(score), sn=styleName(st,key), S=STYLES[st], E=ENDINGS[key];
+  const dv = flags.devadatta ? "stayed" : (path.includes("gaya") ? "went" : "");
+  const vj = flags.vajra ? "，也受過密乘灌頂" : "";
+  const title=`你是一位${SCHOOLS[key].name}的${sn}${dv?DEVA[dv]:""}${vj}`;
+  const last=picks.find(p=>p.id==="fall");
+  const keys=picks.map(p=>({p,v:(SCENES[p.id].choices[p.i].e||{})[key]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,3);
+  const smax=Math.max(...rk.map(x=>x[1]),1), max=Math.max(...Object.values(score));
+  const close = rk[0][1]-rk[1][1] < 1 ? "差距很小，" : "";
+  const el=document.createElement("section"); el.className="scene ending new";
+  el.innerHTML=`<span class="era">你的結局</span><div class="big">${title}</div>
+    <h3><span class="label">思想</span>　${SCHOOLS[key].name}</h3><p><b>${E.title}。</b>${E.body}</p><p class="you">${E.figure}</p><p class="muted">${E.today}</p>
+    <p>讓你走到這裡的關鍵選擇：</p><ol class="keys">${keys.map(x=>`<li><b>${SCENES[x.p.id].title}</b>：${SCENES[x.p.id].choices[x.p.i].t}</li>`).join("")}</ol>
+    <p class="muted">${close}你也很接近「${SCHOOLS[sec].name}」：${SCHOOLS[sec].short}。</p>
+    <div class="bars">${rk.map(([k,v])=>`<div class="bar ${k===key?"top":""}"><span>${SCHOOLS[k].name}</span><div class="track"><div class="fill" style="width:${v/smax*100}%"></div></div><span>${Math.round(v*10)/10}</span></div>`).join("")}</div>
+    <h3><span class="label">性格</span>　${sn}</h3><p>${S.body}</p><p class="you">${S.figure}</p><p class="muted">${S.today}</p>
+    ${dv?`<h3><span class="label">插曲</span>　象頭山的那段路</h3><p>${DEVA.body}</p>`:""}
+    ${last?`<h3><span class="label">最後一站</span>　約西元 1200 年</h3><p>${SCENES.fall.choices[last.i].you}</p>`:""}
+    <div class="bars">${Object.keys(T).sort((a,b)=>score[b]-score[a]).map(k=>`<div class="bar ${k===st?"top":""}"><span>${T[k].name}</span><div class="track"><div class="fill" style="width:${max?score[k]/max*100:0}%"></div></div><span>${score[k]}</span></div>`).join("")}</div>
+    <p class="src">守律：${T.VIN.short}；隨方：${T.ADA.short}；出離：${T.STR.short}；和合：${T.HAR.short}。</p>
+    <h3>你的選擇與歷史</h3>
+    <div class="recap">${picks.map(p=>{const s=SCENES[p.id]; return `<div><p><b>${s.title}</b>（${s.era}）</p><p>你選擇：${s.choices[p.i].t}</p></div>`;}).join("")}</div>
+    <div class="actions"><button class="ghost" id="copy">複製我的結局</button><button class="ghost" id="again">重新走一次</button></div>
+    <p class="muted" id="copied" style="margin:0;font-size:.85rem"></p>`;
+  story.appendChild(el);
+  el.querySelector("#again").onclick=()=>location.reload();
+  el.querySelector("#copy").onclick=async()=>{
+    const txt=`出家一千七百年\n${title}\n思想：${SCHOOLS[key].name}（也接近${SCHOOLS[sec].name}）\n性格：${sn}`;
+    try{ await navigator.clipboard.writeText(txt); el.querySelector("#copied").textContent="已複製。"; }catch(e){ el.querySelector("#copied").textContent="瀏覽器不允許複製，請手動選取上方文字。"; }
+  };
+  return el;
+}
+renderScene(ORDER[0]);
+</script>
+</body>
+</html>

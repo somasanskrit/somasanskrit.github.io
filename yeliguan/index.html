@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你的業力觀，佛陀會同意嗎</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one reading column of debate cards; sticky progress bar; result = friend card + opponent card + ranked bars + per-question review. Palette: palm-leaf ochre on slate, a debate-hall feel. */
+:root{
+  --paper:#f0efe9;
+  --leaf:#fbfaf6;
+  --ink:#20232b;
+  --muted:#5f6472;
+  --rule:#d6d4ca;
+  --accent:#8a5a0c;
+  --accent-soft:#f3e7cf;
+  --far:#3d5a80;
+  --display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#16181d; --leaf:#1f2229; --ink:#ebe9e3; --muted:#a2a6b1; --rule:#343843;
+    --accent:#e0b062; --accent-soft:#3b3020; --far:#8fb0d8;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#16181d; --leaf:#1f2229; --ink:#ebe9e3; --muted:#a2a6b1; --rule:#343843;
+  --accent:#e0b062; --accent-soft:#3b3020; --far:#8fb0d8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;padding-bottom:96px}
+.wrap{max-width:720px;margin:0 auto;padding:32px 18px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:1.8rem}
+h2{font-size:1.3rem}
+.sub{color:var(--muted);margin:6px 0 0}
+.box{background:var(--leaf);border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
+.box ul{margin:6px 0 0;padding-left:1.2em}
+.intro{display:grid;gap:12px;margin:20px 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.82rem;border:1px solid var(--rule);border-radius:999px;padding:0 10px;background:var(--leaf)}
+.q{background:var(--leaf);border:1px solid var(--rule);border-radius:10px;padding:16px 16px 12px;margin:12px 0;display:grid;gap:10px}
+.q.done{border-color:var(--accent)}
+.qhead{display:flex;gap:10px;align-items:flex-start}
+.num{font-family:var(--display);font-weight:900;color:var(--accent);min-width:2.2em;font-variant-numeric:tabular-nums}
+.topic{font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:.05em}
+.qtext{font-weight:500}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;cursor:pointer;font-size:.95rem}
+.opt:hover{border-color:var(--accent)}
+.opt input{margin-top:6px;accent-color:var(--accent);flex:none}
+.opt:has(input:checked){background:var(--accent-soft);border-color:var(--accent)}
+.opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--leaf);border-top:1px solid var(--rule);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.prog{flex:1;display:grid;gap:4px;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.track{height:6px;background:var(--rule);border-radius:3px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);transition:width .2s}
+button{font-family:var(--body);font-size:.95rem;font-weight:700;border:0;border-radius:8px;padding:10px 16px;background:var(--accent);color:var(--leaf);cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#result{margin-top:36px;display:grid;gap:14px}
+.card{background:var(--leaf);border:1px solid var(--rule);border-radius:12px;padding:18px;display:grid;gap:8px}
+.card.friend{border:2px solid var(--accent)}
+.card.far{border-left:4px solid var(--far)}
+.eyebrow{font-size:.82rem;font-weight:700;color:var(--muted)}
+.big{font-family:var(--display);font-weight:900;font-size:1.9rem;line-height:1.2;color:var(--accent)}
+.far .big{font-size:1.4rem;color:var(--far)}
+.nick{font-family:var(--display);font-size:1.05rem}
+.card p{margin:0}
+.card ul{margin:0;padding-left:1.2em}
+.rank{display:grid;gap:8px}
+.rrow{display:grid;grid-template-columns:7.5em 1fr 3.2em;gap:8px;align-items:center;font-size:.9rem;font-variant-numeric:tabular-nums}
+.rtrack{height:10px;background:var(--rule);border-radius:5px;overflow:hidden}
+.rfill{height:100%;border-radius:5px;background:var(--muted)}
+.rrow.top .rfill{background:var(--accent)} .rrow.top span:first-child{font-weight:700;color:var(--accent)}
+.rrow.bot .rfill{background:var(--far)} .rrow.bot span:first-child{font-weight:700;color:var(--far)}
+.review{display:grid;gap:10px;font-size:.9rem}
+.schools{display:grid;gap:14px}
+.school{border-top:1px solid var(--rule);padding-top:12px;display:grid;gap:6px}
+.school ul{margin:0;padding-left:1.2em}
+.shead{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.shead b{font-family:var(--display);font-size:1.1rem}
+.rk{font-size:.78rem;font-weight:700;border-radius:999px;padding:0 8px;border:1px solid var(--rule);color:var(--muted);font-variant-numeric:tabular-nums}
+.rk.f{border-color:var(--accent);color:var(--accent)}
+.rk.b{border-color:var(--far);color:var(--far)}
+.school details summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:.92rem}
+.school details[open]{display:grid;gap:6px}
+.review div{border-top:1px solid var(--rule);padding-top:8px}
+.muted{color:var(--muted)}
+.src{font-size:.8rem;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.sources{margin-top:40px;display:grid;gap:14px}
+.sources p{margin:0}
+button.chip{font-family:var(--body);font-weight:500;color:var(--ink);cursor:pointer;padding:2px 12px}
+button.chip:hover{border-color:var(--accent);color:var(--accent)}
+.atlasbtn{justify-self:start}
+#atlas{position:fixed;inset:0;z-index:20;background:var(--paper);overflow-y:auto;display:none}
+#atlas.open{display:block}
+#atlas .wrap{padding-bottom:60px}
+.ahead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.agroup{margin-top:22px;display:grid;gap:10px}
+.agroup>h3{font-size:1.05rem;color:var(--accent)}
+.agroup>p{margin:0}
+.entry{background:var(--leaf);border:1px solid var(--rule);border-radius:10px;padding:12px 16px}
+.entry summary{cursor:pointer;list-style:none;display:grid;gap:2px}
+.entry summary::-webkit-details-marker{display:none}
+.entry summary b{font-family:var(--display);font-size:1.15rem}
+.entry summary .sline{font-size:.92rem}
+.entry summary .more{font-size:.82rem;color:var(--accent);font-weight:700}
+.entry[open] summary .more{display:none}
+.entry .body{display:grid;gap:6px;margin-top:10px;border-top:1px solid var(--rule);padding-top:10px}
+.entry .body p{margin:0}
+.entry .body ul{margin:0;padding-left:1.2em}
+.say li{font-family:var(--display)}
+.pairs{display:grid;gap:10px}
+.pair{background:var(--leaf);border:1px solid var(--rule);border-radius:10px;padding:12px 16px}
+.pair p{margin:4px 0 0}
+@media (prefers-reduced-motion: reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>你的業力觀，佛陀會同意嗎？</h1>
+    <p class="sub">15 個生活情境。「都是業障」「功德可以抵銷」「命中注定」……這些我們習以為常的說法，有些其實是佛陀當年反駁過的觀點。</p>
+  </header>
+
+  <section class="intro">
+    <div class="chips" aria-label="七種業力觀">
+      <button class="chip" data-k="BUD">緣起業論</button><button class="chip" data-k="PAST">宿作因論</button><button class="chip" data-k="GOD">尊祐論</button><button class="chip" data-k="CHANCE">無因論</button><button class="chip" data-k="FATE">宿命論</button><button class="chip" data-k="MAT">此生論</button><button class="chip" data-k="LEDGER">功德帳簿論</button>
+    </div>
+    <button class="ghost atlasbtn" id="openAtlas">名詞看不懂？打開業力觀圖鑑</button>
+    <div class="box">
+      <b>怎麼玩</b>
+      <ul>
+        <li>每題選一個最接近你真實想法的說法，不是你覺得「應該」怎麼想的。</li>
+        <li>選項順序每次隨機排列，答完才揭曉每個選項屬於哪一種業力觀。</li>
+        <li>結果會告訴你，你的業力觀最接近哪一種、離哪一種最遠，以及佛陀在經中怎麼回應這些想法。</li>
+        <li>每一種想法都有它的道理，結果頁也會說明。這份測驗不是要評判對錯，而是讓你看見自己的預設從哪裡來。</li>
+      </ul>
+    </div>
+  </section>
+
+  <main id="quiz"></main>
+
+  <section id="result" aria-live="polite">
+    <div class="card">
+      <h2>結果</h2>
+      <p class="muted">答完 15 題後按「看結果」，這裡會揭曉你的業力觀最接近哪一種、離哪一種最遠、七種業力觀的分布，以及每一題佛陀在經中怎麼說。</p>
+    </div>
+  </section>
+
+  <section class="sources">
+    <h2>經典依據</h2>
+    <div class="box">
+      <p>七種業力觀中，宿作因論、尊祐論、無因論三種，出自增支部 3.61（中阿含《度經》）：佛陀在這部經中指出，當時流行的三種見解會讓人放棄努力。宿命論出自長部 2《沙門果經》中末伽梨瞿舍利的主張，此生論對應同一部經中阿耆多的斷見。功德帳簿論沒有對應的古代學派，是現代民間很普遍的想法，佛陀對「造多少受多少」的回應見增支部 3.100《鹽塊經》。</p>
+      <p>其他主要經證：增支部 6.63（我說思即是業）、相應部 36.21（病有八種原因，業只是其中之一）、中部 101（受苦能否消業）、增支部 4.77（業報不可思議）、增支部 5.43（可意之事不能以祈求得）、增支部 10.177（為亡者布施）、增支部 3.65（卡拉瑪經的四種安穩）。</p>
+    </div>
+    <details class="box">
+      <summary style="cursor:pointer;font-weight:700">選項與業力觀對照（作答後再看）</summary>
+      <div id="key" class="review" style="margin-top:10px"></div>
+    </details>
+  </section>
+</div>
+
+<div id="atlas" role="dialog" aria-modal="true" aria-labelledby="atlasTitle"><div class="wrap">
+  <div class="ahead"><div><h1 id="atlasTitle">業力觀圖鑑</h1><p class="sub">七種業力觀，名字怎麼來、平常會怎麼說、佛陀在經中怎麼回應。作答前看也可以；如果想測出自己真實的想法，建議先作答再看「佛陀會怎麼看」。</p></div><button class="ghost" id="closeAtlas">關閉</button></div>
+  <div id="atlasBody"></div>
+</div></div>
+
+<div class="bar">
+  <div class="in">
+    <div class="prog">
+      <span id="progText">已答 0 / 15</span>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+    <button id="go" disabled>看結果</button>
+  </div>
+</div>
+
+<script>
+const S = {
+  BUD:{name:"緣起業論", nick:"看條件的人", line:"業是意圖，果報依條件成熟；過去重要，但你現在的心與行動同樣在改寫結果。",
+    tenets:["業的核心是意圖（思）","業是條件之一，不是唯一的原因","心變得寬廣，同樣的業結果就輕"], texts:"增支部 6.63、3.61、3.100；相應部 36.21；增支部 4.77", today:"這是經中佛陀自己的業論。"},
+  PAST:{name:"宿作因論", nick:"還債的人", line:"今生的一切苦樂，都是過去業的果報；造了就要受，受完就還清了。",
+    tenets:["一切苦樂由過去業決定","受苦就是在還債、消業","業報一分一毫都逃不掉"], texts:"中部 101 天臆經；增支部 3.61", today:"經中這是耆那教的主張；今天很多佛教徒其實也這樣想。"},
+  GOD:{name:"尊祐論", nick:"交給上天的人", line:"人生的遭遇，背後有神佛的安排與考驗；誠心祈求，就能得到庇佑。",
+    tenets:["一切由神或佛菩薩安排","苦是考驗，熬過就有回報","祈求與虔誠能改變遭遇"], texts:"增支部 3.61（尊祐因）", today:"經中指的是以自在天為主宰的婆羅門思想；今天常以「佛菩薩安排」「上天的考驗」的形式出現。"},
+  CHANCE:{name:"無因論", nick:"看運氣的人", line:"很多事就是剛好發生，沒有什麼深層的原因，也不必過度解讀。",
+    tenets:["遭遇多半出於偶然","不必替每件事找原因","好人也會遇到壞事，世界不一定公平"], texts:"增支部 3.61（無因無緣）；長部 2", today:"經中是六師之一的主張；今天常見於「就是運氣」的直覺。"},
+  FATE:{name:"宿命論", nick:"認命的人", line:"人生早有定數，該來的總會來；看清命運，就能順著它走。",
+    tenets:["命運早已決定","努力改變不了定數","提早知道，順勢而為"], texts:"長部 2《沙門果經》（末伽梨瞿舍利）", today:"經中是末伽梨瞿舍利的主張；今天常和算命、命盤文化結合。"},
+  MAT:{name:"此生論", nick:"只看此生的人", line:"重要的是這一生的真實後果：怎麼對待人、怎麼彌補，比談前世來世更實在。",
+    tenets:["不談前世來世","行為的後果在人際與社會之中","重視實際的彌補與改善"], texts:"長部 2（阿耆多翅舍欽婆羅）；長部 23 弊宿經", today:"經中屬於斷見；今天常見於世俗化、重視科學與社會責任的觀點。"},
+  LEDGER:{name:"功德帳簿論", nick:"記帳的人", line:"善業與惡業像一本帳：多做功德，就能抵銷業障、換來平安。",
+    tenets:["善惡可以互相抵銷","功德越多，災難越少","念經、放生、點燈可以累積功德"], texts:"增支部 3.100 鹽塊經（佛陀對「造多少受多少」的回應）", today:"經中沒有一個學派這樣主張；這是現代民間佛教很普遍的想法。"}
+};
+const DETAIL = {
+  BUD:{why:"這是你在經中會讀到的業論。佛陀說「我說思即是業」：業的核心是意圖，不是動作本身。業是條件之一，但不是唯一的原因；同一個業，在心胸狹小的人身上果報重，在修養深厚的人身上果報輕，像一把鹽放進一杯水和放進恆河。佛陀也提醒，業報的細節不可思議，不要從一件事去推斷一個人的業。",
+    buddha:"你和佛陀站在同一邊。值得留意的是，佛陀的業論不是用來解釋別人的苦，而是用來看自己：現在的念頭與行動，就是未來的條件。"},
+  PAST:{why:"這個想法有它的道理：它讓人為自己的行為負責，也讓人在苦難中找到意義，不怨天尤人。它也很容易從「業」這個字自然推出來。",
+    buddha:"佛陀在增支部 3.61 中把「一切都是過去業所致」列為三種要破斥的見解之一：如果一切由過去業決定，那殺生、偷盜的人也是過去業所致，人就沒有理由現在努力。在中部 101，他也問耆那教徒：如果受苦就能消業，你們苦行時的苦，是過去業造成的嗎？相應部 36.21 更直接說，病痛有八種原因，業只是其中之一。"},
+  GOD:{why:"這個想法給人安全感與希望：苦難有意義，有一雙更大的手在照看。對很多人來說，祈求本身就是一種力量，能讓人在困境中撐下去。",
+    buddha:"佛陀在增支部 3.61 中同樣破斥「一切都是神的安排」：如果一切由神決定，人就失去了為自己努力的理由。增支部 5.43 說，長壽、美貌、快樂、名聲、生天，都不能靠祈求得到，要靠走向它的修行。佛教的佛菩薩不是安排命運的神，而是指路的人。"},
+  CHANCE:{why:"這個想法很誠實：它不替苦難硬找理由，也不把責任推給受苦的人。很多時候，「就是運氣」反而讓人放下自責。",
+    buddha:"佛陀在增支部 3.61 中把「一切沒有原因、沒有條件」列為第三種要破斥的見解：如果一切都是偶然，修行與努力就沒有意義。佛陀的立場是緣起：事情不是沒有原因，只是原因很多，而且不一定看得見。"},
+  FATE:{why:"這個想法能帶來平靜：既然一切早有定數，就不必焦慮、不必強求。很多人在算命中得到的，其實是一份安心。",
+    buddha:"佛陀時代，末伽梨瞿舍利就主張一切由命運決定，連眾生的清淨與解脫，都要等命運走完。佛陀認為這是最有害的見解之一，增支部把它比作人髮織成的毯子，在一切布料中最差，因為它讓人放棄努力。在緣起的眼光下，未來不是寫好的，而是由現在的條件一起構成。"},
+  MAT:{why:"這個想法很踏實：它把注意力放在真實的人與真實的後果上，重視彌補與責任，不拿來世當藉口。",
+    buddha:"經中，否定來世與業報屬於斷見，佛陀並不同意。不過佛陀在增支部 3.65 對卡拉瑪人說：就算沒有來世、沒有業報，一個沒有貪瞋、心懷善意的人，這一生已經得到安穩。所以你重視此生的那一面，佛陀其實也會點頭。"},
+  LEDGER:{why:"這個想法很直觀，也讓人有事可做：做善事、念經、點燈、放生，都能讓人覺得自己在改善處境，帶來希望。",
+    buddha:"佛陀在增支部 3.100 中說：如果有人說「一個人造多少業，就一定受多少報」，那麼修行就沒有意義了。業不是帳戶上的數字，可以存、可以扣；改變業果的，是心的改變。同樣一把鹽，放進杯子很鹹，放進恆河就嘗不出來。功德的核心在於心變得寬廣，不在於數量。"}
+};
+function detail(k){
+  const d=DETAIL[k], x=S[k];
+  return `<p><b>這個想法的道理</b></p><p>${d.why}</p><p><b>佛陀會怎麼看</b></p><p>${d.buddha}</p><p><b>這個想法的特點</b></p><ul>${x.tenets.map(t=>`<li>${t}</li>`).join("")}</ul><p class="src">經典出處：${x.texts}</p><p class="src">${x.today}</p>`;
+}
+const NONE = {name:"綜合型", nick:"還在拼湊的人", line:"你的業力觀混合了好幾種想法，沒有一種特別突出。這很常見：我們從家人、寺廟、網路、經典各聽來一點，拼成自己的版本。下面的排行可以幫你看清，你的拼圖裡各有哪些成分。"};
+
+const Q = [
+ {t:"生病",q:"你得了一場重病，第一個浮現的念頭最接近：",src:"相應部 36.21 尸婆經（病有八因）",o:[
+  {x:"一定是過去造了什麼業，現在業報現前，只能好好承受、把它還清。",s:["PAST"]},
+  {x:"身體生病有很多原因：飲食、作息、季節、意外，業只是其中一種可能。先看醫生，也照顧好自己的心。",s:["BUD"]},
+  {x:"也許是佛菩薩或上天給我的考驗，要我從中學到什麼。",s:["GOD"]},
+  {x:"就是運氣不好，剛好碰上了。",s:["CHANCE"]},
+  {x:"命中注定有這一劫，躲也躲不掉。",s:["FATE"]},
+  {x:"就是身體出了狀況，治好就好，跟前世今生沒有關係。",s:["MAT"]},
+  {x:"可能是功德不夠，要多做善事、放生、迴向，把業障抵掉。",s:["LEDGER"]}]},
+ {t:"好人遇壞事",q:"一位一生行善的人，卻遭遇了嚴重的車禍。你怎麼理解？",src:"增支部 4.77（業報不可思議）；增支部 6.63",o:[
+  {x:"他這一生雖然行善，但過去世的惡業成熟了。",s:["PAST"]},
+  {x:"業只是許多條件之一，果報什麼時候、以什麼方式出現，因條件而異；不能從一件事去推斷一個人的業。",s:["BUD"]},
+  {x:"上天自有安排，也許是要帶他去更好的地方。",s:["GOD"]},
+  {x:"世界本來就沒有公平，好人也會遇到壞事。",s:["CHANCE"]},
+  {x:"這是他命裡注定要過的關。",s:["FATE"]},
+  {x:"車禍就是交通事故，跟行善無關；他的善行影響的是身邊的人。",s:["MAT"]},
+  {x:"可能他累積的善，還不夠抵銷過去的惡。",s:["LEDGER"]}]},
+ {t:"犯太歲",q:"算命的說你今年犯太歲、運勢不好。你會怎麼做？",src:"增支部 3.61（三種外道見）；增支部 3.100（鹽塊喻）",o:[
+  {x:"命有定數，提早知道就好，低調一點順著過。",s:["FATE"]},
+  {x:"去廟裡安太歲、拜拜，求神明保佑。",s:["GOD"]},
+  {x:"多做善事、點燈、放生，累積功德來化解。",s:["LEDGER"]},
+  {x:"運勢不是固定的；今年怎麼過，取決於我現在怎麼想、怎麼做。",s:["BUD"]},
+  {x:"如果是業報，該受的就要受，求神也沒用。",s:["PAST"]},
+  {x:"算命只是巧合和統計，聽聽就好。",s:["CHANCE"]},
+  {x:"根本不信這些。",s:["MAT"]}]},
+ {t:"善惡相抵",q:"你曾經做過一件傷害別人的事。之後多做善事，能把它抵銷嗎？",src:"增支部 3.100 鹽塊經",o:[
+  {x:"能。善業和惡業就像帳戶，多存一點善，就能把惡扣掉。",s:["LEDGER"]},
+  {x:"不能直接抵銷，但會改變它的影響：一把鹽放進一杯水很鹹，放進恆河就嘗不出來；心變得寬廣，同樣的業，結果就輕。",s:["BUD"]},
+  {x:"不能。造了就一定要受報，一分一毫都逃不掉。",s:["PAST"]},
+  {x:"誠心向佛菩薩懺悔、祈求原諒，就能消除。",s:["GOD"]},
+  {x:"沒有抵不抵銷的問題，事情過了就過了。",s:["CHANCE"]},
+  {x:"重點是去彌補被你傷害的人，不是什麼業不業。",s:["MAT"]}]},
+ {t:"受苦消業",q:"有人說：「受苦就是在消業障，所以遇到苦要歡喜承受。」你覺得？",src:"中部 101 天臆經",o:[
+  {x:"對。苦受完了，舊業就還清了，受苦其實是好事。",s:["PAST"]},
+  {x:"不完全對。如果受苦就能消業，苦行的人早就解脫了；苦要看清它的原因，而不是一味承受。",s:["BUD"]},
+  {x:"苦是上天的考驗，熬過了就會有回報。",s:["GOD"]},
+  {x:"苦是命中注定的份量，該來的總會來。",s:["FATE"]},
+  {x:"受苦就是受苦，沒有隱藏的意義；能減少就該減少。",s:["MAT"]},
+  {x:"受苦能消一部分，但還要搭配做功德，才消得乾淨。",s:["LEDGER"]}]},
+ {t:"無心之過",q:"你開車時不小心撞到一隻貓。這算殺業嗎？",src:"增支部 6.63（業即是思）",o:[
+  {x:"沒有殺害的意圖，就不構成殺業；但要反省自己是否疏忽，並盡力救治。",s:["BUD"]},
+  {x:"算。不管是不是故意，傷害了生命就有業。",s:["PAST"]},
+  {x:"算一點，要趕快迴向、做功德補回來。",s:["LEDGER"]},
+  {x:"這純屬意外，跟業沒有關係。",s:["CHANCE"]},
+  {x:"那隻貓的壽命本來就到這裡。",s:["FATE"]}]},
+ {t:"惡人順遂",q:"一個人做了不少壞事，卻一生順遂。你怎麼看？",src:"增支部 6.63（現受、次受、後受）；中部 136",o:[
+  {x:"報應一定會來，只是時候未到。",s:["PAST"]},
+  {x:"他過去存下的福報還多，等用完了，就會開始還。",s:["LEDGER"]},
+  {x:"業報有這一生受的、下一生受的、更久以後受的，什麼時候成熟要看條件；而且他的心是否真的安穩，也是一種果報。",s:["BUD"]},
+  {x:"這就是現實，壞人也可能一生順遂，所以才需要法律。",s:["MAT"]},
+  {x:"世界本來就不公平。",s:["CHANCE"]},
+  {x:"上天自會審判，交給神明就好。",s:["GOD"]}]},
+ {t:"出身",q:"有人生在富裕的家庭，有人生在戰亂的地方。這是為什麼？",src:"中部 135 業分別小經；增支部 3.100",o:[
+  {x:"完全是前世的業決定的，各人造業各人擔。",s:["PAST"]},
+  {x:"過去的業是重要的原因，但它不是全部，也不是用來合理化別人的苦；它提醒的是我現在要怎麼做。",s:["BUD"]},
+  {x:"是神佛的安排，每個人來這一世都有自己的功課。",s:["GOD"]},
+  {x:"就是投胎的運氣。",s:["CHANCE"]},
+  {x:"是社會制度和歷史造成的，跟業無關。",s:["MAT"]},
+  {x:"命中注定，各有各的命。",s:["FATE"]}]},
+ {t:"祈福",q:"你會為家人祈福、點光明燈嗎？為什麼？",src:"增支部 5.43（可意之法不能以祈求得）",o:[
+  {x:"會，求佛菩薩和神明保佑，祂們會照顧誠心的人。",s:["GOD"]},
+  {x:"會，點燈、供養都是功德，功德越多越平安。",s:["LEDGER"]},
+  {x:"儀式可以表達心意，但我更相信把祝福化成行動與慈心；平安、長壽不是求來的，是做出來的。",s:["BUD"]},
+  {x:"不會，那只是心理安慰。",s:["MAT"]},
+  {x:"無所謂，求個心安。",s:["CHANCE"]}]},
+ {t:"放生",q:"放生能延壽、消災嗎？",src:"增支部 6.63；增支部 5.43",o:[
+  {x:"能。救一條命就是大功德，可以延壽消災。",s:["LEDGER"]},
+  {x:"護生的心是善的；但如果放生反而讓動物死亡、破壞環境，就違背了不傷害的本意。功德在於心，也在於實際的結果。",s:["BUD"]},
+  {x:"能不能延壽要看業；壽命到了，放生也改變不了。",s:["PAST","FATE"]},
+  {x:"放生能讓神明看見你的誠心。",s:["GOD"]},
+  {x:"現在的放生很多是生意，對動物有害無益。",s:["MAT"]}]},
+ {t:"修行不順",q:"你的修行一直不順利，打坐坐不住、功課做不下去。你會怎麼解釋？",src:"相應部 46.51（五蓋的食與非食）",o:[
+  {x:"業障太重，要多拜懺把業消掉。",s:["PAST","LEDGER"]},
+  {x:"先看看是哪一種障礙：心太散、太昏沉，還是太多懷疑？找出讓它生起的條件，再對治它。",s:["BUD"]},
+  {x:"佛菩薩還沒加持到，要更虔誠。",s:["GOD"]},
+  {x:"時機未到，緣分還沒到。",s:["FATE"]},
+  {x:"就是太累了，或方法不適合。",s:["MAT"]}]},
+ {t:"迴向",q:"家人過世了，你為他誦經迴向。你覺得這對他有用嗎？",src:"增支部 10.177 生聞經",o:[
+  {x:"如果他生在能接受的處境，就能受益；而為他行善，本身也在安頓你自己的哀傷，善行不會白費。",s:["BUD"]},
+  {x:"有用，念越多部經、功德越大，他就能往生好的地方。",s:["LEDGER"]},
+  {x:"有用，佛菩薩會來接引他。",s:["GOD"]},
+  {x:"對亡者沒有用，但對活著的人是一種告別。",s:["MAT"]},
+  {x:"他會去哪裡，早已由他自己的業決定，別人做什麼都改變不了。",s:["PAST"]}]},
+ {t:"為何行善",q:"你行善最主要的理由是？",src:"增支部 3.65 卡拉瑪經（四種安穩）",o:[
+  {x:"累積福報，讓自己和家人以後過得好。",s:["LEDGER"]},
+  {x:"行善讓心變得寬廣、平靜，這本身就是果報；不管有沒有來世，都值得做。",s:["BUD"]},
+  {x:"讓佛菩薩、神明歡喜，得到祂們的庇佑。",s:["GOD"]},
+  {x:"因為這個世界需要，人與人本來就該互相幫忙。",s:["MAT"]},
+  {x:"償還過去欠下的債，讓來世少受一點苦。",s:["PAST"]}]},
+ {t:"人生由什麼決定",q:"你覺得自己的人生，最主要是由什麼決定的？",src:"增支部 3.61；長部 2",o:[
+  {x:"過去世造的業。",s:["PAST"]},
+  {x:"上天或佛菩薩的安排。",s:["GOD"]},
+  {x:"機緣和運氣。",s:["CHANCE"]},
+  {x:"命運，早有定數。",s:["FATE"]},
+  {x:"很多條件一起決定，其中我最能掌握的，是自己現在的念頭與行動。",s:["BUD"]},
+  {x:"基因、家庭和社會環境。",s:["MAT"]},
+  {x:"自己累積了多少福報。",s:["LEDGER"]}]},
+ {t:"懺悔",q:"做錯事之後，懺悔的作用是什麼？",src:"長部 2；中部 65（見過為過，如法懺悔，是聖者律中的增長）",o:[
+  {x:"求得佛菩薩的原諒，罪就消了。",s:["GOD"]},
+  {x:"懺悔能消業障，拜得越多、消得越多。",s:["LEDGER"]},
+  {x:"看清錯誤、承認它、下定決心不再犯，這本身就是成長。",s:["BUD"]},
+  {x:"懺悔是好事，但造了的業還是得受。",s:["PAST"]},
+  {x:"重點是向受傷的人道歉、彌補。",s:["MAT"]}]}
+];
+
+const answers = new Array(Q.length).fill(null);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const quiz = document.getElementById("quiz");
+Q.forEach((item,i)=>{
+  const card = document.createElement("fieldset");
+  card.className="q"; card.style.margin="12px 0";
+  const idx = shuffle(item.o.map((_,k)=>k));
+  card.innerHTML = `<div class="qhead"><span class="num">${String(i+1).padStart(2,"0")}</span>
+    <div><div class="topic">${item.t}</div><div class="qtext">${item.q}</div></div></div>
+    <div class="opts">${idx.map(k=>`<label class="opt" for="q${i}-${k}"><input type="radio" name="q${i}" id="q${i}-${k}" value="${k}"><span>${item.o[k].x}</span></label>`).join("")}</div>`;
+  card.addEventListener("change", e=>{ answers[i]=+e.target.value; card.classList.add("done"); update(); });
+  quiz.appendChild(card);
+});
+const fill=document.getElementById("fill"), progText=document.getElementById("progText"), go=document.getElementById("go");
+function update(){ const n=answers.filter(a=>a!==null).length; progText.textContent=`已答 ${n} / ${Q.length}`; fill.style.width=(n/Q.length*100)+"%"; go.disabled=n<Q.length; }
+
+function score(ans){
+  const keys=Object.keys(S); const res={};
+  keys.forEach(k=>{
+    const wt=(o)=>o.s.includes(k)?1:((o.p&&o.p[k])||0);
+    const mapped=Q.map((q,i)=>i).filter(i=>Q[i].o.some(o=>o.s.includes(k)) && !Q[i].o[ans[i]].skip);
+    const hit=mapped.filter(i=>wt(Q[i].o[ans[i]])===1);
+    const part=mapped.filter(i=>{const w=wt(Q[i].o[ans[i]]); return w>0&&w<1;});
+    const miss=mapped.filter(i=>wt(Q[i].o[ans[i]])===0);
+    let sum=0, E=0, V=0;
+    mapped.forEach(i=>{
+      const opts=Q[i].o.filter(o=>!o.skip); const ws=opts.map(wt);
+      const m=ws.reduce((a,b)=>a+b,0)/ws.length; const m2=ws.reduce((a,b)=>a+b*b,0)/ws.length;
+      E+=m; V+=m2-m*m; sum+=wt(Q[i].o[ans[i]]);
+    });
+    const z = V>0 ? (sum-E)/Math.sqrt(V) : 0;
+    res[k]={pct: mapped.length? sum/mapped.length : 0, z, hit, part, miss, n:mapped.length};
+  });
+  const rank=keys.slice().sort((a,b)=>res[b].z-res[a].z);
+  const top=res[rank[0]].z, second=res[rank[1]].z;
+  const gap=top-second;
+  let tier;
+  if (top<ZT.flat) tier="flat";
+  else if (gap<ZT.close) tier="close";
+  else if (top>=ZT.strong && gap>=ZT.strongGap) tier="strong";
+  else tier="lean";
+  const low=Math.min(...keys.map(k=>res[k].z));
+  const bottoms=keys.filter(k=>res[k].z-low<0.15).sort((a,b)=>res[a].z-res[b].z);
+  return {res, rank, tier, gap, bottom:bottoms[0], bottoms};
+}
+const ZT={flat:1.6, close:0.35, strong:3.2, strongGap:1.0};
+const pctText=p=>Math.round(p*100)+"%";
+const listQ=arr=>arr.map(i=>`第 ${i+1} 題（${Q[i].t}）`).join("、");
+
+go.addEventListener("click", ()=>{
+  const r=score(answers); const R=document.getElementById("result");
+  const f=r.rank[0], fr=S[f], b=r.bottom, br=S[b];
+  const eggs=answers.map((a,i)=>Q[i].o[a].egg?{i,egg:Q[i].o[a].egg}:null).filter(Boolean);
+  const TIER={strong:"鐵桿",lean:"傾向",close:"險勝"};
+  let friendHTML;
+  if (r.tier==="flat"){
+    friendHTML=`<div class="card friend"><span class="eyebrow">你的結果</span><div class="big">${NONE.name}</div><div class="nick">稱號：${NONE.nick}</div><p>${NONE.line}</p><p class="muted">你和每一派的吻合程度，都沒有明顯超出隨機作答的範圍。</p><p><b>雖然拉不開差距，但你最接近的是${fr.name}（${fr.nick}）</b></p>${detail(f)}</div>`;
+  } else {
+    const s2=S[r.rank[1]];
+    const tierLine = r.tier==="strong" ? `你的想法和${fr.name}高度一致，而且明顯多過其他類型，這是你最自然、最穩定的業力觀。`
+      : r.tier==="close" ? `和第二名的${s2.name}（${pctText(r.res[r.rank[1]].pct)}）幾乎並列，兩種想法在你心中同樣有份量。`
+      : `你的業力觀明顯偏向${fr.name}；第二名是${s2.name}（${pctText(r.res[r.rank[1]].pct)}）。`;
+    friendHTML=`<div class="card friend"><span class="eyebrow">你的業力觀最接近・${TIER[r.tier]}</span><div class="big">${r.tier==="close"?"險勝：":""}${fr.name}</div><div class="nick">稱號：${fr.nick}　吻合度 ${pctText(r.res[f].pct)}（${r.res[f].hit.length}/${r.res[f].n} 題）</div><p>${fr.line}</p><p class="muted">${tierLine}</p>
+      ${detail(f)}
+      <p><b>你這樣想的題目：</b>${listQ(r.res[f].hit)||"無"}</p></div>`;
+  }
+  const farHTML=`<div class="card far"><span class="eyebrow">離你最遠的業力觀</span><div class="big">${br.name}</div>${r.bottoms.length>1?`<p class="muted">同樣墊底的還有${r.bottoms.slice(1).map(k=>S[k].name).join("、")}。</p>`:""}<div class="nick">稱號：${br.nick}　吻合度 ${pctText(r.res[b].pct)}</div><p>${br.line}</p>
+    ${detail(b)}
+    <p><b>你沒有這樣想的題目：</b>${listQ(r.res[b].miss)||"無"}</p></div>`;
+  const rankHTML=`<div class="card"><h3>七種業力觀的分布</h3><div class="rank">${r.rank.map(k=>`<div class="rrow ${k===f&&r.tier!=="flat"?"top":""} ${k===b?"bot":""}"><span>${S[k].name}</span><div class="rtrack"><div class="rfill" style="width:${r.res[k].pct*100}%"></div></div><span>${pctText(r.res[k].pct)}</span></div>`).join("")}</div>
+    <p class="src">吻合度＝你選了這種業力觀的題數 ÷ 它出現的題數。排名比的是「你比隨機作答多吻合多少」，所以出現次數少的類型不會因此佔便宜或吃虧，偶爾會出現百分比較低、排名卻較前面的情況。</p></div>`;
+  const eggHTML = eggs.length ? `<div class="card"><span class="eyebrow">彩蛋</span>${eggs.map(e=>`<p>第 ${e.i+1} 題你選的立場，屬於<b>${e.egg}</b>。${e.egg}留下的獨特主張太少，不列入排行。</p>`).join("")}</div>` : "";
+  const reviewHTML=`<div class="card"><h3>每一題你的想法屬於哪一種</h3><div class="review">${Q.map((q,i)=>{const o=q.o[answers[i]]; const who=(o.skip?"跳過，不計分":o.s.length?o.s.map(k=>S[k].name).join("、"):(o.egg+"（不計分）"))+(o.p?"；與"+Object.keys(o.p).map(k=>S[k].name).join("、")+"部分相容":""); return `<div><b>${i+1}. ${q.t}</b>：${who}<br><span class="muted">${o.x}</span><br><span class="src">${q.src}</span></div>`;}).join("")}</div></div>`;
+  const allHTML=`<div class="card"><h3>認識七種業力觀</h3><p class="muted">依你的吻合度排序。每一種都可以展開，看它的道理，以及佛陀在經中怎麼回應。</p><div class="schools">${r.rank.map((k,i)=>{
+    const tag = (k===f && r.tier!=="flat") ? `<span class="rk f">最接近你</span>` : (k===b ? `<span class="rk b">離你最遠</span>` : "");
+    return `<div class="school"><div class="shead"><span class="rk">第 ${i+1} 名・${pctText(r.res[k].pct)}</span><b>${S[k].name}</b><span class="muted">${S[k].nick}</span>${tag}</div>
+      <p>${S[k].line}</p><ul>${S[k].tenets.map(t=>`<li>${t}</li>`).join("")}</ul>
+      <p class="src">你們立場相同 ${r.res[k].hit.length} 題、相反 ${r.res[k].miss.length} 題（他有立場的題目共 ${r.res[k].n} 題）</p>
+      <details><summary>看說明與佛陀的回應</summary>${detail(k)}</details></div>`;}).join("")}</div></div>`;
+  R.innerHTML = friendHTML + farHTML + eggHTML + rankHTML + allHTML + reviewHTML +
+    `<div class="actions"><button id="atlas2" class="ghost">業力觀圖鑑</button><button id="copy" class="ghost">複製結果</button><button id="reset" class="ghost">重新作答</button></div><p id="copied" class="muted" style="margin:0;font-size:.85rem"></p>`;
+  R.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  document.getElementById("copy").onclick=async()=>{
+    const txt = `你的業力觀，佛陀會同意嗎？\n` + (r.tier==="flat"?`結果：${NONE.name}（${NONE.nick}）`:`我的業力觀最接近（${TIER[r.tier]}）：${fr.name}（${fr.nick}）${pctText(r.res[f].pct)}`) + `\n離我最遠：${br.name}（${br.nick}）${pctText(r.res[b].pct)}\n` + r.rank.map(k=>`${S[k].name} ${pctText(r.res[k].pct)}`).join("｜");
+    try{ await navigator.clipboard.writeText(txt); document.getElementById("copied").textContent="已複製。"; }catch(e){ document.getElementById("copied").textContent="瀏覽器不允許複製，請手動選取上方文字。"; }
+  };
+  document.getElementById("reset").onclick=()=>location.reload();
+  document.getElementById("atlas2").onclick=()=>openAtlas();
+});
+document.getElementById("key").innerHTML = Q.map((q,i)=>`<div><b>${i+1}. ${q.t}</b>　${q.q}${q.o.map(o=>`<br>・${o.x}<span class="src">　→ ${o.skip?"跳過，不計分":o.s.length?o.s.map(k=>S[k].name).join("、"):o.egg+"（不計分）"}${o.p?"；"+Object.keys(o.p).map(k=>S[k].name).join("、")+"計半題":""}</span>`).join("")}<br><span class="src">${q.src}</span></div>`).join("");
+update();
+
+const GLOSS={
+  PAST:{term:"「宿」是過去，「作」是所做的事，「因」是原因：認為現在的一切苦樂，都以過去所做的事為唯一的原因。中阿含《度經》譯作「宿命造」。",
+    origin:"增支部 3.61 列為佛陀破斥的三種見解之一。中部 101 裡持這種看法的是耆那教徒，他們因此用苦行來「燒盡」舊業。",
+    say:["這是你上輩子欠他的。","都是業障，受完就還清了。","造了就一定要受，逃不掉。"]},
+  GOD:{term:"「尊」指至高的主宰（經中指自在天），「祐」是護佑、安排：認為人的苦樂，都出自主宰者的安排。中阿含《度經》譯作「尊祐造」。",
+    origin:"增支部 3.61 破斥的三種見解之二，經中指以自在天為創造者的婆羅門思想。",
+    say:["老天爺自有安排。","這是上天給你的考驗。","誠心求，就會得到保佑。"]},
+  CHANCE:{term:"「無因」就是沒有原因。經中的說法是「無因無緣」：苦樂的發生沒有原因、也沒有條件，只是碰巧。",
+    origin:"增支部 3.61 破斥的三種見解之三。長部 2 裡，末伽梨瞿舍利也說，眾生的染污與清淨「無因無緣」。",
+    say:["就是剛好碰上了。","倒楣而已，別想太多。","世界本來就沒有道理可講。"]},
+  FATE:{term:"這裡的「宿命」是命定的意思：一切早有定數，和你做了什麼無關。它常和宿作因論混為一談；差別在於，宿命論連業都不需要，命運本身就決定了一切。",
+    origin:"長部 2《沙門果經》裡，邪命外道的末伽梨瞿舍利說：眾生要在輪迴裡流轉固定的時間，像拋出去的線團，線放完了自然停下；聰明人和愚人都一樣，修行改變不了。",
+    say:["命中注定。","八字就是這樣，認了吧。","該來的總會來。"]},
+  MAT:{term:"「此生論」是這份測驗取的名字，指只看這一生、不談前世來世的想法。經中最徹底的版本叫「斷見」：人死後一切斷滅，沒有來世，善惡也沒有果報。",
+    origin:"長部 2 裡，阿耆多翅舍欽婆羅主張：人由地、水、火、風組成，死後各自回歸，布施、祭祀都沒有果報。測驗裡的「此生論」溫和得多，多半是重視這一生的實際後果。",
+    say:["人死如燈滅。","做人實在一點就好，不用想來世。","做錯事就去道歉、彌補，比求神拜佛有用。"]},
+  LEDGER:{term:"這也是這份測驗取的名字：把善業、惡業想成一本帳，功德是存款、業障是負債，兩邊可以互相抵銷。",
+    origin:"經中沒有哪一個學派這樣主張，這是現代民間很普遍的想法。最接近的經文是增支部 3.100《鹽塊經》：佛陀反駁「造多少業，就一定受多少報」的說法。",
+    say:["多做善事可以消災。","功德迴向給冤親債主，業障就消了。","點燈、放生，累積福報。"]},
+  BUD:{term:"「緣起」是佛陀的核心教法：一切現象都依條件而生起，條件改變，結果也跟著改變。「緣起業論」是這份測驗取的名字，指把業放在緣起裡來看：業是很重要的條件，但只是條件之一。",
+    origin:"這是佛陀自己在經中的業論。增支部 6.63 說「我說思即是業」：決定業的，是行動背後的意圖。",
+    say:["業是一個條件，不是判決書。","同樣做錯一件事，心胸寬廣的人，受到的影響比較輕。","與其追究前世，不如看清現在的念頭。"]}
+};
+const GROUPS=[
+  {h:"增支部 3.61 裡，佛陀破斥的三種見解",p:"佛陀說，這三種說法推到最後，都會讓人覺得努力沒有用。",k:["PAST","GOD","CHANCE"]},
+  {h:"《沙門果經》裡的兩位外道",p:"佛陀時代的六位知名外道老師中，有兩位的主張，到今天還很常見。",k:["FATE","MAT"]},
+  {h:"現代民間的想法",p:"古代沒有這個學派，今天卻很普遍。",k:["LEDGER"]},
+  {h:"佛陀自己的業論",p:"",k:["BUD"]}
+];
+const PAIRS=[
+  ["宿作因論 vs 緣起業論","兩者都承認過去的業。差別在於：宿作因論說過去的業是唯一的原因，所以人只能承受；緣起業論說業是條件之一，現在的心和行動也是條件，所以結果可以改變。"],
+  ["宿作因論 vs 宿命論","名字裡都有「宿」。宿作因論的定數，來自你自己過去做的事；宿命論的定數不靠業，命運本身就是定的。"],
+  ["無因論 vs 緣起業論","兩者都不會把每件事都怪到前世。差別在於：無因論說事情沒有原因；緣起業論說原因很多，只是不一定看得見。"],
+  ["尊祐論 vs 佛教的祈福","佛教也有祈福、迴向。差別在於：經中的佛菩薩是指路的人，不是安排命運的主宰；增支部 5.43 說，長壽、快樂、生天，都不能靠祈求得到。"]
+];
+function entryHTML(k){ const x=S[k], g=GLOSS[k], d=DETAIL[k];
+  return `<details class="entry" id="atlas-${k}"><summary><b>${x.name}</b><span class="muted">稱號：${x.nick}</span><span class="sline">${x.line}</span><span class="more">展開說明</span></summary><div class="body">
+    <p><b>名字怎麼來</b></p><p>${g.term}</p>
+    <p><b>出自哪裡</b></p><p>${g.origin}</p>
+    <p><b>平常會聽到的說法</b></p><ul class="say">${g.say.map(s=>`<li>「${s}」</li>`).join("")}</ul>
+    <p><b>核心主張</b></p><ul>${x.tenets.map(t=>`<li>${t}</li>`).join("")}</ul>
+    <p><b>這個想法的道理</b></p><p>${d.why}</p>
+    <p><b>佛陀會怎麼看</b></p><p>${d.buddha}</p>
+    <p class="src">經典出處：${x.texts}</p></div></details>`; }
+document.getElementById("atlasBody").innerHTML = GROUPS.map(G=>`<section class="agroup"><h3>${G.h}</h3>${G.p?`<p class="muted">${G.p}</p>`:""}${G.k.map(entryHTML).join("")}</section>`).join("")+
+  `<section class="agroup"><h3>容易搞混的幾組</h3><div class="pairs">${PAIRS.map(([a,b])=>`<div class="pair"><b>${a}</b><p>${b}</p></div>`).join("")}</div></section>`;
+const atlas=document.getElementById("atlas");
+let atlasReturn=null;
+function openAtlas(k){ atlasReturn=document.activeElement; atlas.classList.add("open"); document.body.style.overflow="hidden";
+  if(k){ const el=document.getElementById("atlas-"+k); el.open=true; requestAnimationFrame(()=>el.scrollIntoView({block:"start"})); } else atlas.scrollTop=0;
+  document.getElementById("closeAtlas").focus({preventScroll:true}); }
+function closeAtlas(){ atlas.classList.remove("open"); document.body.style.overflow=""; if(atlasReturn) atlasReturn.focus({preventScroll:true}); }
+document.getElementById("openAtlas").onclick=()=>openAtlas();
+document.getElementById("closeAtlas").onclick=closeAtlas;
+document.querySelectorAll("button.chip").forEach(b=>b.onclick=()=>openAtlas(b.dataset.k));
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&atlas.classList.contains("open")) closeAtlas(); });
+</script>
+</body>
+</html>
