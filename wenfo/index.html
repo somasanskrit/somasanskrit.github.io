@@ -538,9 +538,15 @@ function finale2(){
  document.getElementById('next').onclick=finale3;document.getElementById('again').onclick=()=>newGame();
 }
 function recDetail(){return `<div class="box"><h3>你的三世</h3>${st.rec.map(r=>`<div style="margin:.8em 0">${recHead(r)}${(r.notes||[]).map(n=>`<br><small>・${n}</small>`).join('')}${r.story&&recKind(r)!=='refuse'?`<p class="desc" style="margin-top:.4em;opacity:.9">${r.story}</p>`:''}</div>`).join('')}</div>`}
+// 結局對應的文章；沒有合適文章的結果不列，也就不會顯示
+const NEXT_READ={
+  wrong:[["/p/112/", "三法印的迷思：如何分辨真正佛法與相似法？"]],
+  right:[["/p/133/", "當聖者在身旁，我們能否認出來呢？"]]
+};
+const nextRead=(...ks)=>{ const L=ks.flatMap(k=>NEXT_READ[k]||[]); return L.length?`<p class="nextread">接著讀：${L.map(([u,t])=>`<a href="${u}" target="_blank" rel="noopener" style="color:inherit;text-underline-offset:3px">〈${t}〉</a>`).join("、")}</p>`:""; };
 function finale3(){
  const route=st.b!==null?S[2].branch[st.b].note.split('，')[0]:'';
- card.innerHTML=`<div class="k">終章 · ${MODE()}</div><h2>你走過的三世</h2><p class="desc">第一世，人人都可能被稱為佛。第二世，人人都可能穿著佛弟子的袈裟。第三世，人人都可能使用佛教的經典與語言。你在第二世走的是${route}。</p>${recDetail()}${journey()}<p class="desc">到了今天，說法的人可能說，這是通靈收到的訊息，是某位強大的存在親口傳下的，是菩薩在夢裡告訴他的，甚至來自別的星球。</p><p class="desc">包裝會越來越多，判準卻從來沒有變過：不因為是誰說的，就相信那是正法。看他說的是什麼、做的是什麼，最後又把你帶向哪裡：苦，是不是依緣而生、依緣而滅。</p><p class="hint">你一共遇見了 ${st.met} 位老師，${st.wrong?`其中有 ${st.wrong} 世，你皈依的不是佛法。`:'沒有一次皈依錯。'}</p>${tendBox()}<div class="acts"><button class="no" id="back">回到上一頁</button><button class="go" id="again">再走一次</button></div><div class="box" style="margin-top:16px"><p class="desc" style="margin:0 0 6px">這部遊戲，是月下譯經人的作品之一。平時我也在做經典的梵漢對照與白話翻譯，寫早期佛教的考據文章。</p><p class="desc" style="margin:0 0 6px">謝謝一路支持的朋友，讓這些事可以持續做下去。</p><p class="src">想看更多：<a href="https://vocus.cc/salon/695a25fbfd8978000147fecf/about" style="color:inherit;text-decoration:underline" target="_blank" rel="noopener">方格子</a>｜<a href="https://portaly.cc/soma_sanskrit" style="color:inherit;text-decoration:underline" target="_blank" rel="noopener">Portaly</a></p></div>${codex()}`;
+ card.innerHTML=`<div class="k">終章 · ${MODE()}</div><h2>你走過的三世</h2><p class="desc">第一世，人人都可能被稱為佛。第二世，人人都可能穿著佛弟子的袈裟。第三世，人人都可能使用佛教的經典與語言。你在第二世走的是${route}。</p>${recDetail()}${journey()}<p class="desc">到了今天，說法的人可能說，這是通靈收到的訊息，是某位強大的存在親口傳下的，是菩薩在夢裡告訴他的，甚至來自別的星球。</p><p class="desc">包裝會越來越多，判準卻從來沒有變過：不因為是誰說的，就相信那是正法。看他說的是什麼、做的是什麼，最後又把你帶向哪裡：苦，是不是依緣而生、依緣而滅。</p><p class="hint">你一共遇見了 ${st.met} 位老師，${st.wrong?`其中有 ${st.wrong} 世，你皈依的不是佛法。`:'沒有一次皈依錯。'}</p>${tendBox()}${st.rec.every(r=>recKind(r)==='home')?'':nextRead(st.wrong?'wrong':'right')}<div class="acts"><button class="no" id="back">回到上一頁</button><button class="go" id="again">再走一次</button></div><div class="box" style="margin-top:16px"><p class="desc" style="margin:0 0 6px">這部遊戲，是月下譯經人的作品之一。平時我也在做經典的梵漢對照與白話翻譯，寫早期佛教的考據文章。</p><p class="desc" style="margin:0 0 6px">謝謝一路支持的朋友，讓這些事可以持續做下去。</p><p class="src">想看更多：<a href="https://vocus.cc/salon/695a25fbfd8978000147fecf/about" style="color:inherit;text-decoration:underline" target="_blank" rel="noopener">方格子</a>｜<a href="https://portaly.cc/soma_sanskrit" style="color:inherit;text-decoration:underline" target="_blank" rel="noopener">Portaly</a></p></div>${codex()}`;
  document.getElementById('again').onclick=()=>newGame();document.getElementById('back').onclick=finale2;
 }
 newGame();

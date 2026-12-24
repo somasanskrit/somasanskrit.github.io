@@ -1136,6 +1136,15 @@ tell:['傳話的人','你多半在替人把話帶到。有些話很重，你還�
 const ZM={hand:25.5,ask:21.6,still:25.2,tell:18.7},ZD={hand:4.4,ask:3.8,still:4.2,tell:4.2};
 async function askName(){say('經文兩次寫到你。兩次，都沒有寫你的名字。','你可以在這裡寫下來。');
  S.nm=await live(ok=>{const d=document.createElement('form');d.className='nm';d.innerHTML='<input id="nmi" maxlength="12" aria-label="你的名字" placeholder="名字或暱稱" autocomplete="off"><button>寫上</button>';log.append(d);d.onsubmit=e=>{e.preventDefault();ok($('nmi').value.trim())};act.innerHTML='';btn('不寫了，就叫「一比丘」').onclick=()=>ok('')})}
+// 結局對應的文章；沒有合適文章的結果不列，也就不會顯示
+const NEXT_READ={
+  hand:[["/p/044/", "給陪在病床旁的你，一起為病人祝福——藥師灌頂真言"]],
+  ask:[["/p/163/", "如何檢驗與判斷佛法？6大佛教常見的判準解析"]],
+  still:[["/p/082/", "日常生活中的靜心練習：以呼吸為基礎的心靈平靜法"]],
+  tell:[["/p/160/", "說法經驗的紀錄：諸行無常，是生滅法"]],
+  maha:[["/p/114/", "我好怕死後下地獄、變成餓鬼或動物，該怎麼辦？"]]
+};
+const nextRead=(...ks)=>{ const L=ks.flatMap(k=>NEXT_READ[k]||[]); return L.length?`<p class="nextread">接著讀：${L.map(([u,t])=>`<a href="${u}" target="_blank" rel="noopener" style="color:var(--acc);text-underline-offset:3px">〈${t}〉</a>`).join("、")}</p>`:""; };
 async function finale(all){chap('結集的門外');tone('dusk');
  paint(`<path d="M-100 206 Q60 120 200 110 Q340 120 500 206 V400 H-100Z" fill="#5a3a4c"/><path d="M130 206 Q200 130 270 206 V236 H130Z" fill="#2a1a24"/><path d="M168 236 V188 Q200 160 232 188 V236Z" fill="#7a5230"/><path d="M200 172 V236" stroke="#3a2110" stroke-width="2"/><path d="M-100 236 H500 V400 H-100Z" fill="#7a4a3a"/>`+M(290,284,.98,{sit:1,r:rb[0]}),{sun:[70,70,24,'#ffcf8a'],l:'山上的石窟，門關著，你坐在外面'});
  say('結集的地方，在山上的石窟。','進去的五百個人，都是已經把路走完的人。阿難是最後一個進去的。',S.e.seats?'你找了一下，舍利弗，目犍連。然後你才想起來。':'','你不是。門在你面前關上了。','你在門外坐下來，等。');await next('天黑了，又亮了');
@@ -3065,7 +3074,7 @@ async function ending(){AG=1;save(12);await step(12,'y5',async()=>{await chapter
  const nm=S.nm;
  say('');log.innerHTML='';const p=document.createElement('p');p.style.cssText='font-size:24px;line-height:1.7;font-weight:700;margin:6px 0 14px';p.textContent=`阿難與${nm||'一比丘'}垂淚而行，入拘尸城。`;log.append(p);
  add('佛陀走了以後，留下來的人，把他說過的話一句一句記住，傳給下一個人。','傳到後來，就傳到了你手上。','<q>不要放逸。</q>');
- await next();log.innerHTML='<p class="s">這是一部遊戲。以《長阿含・遊行經》卷二到卷四為主線，融入《雜阿含》《中阿含》《增壹阿含》和《四分律》的故事。佛陀說的話依原文改寫成白話；法樂的故事出自南傳《法句經》註釋書。「經文圖鑑」裡，每一場都寫了哪些是經文、哪些是遊戲加的。結集時責備阿難的事，出自律藏的記載，不在這部經裡。</p><p class="s">月下譯經人 Soma　<a href="https://vocus.cc/salon/695a25fbfd8978000147fecf/about" target="_blank" rel="noopener">方格子</a>　<a href="https://portaly.cc/soma_sanskrit" target="_blank" rel="noopener">Portaly</a></p>';log.scrollTop=0;
+ await next();log.innerHTML=nextRead(S.z,innerMaha()?'maha':'')+'<p class="s">這是一部遊戲。以《長阿含・遊行經》卷二到卷四為主線，融入《雜阿含》《中阿含》《增壹阿含》和《四分律》的故事。佛陀說的話依原文改寫成白話；法樂的故事出自南傳《法句經》註釋書。「經文圖鑑」裡，每一場都寫了哪些是經文、哪些是遊戲加的。結集時責備阿難的事，出自律藏的記載，不在這部經裡。</p><p class="s">月下譯經人 Soma　<a href="https://vocus.cc/salon/695a25fbfd8978000147fecf/about" target="_blank" rel="noopener">方格子</a>　<a href="https://portaly.cc/soma_sanskrit" target="_blank" rel="noopener">Portaly</a></p>';log.scrollTop=0;
  S.done=1;save(12);act.innerHTML='';btn('再走一次','go').onclick=()=>play(-1);btn('再看一次我的結局').onclick=async()=>{await endCard(S.z,'關上')};btn('經文圖鑑：經裡是怎麼寫的').onclick=()=>book();btn('選一章來玩').onclick=menu}
 
 /* ---------- shell ---------- */

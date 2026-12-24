@@ -201,6 +201,15 @@ function detail(k){
   const d=DETAIL[k], x=S[k];
   return `<p><b>經中的比喻</b></p><p>${d.simile}</p><p><b>什麼會餵養它</b></p><p>${d.feed}</p><p><b>什麼能讓它消退</b></p><p>${d.starve}</p><p><b>可以試試看</b></p><ul>${d.tips.map(t=>`<li>${t}</li>`).join("")}</ul><p><b>經中的人物</b></p><p>${d.figure}</p><p class="src">經典出處：${x.texts}</p>`;
 }
+// 結局對應的文章；沒有合適文章的結果不列，也就不會顯示
+const NEXT_READ={
+  KAMA:[["/p/062/", "從女菩薩來聊聊：根律儀，不只是出家人的修行"]],
+  BYAP:[["/p/119/", "一起來讀《慈經》"]],
+  UDDH:[["/p/110/", "一夜賢者偈"],["/p/061/", "知錯、認錯，不要把每個錯都壓在心上懲罰自己"]],
+  VICI:[["/p/043/", "佛教兩千年留下的驗證工具"]],
+  NONE:[["/p/134/", "明明知道許多道理，為什麼遇到事情時，卻常常做不到？"]]
+};
+const nextRead=(...ks)=>{ const L=ks.flatMap(k=>NEXT_READ[k]||[]); return L.length?`<p class="nextread">接著讀：${L.map(([u,t])=>`<a href="${u}" target="_blank" rel="noopener" style="color:var(--accent);text-underline-offset:3px">〈${t}〉</a>`).join("、")}</p>`:""; };
 const NONE = {name:"沒有特別突出的卡點", nick:"五蓋輪流來訪的人", line:"五蓋在你身上都出現過，但沒有哪一個特別突出。這很常見：多數人的障礙會隨著時期和處境輪替。過一陣子可以再測一次，看看哪一個開始變得明顯。"};
 
 const SK={x:"這題都不太像我（跳過，不計分）",s:[],skip:true};
@@ -353,7 +362,7 @@ go.addEventListener("click", ()=>{
   const TIER={strong:"鐵桿",lean:"傾向",close:"險勝"};
   let friendHTML;
   if (r.tier==="flat"){
-    friendHTML=`<div class="card friend"><span class="eyebrow">你的結果</span><div class="big">${NONE.name}</div><div class="nick">稱號：${NONE.nick}</div><p>${NONE.line}</p><p class="muted">你和每一派的吻合程度，都沒有明顯超出隨機作答的範圍。</p><p><b>雖然拉不開差距，但出現最多的是${fr.name}（${fr.nick}）</b></p>${detail(f)}</div>`;
+    friendHTML=`<div class="card friend"><span class="eyebrow">你的結果</span><div class="big">${NONE.name}</div><div class="nick">稱號：${NONE.nick}</div><p>${NONE.line}</p><p class="muted">你和每一派的吻合程度，都沒有明顯超出隨機作答的範圍。</p><p><b>雖然拉不開差距，但出現最多的是${fr.name}（${fr.nick}）</b></p>${detail(f)}${nextRead("NONE")}</div>`;
   } else {
     const s2=S[r.rank[1]];
     const tierLine = r.tier==="strong" ? `${fr.name}在你的作答中特別突出，明顯多過其他四蓋，是目前最常擋住你的那一蓋。`
@@ -361,7 +370,7 @@ go.addEventListener("click", ()=>{
       : `你最常被${fr.name}卡住；第二名是${s2.name}（${pctText(r.res[r.rank[1]].pct)}）。`;
     friendHTML=`<div class="card friend"><span class="eyebrow">你最主要的卡點・${TIER[r.tier]}</span><div class="big">${r.tier==="close"?"險勝：":""}${fr.name}</div><div class="nick">稱號：${fr.nick}　吻合度 ${pctText(r.res[f].pct)}（${r.res[f].hit.length}/${r.res[f].n} 題）</div><p>${fr.line}</p><p class="muted">${tierLine}</p>
       ${detail(f)}
-      <p><b>出現它的題目：</b>${listQ(r.res[f].hit)||"無"}</p></div>`;
+      <p><b>出現它的題目：</b>${listQ(r.res[f].hit)||"無"}</p>${nextRead(f)}</div>`;
   }
   const farHTML=`<div class="card far"><span class="eyebrow">目前最不困擾你的</span><div class="big">${br.name}</div>${r.bottoms.length>1?`<p class="muted">同樣墊底的還有${r.bottoms.slice(1).map(k=>S[k].name).join("、")}。</p>`:""}<div class="nick">稱號：${br.nick}　吻合度 ${pctText(r.res[b].pct)}</div><p>${br.line}</p>
     ${detail(b)}

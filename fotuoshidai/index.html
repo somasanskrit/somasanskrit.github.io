@@ -201,6 +201,18 @@ function detail(k){
   const d=DETAIL[k], x=S[k];
   return `<p><b>他怎麼看自己</b></p><p>${d.self}</p><p><b>佛典與其他學派怎麼描述他</b></p><p>${d.other}</p><p><b>主要主張</b></p><ul>${x.tenets.map(t=>`<li>${t}</li>`).join("")}</ul><p class="src">資料來源：${x.texts}</p><p class="src">後來：${x.today}</p>`;
 }
+// 結局對應的文章；沒有合適文章的結果不列，也就不會顯示
+const NEXT_READ={
+  BUD:[["/p/030/", "十二因緣，不只是理論：一個可以操作的日常練習"]],
+  JAIN:[["/jiedu/08/", "「業障消完，才能解脫？」"]],
+  AJIV:[["/jiedu/14/", "該來的就是會來，沒用啦。真是如此嗎？"]],
+  AJIT:[["/jiedu/11/", "「一切都是因果報應」"]],
+  PURA:[["/jiedu/11/", "「一切都是因果報應」"]],
+  SANJ:[["/p/117/", "佛教的見解與執著：擺脫束縛的智慧"]],
+  BRAH:[["/p/059/", "馬車、駕駛，與那個被偷換的乘客"]],
+  NONE:[["/jiedu/11/", "「一切都是因果報應」"]]
+};
+const nextRead=(...ks)=>{ const L=ks.flatMap(k=>NEXT_READ[k]||[]); return L.length?`<p class="nextread">接著讀：${L.map(([u,t])=>`<a href="${u}" target="_blank" rel="noopener" style="color:var(--accent);text-underline-offset:3px">〈${t}〉</a>`).join("、")}</p>`:""; };
 const NONE = {name:"看不出明顯傾向", nick:"遊方的求道者", line:"每位老師的道場你都去聽過，卻沒有一位能把你留下。佛陀時代很多出家人正是這樣，四處參訪，直到遇見真正說服自己的那一位。"};
 
 const Q = [
@@ -1216,7 +1228,7 @@ go.addEventListener("click", ()=>{
   const TIER={strong:"鐵桿",lean:"傾向",close:"險勝"};
   let friendHTML;
   if (r.tier==="flat"){
-    friendHTML=`<div class="card friend"><span class="eyebrow">你的結果</span><div class="big">${NONE.name}</div><div class="nick">稱號：${NONE.nick}</div><p>${NONE.line}</p><p class="muted">你和每一派的吻合程度，都沒有明顯超出隨機作答的範圍。</p><p><b>雖然拉不開差距，但最接近你的是${fr.name}（${fr.nick}）</b></p>${detail(f)}</div>`;
+    friendHTML=`<div class="card friend"><span class="eyebrow">你的結果</span><div class="big">${NONE.name}</div><div class="nick">稱號：${NONE.nick}</div><p>${NONE.line}</p><p class="muted">你和每一派的吻合程度，都沒有明顯超出隨機作答的範圍。</p><p><b>雖然拉不開差距，但最接近你的是${fr.name}（${fr.nick}）</b></p>${detail(f)}${nextRead("NONE")}</div>`;
   } else {
     const s2=S[r.rank[1]];
     const tierLine = r.tier==="strong" ? `你和${fr.name}的立場高度一致，而且明顯領先第二名，如果活在那個時代，你很可能會成為他的弟子。`
@@ -1224,7 +1236,7 @@ go.addEventListener("click", ()=>{
       : `你明顯會被${fr.name}吸引；第二名是${s2.name}（${pctText(r.res[r.rank[1]].pct)}）。`;
     friendHTML=`<div class="card friend"><span class="eyebrow">最容易把你吸引走的老師・${TIER[r.tier]}</span><div class="big">${r.tier==="close"?"險勝：":""}${fr.name}</div><div class="nick">稱號：${fr.nick}　吻合度 ${pctText(r.res[f].pct)}（${r.res[f].hit.length}/${r.res[f].n} 題）</div><p>${fr.line}</p><p class="muted">${tierLine}</p>
       ${detail(f)}
-      <p><b>你們想法相同的題目：</b>${listQ(r.res[f].hit)||"無"}</p></div>`;
+      <p><b>你們想法相同的題目：</b>${listQ(r.res[f].hit)||"無"}</p>${nextRead(f)}</div>`;
   }
   const farHTML=`<div class="card far"><span class="eyebrow">你最不可能跟隨的老師</span><div class="big">${br.name}</div>${r.bottoms.length>1?`<p class="muted">同樣墊底的還有${r.bottoms.slice(1).map(k=>S[k].name).join("、")}。</p>`:""}<div class="nick">稱號：${br.nick}　吻合度 ${pctText(r.res[b].pct)}</div><p>${br.line}</p>
     ${detail(b)}

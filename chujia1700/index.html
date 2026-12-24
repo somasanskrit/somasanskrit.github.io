@@ -397,6 +397,15 @@ function nextInOrder(id){
   if(id==="gaya") return "council";
   const k=ORDER.indexOf(id); return k>=0 && k<ORDER.length-1 ? ORDER[k+1] : null;
 }
+// 結局對應的文章；沒有合適文章的結果不列，也就不會顯示
+const NEXT_READ={
+  MADH:[["/p/075/", "從實體化問題談起：我理解的中觀"]],
+  SARV:[["/p/040/", "從南北傳共有經典來看各傳承差異"]],
+  THER:[["/p/040/", "從南北傳共有經典來看各傳承差異"]],
+  HAR:[["/p/081/", "停止爭論的關鍵：聖者出現未必能解決，真正的和合之道在於共創條件"]],
+  VIN:[["/p/113/", "比丘可以有自己的錢嗎？從漢傳、藏傳談金錢戒與現代僧團"]]
+};
+const nextRead=(...ks)=>{ const L=ks.flatMap(k=>NEXT_READ[k]||[]); return L.length?`<p class="nextread">接著讀：${L.map(([u,t])=>`<a href="${u}" target="_blank" rel="noopener" style="color:var(--saffron);text-underline-offset:3px">〈${t}〉</a>`).join("、")}</p>`:""; };
 function renderEnding(){
   const rk=rankSchools(eb), key=rk[0][0], sec=rk[1][0];
   const st=decideStyle(score), sn=styleName(st,key), S=STYLES[st], E=ENDINGS[key];
@@ -418,6 +427,7 @@ function renderEnding(){
     ${last?`<h3><span class="label">最後一站</span>　約西元 1200 年</h3><p>${SCENES.fall.choices[last.i].you}</p>`:""}
     <div class="bars">${Object.keys(T).sort((a,b)=>score[b]-score[a]).map(k=>`<div class="bar ${k===st?"top":""}"><span>${T[k].name}</span><div class="track"><div class="fill" style="width:${max?score[k]/max*100:0}%"></div></div><span>${score[k]}</span></div>`).join("")}</div>
     <p class="src">守律：${T.VIN.short}；隨方：${T.ADA.short}；出離：${T.STR.short}；和合：${T.HAR.short}。</p>
+    ${nextRead(key,sn==="論師"?"":st)}
     <h3>你的選擇與歷史</h3>
     <div class="recap">${picks.map(p=>{const s=SCENES[p.id]; return `<div><p><b>${s.title}</b>（${s.era}）</p><p>你選擇：${s.choices[p.i].t}</p></div>`;}).join("")}</div>
     <div class="actions"><button class="ghost" id="copy">複製我的結局</button><button class="ghost" id="again">重新走一次</button></div>

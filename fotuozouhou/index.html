@@ -3895,6 +3895,7 @@ function renderEnd(){
    <p class="muted">你已經解鎖 ${u.size}／${ALLKEYS?ALLKEYS.size:"?"} 個結局。</p>
    ${starred.length?`<p><b>和當時多數人選得一樣</b>：${starred.length} 個場景裡有 ${matched} 個。</p>`:""}
    ${S.last?`<h3>像你這樣的人後來</h3><p>${LAST.fate}</p>`:S.minor?`<h3>像你這樣的人後來</h3><p>${MINOR.fate}</p>`:S.hermit?`<h3>像你這樣的人後來</h3><p>${HERMIT.fate}</p>`:`<h3>${TRACK[S.line]}後來</h3><p>${LINES[S.line].fate}</p>`}
+   <p class="nextread">接著讀：<a href="/p/127/" target="_blank" rel="noopener" style="color:var(--saffron);text-underline-offset:3px">〈部派分裂（三）擱置優越敘事後，能學到什麼？〉</a></p>
    <h3>其他部派後來</h3><p>同一個時代，其他部派各有各的命運：有的延續到今天，有的把律傳到了遠方，有的慢慢併進大乘或大寺院，有的只在別人的記載裡留下幾行字。</p><button class="ghost" id="atlasE">打開部派圖鑑</button>
    <h3>你一路上的選擇</h3>
    <div class="recap">${S.picks.map(p=>`<div><p><b>${actLabel(p.act)}・${p.title}</b></p><p>你選擇：${esc(p.t)}${p.hasStar&&p.match?"　★ 與當時多數人相同":""}</p>${p.src?`<p class="src">${p.src}</p>`:""}</div>`).join("")}</div>

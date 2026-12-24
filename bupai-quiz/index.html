@@ -295,6 +295,14 @@ function detail(k){
   const prof = P ? `<p class="muted">${P.sys}</p><p><b>「${P.quote}」</b></p><p>${P.you}</p>${P.arc.map(([a,b])=>`<p><b>${a}</b>　${b}</p>`).join("")}<p><b>相關的人</b>　${P.people}</p>` : "";
   return prof+`<p><b>核心思想</b></p><p>${d.core}</p><p><b>特色</b></p><ul>${d.feat.map(t=>`<li>${t}</li>`).join("")}</ul>${d.extra?`<p>${d.extra}</p>`:""}<p class="src">代表文獻：${x.texts}</p><p class="src">今天：${x.today}</p>`;
 }
+// 結局對應的文章；沒有合適文章的結果不列，也就不會顯示
+const NEXT_READ={
+  MADH:[["/p/075/", "從實體化問題談起：我理解的中觀"]],
+  EARLY:[["/p/030/", "十二因緣，不只是理論：一個可以操作的日常練習"]],
+  SARV:[["/p/040/", "從南北傳共有經典來看各傳承差異"]],
+  THER:[["/p/040/", "從南北傳共有經典來看各傳承差異"]]
+};
+const nextRead=(...ks)=>{ const L=ks.flatMap(k=>NEXT_READ[k]||[]); return L.length?`<p class="nextread">接著讀：${L.map(([u,t])=>`<a href="${u}" target="_blank" rel="noopener" style="color:var(--accent);text-underline-offset:3px">〈${t}〉</a>`).join("、")}</p>`:""; };
 const NONE = {name:"看不出明顯特點", nick:"遊方沙門", line:"每家都聽，誰也不跟。你的立場散在各派之間，沒有一派特別突出。這在部派時代其實很常見：很多比丘同住一寺，卻持不同的見解。"};
 
 const Q = [
@@ -1572,7 +1580,7 @@ go.addEventListener("click", ()=>{
     friendHTML=`<div class="card friend"><span class="eyebrow">你最大的朋友・${TIER[r.tier]}</span><div class="big">${r.tier==="close"?"險勝：":""}${fr.name}</div><div class="nick">稱號：${fr.nick}　吻合度 ${pctText(r.res[f].pct)}（${r.res[f].hit.length}/${r.res[f].n} 題）</div><p>${fr.line}</p><p class="muted">${tierLine}</p>${kidLine}${mixLine}
       ${(()=>{ const L=sameList(f); return L.length?`<p><b>你和${fr.name}都這樣想：</b></p>${liList(L.slice(0,6))}${L.length>6?`<p class="muted">另外還有 ${L.length-6} 題，你們的立場也相同。</p>`:""}`:""; })()}
       ${YNOTE[f]?`<p class="muted">${YNOTE[f]}</p>`:""}
-      <details><summary>認識${fr.name}</summary>${detail(f)}</details></div>`;
+      <details><summary>認識${fr.name}</summary>${detail(f)}</details>${nextRead(f)}</div>`;
   }
   const farHTML=`<div class="card far"><span class="eyebrow">可能和你差異最大的</span><div class="big">${br.name}</div>${r.bottoms.length>1?`<p class="muted">同樣墊底的還有${r.bottoms.slice(1).map(k=>S[k].name).join("、")}。</p>`:""}<div class="nick">稱號：${br.nick}　吻合度 ${pctText(r.res[b].pct)}</div><p>${br.line}</p>
     ${(()=>{ const L=diffList(b); return L.length?`<p><b>${br.name}和你想的不一樣，他們認為：</b></p>${liList(L.slice(0,3))}`:""; })()}
