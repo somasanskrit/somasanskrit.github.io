@@ -76,3 +76,22 @@ mark{background:light-dark(#ffe7b8,#5c4a1c);color:inherit;border-radius:2px}#sre
 @media(max-width:759px){.band{padding-block:32px}.hero.band{min-height:0;padding-block:34px}.hero .deva{display:none}.hero h1{font-size:32px}.hero p{font-size:16px;margin:12px 0 20px}.new li:nth-child(n+4){display:none}.doors{gap:12px}.doors a{padding:18px 20px}.doors h2{font-size:21px;margin:0}.doors p{display:none}.doors .s{padding-top:6px;font-size:14px;color:var(--soft)}
 .rows a{padding:16px 0}.rows h3{font-size:19px;order:0}.rows .n{order:1;align-self:center}.rows .d{order:2;font-size:15px;line-height:1.6}}
 .crumb{font-size:14px;color:var(--soft)}.crumb a{display:inline-block;padding:6px 0;text-underline-offset:4px}.grp h2{overflow-wrap:anywhere}
+.moonlit{position:relative;overflow:hidden;background:linear-gradient(#111c36,#1b2c52)}
+.moonlit>.in{position:relative}
+.yue{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff09 0 1px,#0000 1px 64px)}
+.yue svg{position:absolute;left:0;bottom:0;width:100%;height:42%}
+.yue i{position:absolute;width:116px;height:116px;border-radius:50%;right:max(9vw,calc(50% - 540px));top:52px;background:radial-gradient(circle at 42% 40%,#fffaf0,#eadfc2);box-shadow:0 0 50px 12px #f4ecd455,0 0 190px 90px #a9bce82e;animation:rise 2.4s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(46px)}}
+.works{padding-bottom:0}
+.wk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.wk a{text-decoration:none;display:flex;flex-direction:column}
+.wk .pic{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:3px;background:#15233f}
+.wk img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease-out}
+.wk a:hover img{transform:scale(1.035)}.wk a:hover h3{text-decoration:underline;text-underline-offset:5px}
+.wk .pic b{position:absolute;inset:auto 0 0;height:25%;display:flex;align-items:center;justify-content:center;font:400 clamp(27px,2.3vw,33px)/1.6 "Tiro Devanagari Sanskrit",serif;color:#f1ead6;white-space:nowrap}
+.wk .k{display:block;color:var(--seal);font-weight:500;font-size:15px;margin-top:14px}.wk .k i{font-style:normal;color:var(--soft);font-weight:400;margin-left:10px}
+.wk h3{font-size:22px;font-weight:700;margin:2px 0 6px}.wk p{font-size:15px;color:var(--soft)}.wk small,.moonlit .deva small{font-family:"Tiro Devanagari Sanskrit","Noto Sans TC","PingFang TC",sans-serif}.wk small{display:block;font-size:15px;margin-top:8px;color:var(--soft)}
+@media(max-width:899px){.wk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:599px){.yue i{width:60px;height:60px;right:26px;top:30px;box-shadow:0 0 30px 8px #f4ecd444,0 0 100px 50px #a9bce826}
+.wk{grid-template-columns:minmax(0,1fr);gap:0}.wk a{display:grid;grid-template-columns:116px minmax(0,1fr);gap:16px;border-top:1px solid var(--line);padding:16px 0}
+.wk .pic{align-self:start;aspect-ratio:1}.wk img{object-position:top}.wk .pic b{display:none}.wk .k{margin-top:0}.wk h3{font-size:20px}}
