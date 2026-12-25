@@ -16,8 +16,24 @@
 ## 網站入口
 
 - [關於 Soma](https://somasanskrit.github.io/about/): 在做什麼、怎麼做
+- [閱讀路線](https://somasanskrit.github.io/luxian/): 用一個問題帶到下一篇，適合推薦給不知道從哪讀起的人
 - [全部文章](https://somasanskrit.github.io/all/): 依分類排列
 - [RSS](https://somasanskrit.github.io/feed.xml): 最新 20 篇免費文章
+
+## 閱讀路線
+
+依順序讀，前一篇會帶出後一篇的問題。
+
+- 知道要放下，為什麼做不到？ [明明知道許多道理，為什麼遇到事情時，卻常常做不到？](https://somasanskrit.github.io/p/134.md) → [遇到煩惱，不是只有忍耐這個選項](https://somasanskrit.github.io/p/143.md) → [從社群互動一起來看看身見在哪裡](https://somasanskrit.github.io/p/053.md) → [破身見不是否定自己：給初學者的非我練習入門](https://somasanskrit.github.io/p/048.md) → [譯經人的修行筆記：從失敗中體悟佛法](https://somasanskrit.github.io/p/159.md)
+- 滑一下手機，心就被帶走了？ [被叼走的鵪鶉：今天離開自己的地盤了嗎？](https://somasanskrit.github.io/p/064.md) → [從女菩薩來聊聊：根律儀，不只是出家人的修行](https://somasanskrit.github.io/p/062.md) → [戒，不止是外在，更是內心的修持](https://somasanskrit.github.io/p/057.md) → [知錯、認錯，不要把每個錯都壓在心上懲罰自己](https://somasanskrit.github.io/p/061.md)
+- 苦是怎麼一步一步來的？ [十二因緣順推：這台機器是怎麼運轉的](https://somasanskrit.github.io/p/038.md) → [十二因緣逆推：從有感的苦往回走](https://somasanskrit.github.io/p/039.md) → [十二因緣，不只是理論：一個可以操作的日常練習](https://somasanskrit.github.io/p/030.md) → [沒有愛取，人還怎麼生活？從《月喻經》到質多羅長者](https://somasanskrit.github.io/p/109.md) → [解脫的人，看世界任何事物都一樣嗎？](https://somasanskrit.github.io/p/106.md) → [解脫者真的沒有感受與念頭嗎？](https://somasanskrit.github.io/p/135.md)
+- 如果沒有我，那是誰在過日子？ [擺脫「我就是爛」的負面標籤](https://somasanskrit.github.io/p/138.md) → [故事中的我](https://somasanskrit.github.io/p/068.md) → [馬車、駕駛，與那個被偷換的乘客](https://somasanskrit.github.io/p/059.md) → [合一思想與身見](https://somasanskrit.github.io/p/049.md) → [「無我」的兩種理解：龍樹的中觀切入點與「真我」的迷思](https://somasanskrit.github.io/p/093.md) → [空≠不存在](https://somasanskrit.github.io/p/021.md)
+- 怕業障、怕死後，該怎麼辦？ [業障是什麼？早期經典中的「業障」與現代誤解](https://somasanskrit.github.io/p/100.md) → [我好怕死後下地獄、變成餓鬼或動物，該怎麼辦？](https://somasanskrit.github.io/p/114.md) → [佛隨念—其實最早不是指口誦唸佛](https://somasanskrit.github.io/p/165.md) → [六隨念：六種能融入日常生活的佛法修行](https://somasanskrit.github.io/p/164.md) → [日常生活中的靜心練習：以呼吸為基礎的心靈平靜法](https://somasanskrit.github.io/p/082.md)
+- 大家都說自己對，我該怎麼判斷？ [佛教兩千年留下的驗證工具](https://somasanskrit.github.io/p/043.md) → [如何檢驗與判斷佛法？6大佛教常見的判準解析](https://somasanskrit.github.io/p/163.md) → [三法印的迷思：如何分辨真正佛法與相似法？](https://somasanskrit.github.io/p/112.md) → [一套幫你拆解「教法為什麼會不一樣」的思考工具](https://somasanskrit.github.io/p/084.md) → [《小空經》的「空」與般若系的「空」，是同一件事嗎？](https://somasanskrit.github.io/p/085.md)
+- 有神通、很多人追隨，就可以相信嗎？ [佛陀也被魔恐嚇過？佛陀教我們如何面對神聖權威](https://somasanskrit.github.io/p/131.md) → [該相信神通與神界權威，還是可驗證的道路與方法？](https://somasanskrit.github.io/p/073.md) → [如果末法時代真的有救世主出現，你怎麼知道他是真的？](https://somasanskrit.github.io/p/092.md) → [他方國土能不能解決我們現在「不知道誰講得對」的問題？](https://somasanskrit.github.io/p/086.md)
+- 怎麼看出一個人真的有修行？ [看到光，就等於開悟嗎？](https://somasanskrit.github.io/p/096.md) → [我們怎麼分辨實修者呢?](https://somasanskrit.github.io/p/153.md) → [當我們以為自己知道開悟的樣子](https://somasanskrit.github.io/p/144.md) → [當聖者在身旁，我們能否認出來呢？](https://somasanskrit.github.io/p/133.md) → [什麼是善知識？以及該如何判斷是不是善知識？](https://somasanskrit.github.io/p/052.md) → [修定時，應該尋找什麼樣的善知識？](https://somasanskrit.github.io/p/069.md)
+- 學佛，到底要走到哪裡？ [為什麼越認真學佛，反而越不知道自己在修什麼？](https://somasanskrit.github.io/p/041.md) → [什麼是解脫？該怎麼做？不同時代的人答案不同](https://somasanskrit.github.io/p/142.md) → [解脫道這條線：四果](https://somasanskrit.github.io/p/035.md) → [北傳這條線：菩薩道（用十地系統來看）](https://somasanskrit.github.io/p/036.md) → [是大師？還是大濕？認證機制消失之後，我們靠什麼判斷？](https://somasanskrit.github.io/p/037.md) → [如何知道自己開悟？一起來看看佛陀留下的「檢驗法」](https://somasanskrit.github.io/p/094.md)
+- 大乘如果不是佛說的，還值得學嗎？ [當我對大乘的歷史真實性產生疑問，還能繼續修學大乘嗎？](https://somasanskrit.github.io/p/162.md) → [大乘非佛說：一套跨傳統的判經方法論](https://somasanskrit.github.io/p/067.md) → [關於判經考證的想法，並再談談大乘非佛說的問題](https://somasanskrit.github.io/p/070.md) → [如果歷史上可能不存在，它就沒有價值了嗎？以維摩詰經為例](https://somasanskrit.github.io/p/079.md) → [真理、誤解與「我」，我們追求的究竟是什麼？－一個對話的延伸](https://somasanskrit.github.io/p/080.md) → [停止爭論的關鍵：聖者出現未必能解決，真正的和合之道在於共創條件](https://somasanskrit.github.io/p/081.md)
 
 ## 佛學小知識
 
