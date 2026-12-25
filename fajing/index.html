@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>法鏡自照</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@400;600&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+/* 版式構想：經題籤直書標題 + 單欄經卷；淺色為白紙墨書，深色為紺紙金泥 */
+:root{
+  --paper:#eceef1;
+  --leaf:#f7f8fa;
+  --ink:#1c2442;
+  --muted:#5a6178;
+  --line:#c9ced8;
+  --gold:#8f6a1f;
+  --good:#2f6b4f;
+  --warn:#9a4a1c;
+  --font-display:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB",serif;
+  --font-body:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --font-pali:"EB Garamond","Garamond","Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#11162c;--leaf:#182040;--ink:#e8d9ad;--muted:#a3a8c2;--line:#2e3864;
+    --gold:#d6ab4c;--good:#8fcfa8;--warn:#f0a070;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#11162c;--leaf:#182040;--ink:#e8d9ad;--muted:#a3a8c2;--line:#2e3864;
+  --gold:#d6ab4c;--good:#8fcfa8;--warn:#f0a070;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:40px 20px 80px}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;text-wrap:balance;margin:0}
+.pali{font-family:var(--font-pali);font-style:italic;letter-spacing:.01em}
+a{color:var(--gold)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* 開卷 */
+.head{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:start}
+.slip{writing-mode:vertical-rl;font-family:var(--font-display);font-size:64px;line-height:1;letter-spacing:.18em;
+  padding:22px 14px;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:4px;background:var(--leaf);color:var(--ink)}
+.slip small{display:block;font-size:17px;letter-spacing:.3em;color:var(--muted);margin-right:10px}
+.lede h2{font-size:28px;margin-bottom:12px}
+.lede p{margin:0 0 12px;max-width:62ch}
+.lede .meta{color:var(--muted);font-size:15px}
+.rules{display:grid;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.rules li{padding-left:18px;position:relative;font-size:15.5px;color:var(--muted)}
+.rules li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:1px;background:var(--gold)}
+.start{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:10px 22px;cursor:pointer;font-family:var(--font-display);font-size:18px;letter-spacing:.1em}
+.btn:hover{background:var(--gold);border-color:var(--gold)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold);background:transparent}
+.btn[disabled]{opacity:.35;cursor:default}
+
+/* 作答 */
+.stage{margin-top:44px}
+.prog{display:flex;gap:4px;margin-bottom:18px}
+.prog span{flex:1;height:3px;background:var(--line)}
+.prog span.on{background:var(--gold)}
+.sec{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+.sec h3{font-size:22px}
+.sec .count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.secnote{font-size:15px;color:var(--muted);margin:8px 0 22px;max-width:64ch}
+.q{font-size:20px;line-height:1.7;margin:0 0 6px}
+.qnote{font-size:14.5px;color:var(--muted);margin:0 0 16px;max-width:64ch}
+.qnote p{margin:8px 0 0}
+.defs{list-style:none;margin:4px 0 0;padding:12px 14px;display:grid;gap:8px;border-left:2px solid var(--gold);background:var(--leaf)}
+.defs b{font-family:var(--font-display);color:var(--ink);font-size:16px;margin-right:2px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:28px 1fr;gap:10px;text-align:left;background:var(--leaf);border:1px solid var(--line);padding:12px 14px;cursor:pointer;line-height:1.6}
+.opt:hover{border-color:var(--gold)}
+.opt .k{font-family:var(--font-pali);color:var(--muted);font-size:15px;padding-top:1px}
+.opt[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold)}
+.opt[aria-pressed="true"] .k{color:var(--gold)}
+.src{margin-top:16px;font-size:13.5px;color:var(--muted)}
+.src a{margin-right:8px}
+.nav{display:flex;justify-content:space-between;margin-top:22px;gap:12px}
+
+/* 結果 */
+.result{margin-top:44px}
+.verdict{border-top:2px solid var(--gold);border-bottom:1px solid var(--line);padding:22px 0 20px;display:grid;gap:6px}
+.verdict .eyebrow{font-size:14px;color:var(--muted);letter-spacing:.12em}
+.verdict h2{font-size:44px;line-height:1.2}
+.verdict .pali{font-size:20px;color:var(--gold)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chip{font-size:13.5px;border:1px solid var(--line);padding:2px 10px;color:var(--muted)}
+.chip.flag{border-color:var(--warn);color:var(--warn)}
+.cols{display:grid;grid-template-columns:200px 1fr;gap:32px;margin-top:28px}
+.ladder{list-style:none;margin:0;padding:0;display:grid;gap:4px;align-content:start}
+.ladder li{font-family:var(--font-display);font-size:15.5px;padding:6px 10px;border-left:3px solid var(--line);color:var(--muted)}
+.ladder li.pair{margin-top:6px}
+.ladder li.cur{border-left-color:var(--gold);color:var(--ink);background:var(--leaf);font-weight:700}
+.ladder li .pl{display:block;font-family:var(--font-pali);font-style:italic;font-size:12.5px;font-weight:400}
+.body h3{font-size:20px;margin:26px 0 8px}
+.body h3:first-child{margin-top:0}
+.body p{margin:0 0 10px;max-width:64ch}
+.fet{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin:6px 0 4px}
+.fet div{border:1px solid var(--line);padding:8px 10px;background:var(--leaf);font-size:14.5px;display:grid;gap:2px}
+.fet b{font-family:var(--font-display);font-weight:700;font-size:16px}
+.fet i{font-style:normal;font-size:13px}
+.st-cut i{color:var(--good)} .st-cut{border-color:var(--good)!important}
+.st-thin i{color:var(--gold)}
+.st-loose i{color:var(--gold)}
+.st-on i{color:var(--warn)}
+.st-na i{color:var(--muted)}
+.fetlegend{font-size:13px;color:var(--muted)}
+.reasons{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.reasons li{display:grid;grid-template-columns:22px 1fr;font-size:15.5px}
+.reasons li .m{font-family:var(--font-pali)}
+.reasons li.ok .m{color:var(--good)} .reasons li.no .m{color:var(--warn)}
+.flags{border-left:3px solid var(--warn);padding:10px 14px;background:var(--leaf);font-size:15.5px}
+.flags p{margin:0 0 6px}
+.note{font-size:15px;color:var(--muted)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.copied{font-size:14px;color:var(--good);align-self:center}
+
+/* 出處 */
+.sources{margin-top:56px;border-top:1px solid var(--line);padding-top:18px}
+.sources h3{font-size:18px;margin-bottom:8px}
+.sources ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 18px;font-size:14px}
+.sources li span{color:var(--muted)}
+.foot{margin-top:22px;font-size:13.5px;color:var(--muted);max-width:66ch}
+.hidden{display:none!important}
+
+@media (max-width:640px){
+  .head{grid-template-columns:1fr;gap:20px}
+  .slip{writing-mode:horizontal-tb;font-size:40px;padding:14px 18px;letter-spacing:.2em;justify-self:start}
+  .slip small{display:inline;margin:0 0 0 12px;font-size:15px;letter-spacing:.2em}
+  .cols{grid-template-columns:1fr}
+  .verdict h2{font-size:36px}
+  .q{font-size:18.5px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .card-in{animation:rise .28s ease-out}
+  @keyframes rise{from{transform:translateY(6px);opacity:.4}to{transform:none;opacity:1}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="head" id="intro">
+  <div class="slip" aria-hidden="true">法鏡<small>自照</small></div>
+  <div class="lede">
+    <h2>依早期經典，照一照自己走到哪一段</h2>
+    <p>《長部・大般涅槃經》(DN 16，漢譯《長阿含・遊行經》) 裡，世尊為弟子說「法鏡」：聖弟子具足這面鏡子所照的條件，就可以自己記說「我是入流者」。這份測驗把這面鏡子，連同 SN 25、MN 70、SA 843、五上下分結與 MN 112 的判準，拆成可以逐題對照的問題。</p>
+    <p class="meta">七部，最多 45 題，依作答逐關開放；大多數人約 15 分鐘。每題標出經典依據。</p>
+    <ul class="rules">
+      <li>各關有先後。三結、五下分結、五上分結是累進的，前一關未過，後面的題目就不出現。</li>
+      <li>第一部的六題只問日常經驗。它們會在後面幾關拿來交叉核對，結果頁會說明。</li>
+      <li>「向一來」以上的道位，早期經典多半只列名（四雙八輩）。這裡以「前果已具，下一組結已實際鬆動」作為操作定義，結果頁會標明。</li>
+      <li>這是自照用的鏡子，不是認證。經典裡連僧團長老都曾看錯人 (SN 22.89)，自稱得最上智者也要經詰問 (MN 112)。</li>
+    </ul>
+    <div class="start">
+      <button class="btn" id="startBtn" type="button">開始作答</button>
+      <span class="meta" id="resumeNote"></span>
+    </div>
+  </div>
+</header>
+
+<section class="stage hidden" id="quiz" aria-live="polite">
+  <div class="prog" id="prog"></div>
+  <div id="card"></div>
+  <div class="nav">
+    <button class="btn ghost" id="backBtn" type="button">上一題</button>
+    <button class="btn ghost" id="restartBtn1" type="button">重新開始</button>
+  </div>
+</section>
+
+<section class="result hidden" id="result"></section>
+
+<section class="sources" id="sources">
+  <h3>本測驗引用的經典</h3>
+  <ul id="srcList"></ul>
+  <p class="foot">本頁只供自照，不用來評量他人。AN 6.44 中世尊勸阿難不要輕易評量他人，評量他人者自損。漢譯對應經依 SuttaCentral 對照；SN 25 的漢譯對應本頁未列。</p>
+</section>
+
+</div>
+
+<script>
+/*LOGIC-START*/
+const S = {
+  dn16:["DN 16 大般涅槃經","https://suttacentral.net/dn16"],
+  da2:["DA 2 遊行經","https://suttacentral.net/da2"],
+  sn25:["SN 25.1 眼","https://suttacentral.net/sn25.1"],
+  mn70:["MN 70 枳吒山邑","https://suttacentral.net/mn70"],
+  ma195:["MA 195 阿濕貝經","https://suttacentral.net/ma195"],
+  sn555:["SN 55.5 舍利弗","https://suttacentral.net/sn55.5"],
+  sa843:["SA 843","https://suttacentral.net/sa843"],
+  sa644:["SA 644","https://suttacentral.net/sa644"],
+  sn4810:["SN 48.10 分別（二）","https://suttacentral.net/sn48.10"],
+  sn4843:["SN 48.43 Sāketa","https://suttacentral.net/sn48.43"],
+  mn41:["MN 41 薩羅村","https://suttacentral.net/mn41"],
+  an663:["AN 6.63 洞達","https://suttacentral.net/an6.63"],
+  sn5524:["SN 55.24 薩羅迦尼（一）","https://suttacentral.net/sn55.24"],
+  sa647:["SA 647","https://suttacentral.net/sa647"],
+  mn44:["MN 44 有明小經","https://suttacentral.net/mn44"],
+  mn48:["MN 48 憍賞彌","https://suttacentral.net/mn48"],
+  an34:["AN 3.4 過失","https://suttacentral.net/an3.4"],
+  snp21:["Snp 2.1 寶經","https://suttacentral.net/snp2.1"],
+  sn5611:["SN 56.11 轉法輪","https://suttacentral.net/sn56.11"],
+  sa379:["SA 379 轉法輪經","https://suttacentral.net/sa379"],
+  sn131:["SN 13.1 爪尖","https://suttacentral.net/sn13.1"],
+  sn5540:["SN 55.40 難提","https://suttacentral.net/sn55.40"],
+  dn6:["DN 6 摩訶梨","https://suttacentral.net/dn6"],
+  sa797:["SA 797 沙門果","https://suttacentral.net/sa797"],
+  an386:["AN 3.86 學（一）","https://suttacentral.net/an3.86"],
+  mn64:["MN 64 摩羅迦大經","https://suttacentral.net/mn64"],
+  ma205:["MA 205 五下分結經","https://suttacentral.net/ma205"],
+  sn45180:["SN 45.180 上分結","https://suttacentral.net/sn45.180"],
+  sn2289:["SN 22.89 差摩","https://suttacentral.net/sn22.89"],
+  sa103:["SA 103 差摩經","https://suttacentral.net/sa103"],
+  an97:["AN 9.7 須達婆","https://suttacentral.net/an9.7"],
+  mn112:["MN 112 六淨","https://suttacentral.net/mn112"],
+  ma187:["MA 187 說智經","https://suttacentral.net/ma187"],
+  an859:["AN 8.59 八人","https://suttacentral.net/an8.59"],
+  an644:["AN 6.44 鹿子母講堂","https://suttacentral.net/an6.44"]
+};
+
+const SECTIONS = [
+  {t:"第一部・日常觀照", n:"先不談修證。這六題只問過去一個月實際發生的事，照實作答即可，不必替自己打分。"},
+  {t:"第二部・四入流分", n:"SA 843 與 SN 55.5：舍利弗答世尊，入流之前的四個條件是親近善士、聽正法、內正思惟、法次法向。", s:["sa843","sn555"]},
+  {t:"第三部・隨信與隨法", n:"SN 25.1：對六處等法「信受、勝解」者為隨信行；「以慧審察而忍可」者為隨法行；「如是知、如是見」者為入流。MN 70 補充二者都具足五根。", s:["sn25","mn70","ma195"]},
+  {t:"第四部・法鏡", n:"三結（身見、戒禁取、疑）已斷，成就四不壞淨與聖戒，經中稱為入流者。見地相關的題目都要達到最後一個選項；戒、發露與心的安定另有標準，結果頁會逐項列出。五戒沿用第三部的作答，在這一關改用聖所愛戒的標準判讀。", s:["dn16","da2","sa843","sa644"]},
+  {t:"第五部・貪瞋癡薄", n:"DN 6 與 AN 3.86：三結盡，貪、瞋、癡薄，名為一來，一來此世而究竟苦邊。比較的基準是你自己確立入流之前。", s:["dn6","sa797","an386"]},
+  {t:"第六部・五下分結", n:"MN 64：五下分結是身見、疑、戒禁取、欲貪、瞋恚。後兩者斷盡為不來。AN 3.86 說不來者戒、定已圓滿。", s:["mn64","ma205","an386"]},
+  {t:"第七部・五上分結與六淨", n:"五上分結是色貪、無色貪、慢、掉舉、無明。MN 112 說，有人自稱得最上智時，不應稱可，也不應否定，要逐項詰問。以下就是這種詰問。", s:["sn45180","sn2289","sa103","an97","mn112","ma187"]}
+];
+
+const FREQ = [["經常，而且會持續一段時間",0],["有，但通常很快放下",1],["極少，而且很輕微",2],["完全沒有，一次也沒有",3]];
+const PL = a => [[a,0],["沒有，但有幾次差點，或是靠硬忍住",1],["沒有，偶爾需要刻意提醒自己",2],["沒有，而且不需要刻意，自然不會去做",3]];
+const DEG  = [["和那時差不多",0],["稍微減少",1],["明顯減弱",2],["只偶爾生起，微弱，很快就消失",3]];
+
+const Q = [
+  // 0 日常
+  {id:"C1",sec:0,t:"遇到塞車、被插隊、別人失約或說話冒犯時，心裡是否升起過不耐、煩躁或不悅？哪怕只有一瞬間。",o:FREQ},
+  {id:"C2",sec:0,t:"面對美食、好看的人事物、舒服的觸感時，心裡是否升起過喜愛、想要多一點的念頭？哪怕很細微。",o:FREQ},
+  {id:"C3",sec:0,t:"被稱讚或被批評時，心裡是否出現過「我比較好」「我比較差」或「我跟他差不多」這類比較？",o:FREQ},
+  {id:"C4",sec:0,t:"安靜坐著、什麼也不做時，心是否有細微的浮動，想找點事做，或念頭一串接一串？",o:FREQ},
+  {id:"C5",sec:0,t:"是否說過不實的話？包括社交場合的客套假話，或為了方便而推託。",o:[["說過好幾次",0],["偶爾",1],["一兩次，事後很快察覺並修正",2],["沒有",3]]},
+  {id:"C6",sec:0,t:"你是否希望來世生到更好的地方（天界、淨土、更好的人間），或喜愛禪定中的寂靜喜樂、想一直安住其中？",o:[["很希望，或很喜愛",0],["有一些",1],["很淡",2],["完全沒有這種樂著",3]]},
+  // 1 四入流分
+  {id:"F1",sec:1,t:"親近善士：你是否有可以親近、請益的善知識（具戒、具正見的師長或法友），並且實際與之往來？",s:["sa843"],o:[["沒有",0],["有，但很少往來",1],["有，定期往來",2],["有，長期受教，並以其言行為鏡",3]]},
+  {id:"F2",sec:1,t:"聽聞正法：你接觸佛法（聽聞、閱讀經典）的情況是？",s:["sa843"],o:[["幾乎沒有",0],["偶爾",1],["規律地",2],["規律，並以原典或可信的傳承為主，能分辨什麼是法",3]]},
+  {id:"F3",sec:1,t:"內正思惟（如理作意）：面對生活經驗時，你是否會依法思惟其無常、苦、無我，或追溯它的因緣？",s:["sa843","sn555"],o:[["幾乎不會",0],["想到時才會",1],["經常會",2],["已成習慣，連情緒正在起的當下也能",3]]},
+  {id:"F4",sec:1,t:"法次法向：你是否把所學的法落實在戒、定、慧的行持中？",n:"「法次法向」(dhammānudhammappaṭipatti) 是依法而行，與下一部的「隨法行」(dhammānusārī) 是兩個不同的詞。",s:["sa843","sn555"],o:[["主要停在知識層面",0],["部分落實",1],["大多落實",2],["生活以此為軸心",3]]},
+  // 2 隨信 / 隨法
+  {id:"T1",sec:2,t:"SN 25 列出：眼耳鼻舌身意、色聲香味觸法、六識、六觸、六受、六想、六思、六愛、六界、五蘊，全都是無常、變易、異分的。你對這整份清單的態度最接近哪一項？",s:["sn25"],o:[["其中有些我認為不是無常，例如意識本身或覺知",0,""],["還不確定，或時信時疑",1,""],["我信受並決意依此而行，雖然未必都已想透",3,"faith"],["我以智慧逐項審察，確認它們經得起檢驗，因而接受",3,"wisdom"],["我已親自知見它們確實如此",3,"seen"]]},
+  {id:"T2",sec:2,t:"有沒有任何東西，例如本心、覺性、真我、靈魂、純粹的覺知，是你認為不在無常之內的？",n:"本題依 SN 25 與相應部〈蘊相應〉的範圍：凡屬六處、五蘊者都在其內。如果你採用如來藏等後期體系的詮釋，這題反映的是兩種體系判準的差異，不代表修行高下。",s:["sn25"],o:[["有",0],["說不上來，但傾向有",1],["沒有",3]]},
+  {id:"G1",sec:2,t:"五根之一・信：你對「佛陀確實覺悟、這條路走得通」的信，平常是什麼狀態？",n:"信根是信如來的菩提 (SN 48.10)，是對覺悟者的信，不是對神祕力量的信。MN 70 說，隨信行與隨法行都已具足五根。SN 48.43 說五根與五力是同一組法，換個角度看而已，所以接下來五題也同時涵蓋五力。",s:["sn4810","sa647","mn70","sn4843"],o:[["對佛陀是否真的覺悟、這條路是否走得通，常常沒有把握",0],["平常相信，但讀到批評或遇到挫折時會動搖",1],["穩定地相信，偶爾有疑問，但不影響修行",2],["遇到質疑、低潮或別人的反駁，這份信都不動搖",3]]},
+  {id:"G2",sec:2,t:"五根之二・精進：對已經生起的不善念、還沒生起的善念，你平常怎麼處理？",n:"精進根就是四正勤：已生的不善令斷，未生的不善令不生，未生的善令生，已生的善令增長 (SN 48.10)。",s:["sn4810"],o:[["很少主動處理，多半任它來去",0],["想到才做，狀態好時才有力",1],["大多時候會察覺並放下不善念，也會刻意培養善念",2],["不論狀態好壞都持續，懈怠來時也能接著用力",3]]},
+  {id:"G3",sec:2,t:"五根之三・念：日常生活裡，你對身體、感受、心念的覺察是什麼狀態？",n:"念根就是四念處：觀身、受、心、法 (SN 48.10)。",s:["sn4810"],o:[["多半被念頭和情緒帶著走，事後才發現",0],["修習時有，回到日常就常常忘記",1],["日常裡經常能覺察，雖然仍會失念",2],["情緒強烈時也能看清楚，很少完全被帶走",3]]},
+  {id:"G4",sec:2,t:"五根之四・定：平常靜坐或專心做事時，你的心能安定到什麼程度？",n:"SN 48.10 以四禪說明定根；法鏡則形容聖戒「能導向定」(samādhisaṃvattanika)。入流之前是否必須先得禪那，經文與後代傳統說法不一。本題在這一部只做記錄，到法鏡那一關才要求心已能收攝，也不以禪那為門檻。",s:["sn4810","dn16"],o:[["常常散亂，很難收攝",0],["能短暫專注，但容易被打斷",1],["能穩定專注一段時間，偶爾有明顯的寂靜或喜樂",2],["能進入初禪或以上",3]]},
+  {id:"G5",sec:2,t:"五根之五・慧：對生滅、苦從哪裡來、怎麼止息，你的理解是什麼狀態？",n:"慧根是具足觀生滅之慧，如實知四聖諦 (SN 48.10)。",s:["sn4810"],o:[["主要停在知識層面",0],["偶爾在經驗中看見生滅，但很快又回到習慣的看法",1],["經常在經驗中看見生起與滅去，也看得出苦從哪裡來",2],["苦生起的當下就看得見它的因，這份理解不隨情境改變",3]]},
+  {id:"L1",sec:2,t:"不殺生：過去一年，你是否結束過任何生命？包括蚊子、蟑螂、螞蟻等小生物。",n:"接下來五題逐條問五戒，作答會用在兩個地方：這一部依 SN 25.1，看是否「不能造作墮地獄、畜生、餓鬼的業」；法鏡那一關再依聖所愛戒，看是否已經沒有故意違犯、持守已經自然。AN 6.63 說「我說思即是業」，所以這裡以「是否故意」為主軸，不小心造成的不算違犯。用殺蟲劑、捕蚊燈，或請別人代為處理，算故意。",s:["sn25","an663","dn16"],o:[["有，故意的，出於厭惡或瞋心，事後也不覺得有什麼",0],["有，故意的（例如順手打蚊子），但事後會在意、後悔",1],["沒有故意；只有不小心造成的，或是起了念頭但忍住了",2],["沒有，偶爾需要提醒自己",3],["沒有，而且很自然就不會去做",4]]},
+  {id:"L2",sec:2,t:"不與取：過去一年，你是否拿過不屬於你、也沒有得到同意的東西？",n:"包括盜版軟體或影音、找錯錢沒有歸還、公物私用、逃票、報帳灌水、借了不還。",o:[["有，故意的，事後也不覺得有什麼",0],["有，多半是上面這類灰色地帶，事後會在意",1],["沒有故意；只有疏忽造成的（忘了歸還、算錯），發現後就處理了",2],["沒有，偶爾需要提醒自己",3],["沒有，而且很自然就不會去做",4]]},
+  {id:"L3",sec:2,t:"不邪淫：過去一年，你是否有過不正當的性關係？",n:"經中指與受父母、親族保護的人，或已有配偶、伴侶的人發生關係 (MN 41)；現代在家戒一般也包括背著伴侶與他人發生關係。這一條沒有「細小」的情形，發生過就選第一項。",s:["mn41"],o:[["有，不論事後是否後悔",0],["沒有發生，但有過越界的曖昧，或差一點發生",1],["沒有，有過動念，靠刻意忍住",2],["沒有，偶爾需要提醒自己",3],["沒有，而且很自然就不會去做",4]]},
+  {id:"L4",sec:2,t:"不妄語：過去一年，你是否故意說過不實的話？",n:"包括社交場合的客套假話、為了推託而編的理由、誇大或隱瞞重要事實、在文件或報帳上寫不實的內容。記錯、說錯不算。",o:[["有，為了自己的利益故意騙人，事後也不覺得有什麼",0],["有，多半是客套話、推託這類小謊，事後會在意",1],["沒有故意說謊；只有記錯、說錯，發現後會更正",2],["沒有，偶爾需要提醒自己",3],["沒有，而且很自然就不會去做",4]]},
+  {id:"L5",sec:2,t:"不飲酒：過去一年，你是否喝過酒，或用過會讓人失去清明的物質？",o:[["有，喝到失控，或用過讓人失去清明的物質",0],["有喝，但沒有失控，例如應酬或聚會時小酌",1],["沒有喝，但有幾次是勉強推掉的",2],["沒有，偶爾需要提醒自己",3],["沒有，而且很自然就不會去做",4]]},
+  {id:"P1",sec:2,t:"你走上這條路，最主要是因為？",s:["mn70"],o:[["對佛陀的信敬與親近感",0,"faith"],["審察教理之後，確認它說得對",0,"wisdom"],["兩者都有，分不出哪個為主",0,"both"]]},
+  {id:"P2",sec:2,t:"讀到一段自己還不理解的經文時，你通常？",o:[["先信受，相信日後會懂",0,"faith"],["先擱置，等自己能檢驗之後再接受",0,"wisdom"],["看情況，有些先信受，有些先擱置",0,"both"]]},
+  {id:"P3",sec:2,t:"在低潮時撐住你修行的，主要是？",o:[["對佛陀、師長的信心與愛敬",0,"faith"],["對法義的理解，知道這條路為什麼走得通",0,"wisdom"],["兩者都有，缺一不可",0,"both"]]},
+  // 3 入流
+  {id:"S1",sec:3,t:"身見：檢視色、受、想、行、識，你是否仍認為其中、其外或其背後有一個「我」？",n:"MN 44 列出二十種身見：視色為我、我有色、色在我中、我在色中，其餘四蘊亦然。注意：經中的入流者仍可能有「我」的感受（見第七部），斷的是「見」。",s:["mn44"],o:[["我認為確實有一個真正的我",0],["理智上接受無我，但說不上親自見過",1],["曾有某種洞見，但「有我」的見解在某些時刻仍會回來",2],["「五蘊中有我」這個見解已經無法再成立；「我」的感受與習氣仍可能生起",3]]},
+  {id:"S2",sec:3,t:"疑：你對佛、法、僧，對苦集滅道，對緣起，還有沒有疑？",o:[["常有疑",0],["偶爾會疑",1],["不疑，但那是靠信心壓住的",2],["疑已經不起，因為自己見到了",3]]},
+  {id:"S3",sec:3,t:"戒禁取：你是否認為某種儀式、誓願、持咒、苦行或特定修法，本身就能帶來清淨或解脫？",o:[["是，有某些做法本身就能解脫",0],["說不上來",1],["道理上不這麼認為，但對某些修法仍有「做了才保險」的依附",2],["清楚知道戒與修法是助道，不再依附它們本身",3]]},
+  {id:"S4",sec:3,t:"法眼淨：你是否曾直接見到「凡所有集法，皆是滅法」(yaṃ kiñci samudayadhammaṃ, sabbaṃ taṃ nirodhadhammaṃ)？",s:["sn5611","sa379"],o:[["沒有",0],["在概念上理解",1],["有過深刻的體驗，但不確定是不是這個",2],["清楚無疑，而且此後看一切的方式不可逆地改變了",3]]},
+  {id:"S5",sec:3,t:"不壞淨：你對佛、法、僧的信，是什麼性質？",n:"SA 843：入流者成就於佛、於法、於僧不壞淨 (aveccappasāda)。",s:["sa843","sn555"],o:[["會隨情緒或外境起伏",0],["大致穩定，但曾經動搖",1],["穩定，但主要建立在信任上",2],["建立在親自所見上，不會因任何人或任何論證而動搖",3]]},
+    {id:"S7",sec:3,t:"做錯事之後，你通常怎麼處理？",n:"Snp 2.1 說具見者「不可能覆藏」自己身、語、意所作的惡；AN 3.4 說智者見過失為過失，並如法彌補。MN 48 描述的是有對象時的完整形式：迅速向導師或有智的同梵行者發露。身邊沒有可以說的善知識，不算覆藏。",s:["snp21","an34","mn48"],o:[["傾向掩飾，或替自己找理由",0],["看情況，有時會淡化",1],["知道是錯，但常拖著沒處理",1],["見過失為過失並修正，以後防護；但如果有人問起，我會猶豫要不要承認",2],["見過失為過失並修正，以後防護；有人問起會直接承認，有適當的對象時也會主動說出來",3]]},
+  // 4 一來
+  {id:"K1",sec:4,t:"和你確立入流之前相比，對感官享受的貪著如何？",o:DEG},
+  {id:"K2",sec:4,t:"和那時相比，瞋恚、不耐、怨懟如何？",o:DEG},
+  {id:"K3",sec:4,t:"和那時相比，被迷惑、被事情牽著走而不自知的情形如何？",o:DEG},
+  {id:"K4",sec:4,t:"上面三題所說的減弱，你主要是在什麼時候觀察到的？",n:"本題不影響判位。貪、瞋在定中或剛出定時會暫時伏下，只在這種時候觀察到的減弱，可能讓上面三題高估。",o:[["主要在靜坐中，或剛出定時",0],["靜坐內外都有，但日常裡比較不明顯",1],["日常生活中也一樣明顯",2]]},
+  // 5 不來
+  {id:"N1",sec:5,t:"欲貪是否已經完全不生？包括對美食、身體觸感、性吸引的任何細微樂著。",o:[["仍會生起",0],["極少生起",1],["幾乎不生，但不能確定已斷",2],["確知已斷，連細微的都沒有",3]]},
+  {id:"N2",sec:5,t:"瞋恚是否已經完全不生？包括最輕微的不耐、嫌惡、不悅。",o:[["仍會生起",0],["極少生起",1],["幾乎不生，但不能確定已斷",2],["確知已斷，連細微的都沒有",3]]},
+  {id:"N3",sec:5,t:"你能否隨意進入並安住於穩定的禪那？",n:"AN 3.86：不來者「於定圓滿」(samādhismiṃ paripūrakārī)。",s:["an386"],o:[["不能",0],["偶爾，而且不穩定",1],["大致可以",2],["能隨意入、住、出",3]]},
+  {id:"N4",sec:5,t:"你是否曾以身觸證無色界的寂靜解脫（空無邊處等）並安住其中？",n:"本題不影響判位，只用來區分 MN 70 的「身證」與「俱解脫」。",s:["mn70"],o:[["沒有",0],["有",1]]},
+  // 6 阿羅漢
+  {id:"A1",sec:6,t:"色貪、無色貪：對禪定的喜樂、對色界與無色界的存在，是否仍有任何樂著？",s:["sn45180"],o:[["明顯有",0],["有時有",1],["很淡",2],["完全沒有",3]]},
+  {id:"A2",sec:6,t:"慢：差摩比丘說，他在五取蘊中不見我、我所，卻仍有「我是」的殘留，像洗過的衣服留著皂香。你身上還有這種「我是」的氣味嗎？",s:["sn2289","sa103"],o:[["明顯有",0],["時有時無",1],["很淡",2],["完全沒有",3]]},
+  {id:"A3",sec:6,t:"掉舉：心中是否還有最細微的浮動、不安定？",s:["sn45180"],o:[["明顯有",0],["有時有",1],["很淡",2],["完全沒有",3]]},
+  {id:"A4",sec:6,t:"你是否直接知道：「生已盡，梵行已立，所作已作，不受後有」？",o:[["否",0],["有時覺得接近",1],["傾向如此，但還要推論",2],["確知，不需要推論",3]]},
+  {id:"A5",sec:6,t:"以下九件事，你是否確知自己已不可能去做：故意殺生、不與取、淫行、故意妄語、為享受而積蓄，以及因貪、因瞋、因癡、因怖畏而做錯事？",s:["an97"],o:[["不確定",0],["大部分是",1],["幾乎全部是",2],["九件都確知不可能",3]]},
+  {id:"A6",sec:6,t:"如果有人照 MN 112 的方式逐項詰問你：對見、聞、覺、知，對五取蘊、六界、內外六處，心是否都已無所執取、無所繫縛，你能逐項經得起檢驗嗎？",s:["mn112","ma187"],o:[["不能",0],["部分能",1],["大部分能",2],["每一項都能",3]]}
+];
+
+const LADDER = [
+  {k:"arahant",n:"阿羅漢",p:"arahant"},
+  {k:"p4",n:"向阿羅漢",p:"arahattāya paṭipanna"},
+  {k:"anagami",n:"不來",p:"anāgāmī",pair:1},
+  {k:"p3",n:"向不來",p:"anāgāmiphala° paṭipanna"},
+  {k:"sakadagami",n:"一來",p:"sakadāgāmī",pair:1},
+  {k:"p2",n:"向一來",p:"sakadāgāmiphala° paṭipanna"},
+  {k:"sotapanna",n:"入流",p:"sotāpanna",pair:1},
+  {k:"p1",n:"向入流・信隨行／法隨行",p:"saddhānusārī / dhammānusārī"},
+  {k:"pu",n:"凡夫",p:"puthujjana",pair:1}
+];
+
+function val(ans,id){ const q=Q.find(x=>x.id===id); const i=ans[id]; if(i===undefined) return null; return q.o[i][1]; }
+function tag(ans,id){ const q=Q.find(x=>x.id===id); const i=ans[id]; if(i===undefined) return null; return q.o[i][2]||""; }
+function mean(arr){ return arr.reduce((a,b)=>a+b,0)/arr.length; }
+const GEN=["G1","G2","G3","G4","G5"], GENN=["信","精進","念","定","慧"];
+const PRE=["L1","L2","L3","L4","L5"], PREN=["不殺生","不與取","不邪淫","不妄語","不飲酒"];
+// 五根：信、精進、念、慧都不能是「幾乎沒有」，且五項中至少三項已在日常持續作用。定根另在法鏡一關檢查。
+function genOK(ans){ const g=GEN.map(id=>val(ans,id)); if(g.some(x=>x===null)) return false; return [0,1,2,4].every(i=>g[i]>=1) && g.filter(x=>x>=2).length>=3; }
+// 五戒（0–4 分）。第三部 SN 25：沒有「故意且不悔」或失控等重大違犯（每條 ≥ 1）。
+function preBase(ans){ const p=PRE.map(id=>val(ans,id)); if(p.some(x=>x===null)) return false; return p.every(x=>x>=1); }
+// 法鏡・聖所愛戒：每條都沒有故意違犯（≥ 2），且總分 ≥ 15（平均「偶爾需要提醒」以上）。
+function preOK(ans){ const p=PRE.map(id=>val(ans,id)); if(p.some(x=>x===null)) return false; return p.every(x=>x>=2) && p.reduce((a,b)=>a+b,0)>=15; }
+
+function gates(ans){
+  const g={};
+  const T=["T1","T2"].map(id=>val(ans,id));
+  g.T = T.every(v=>v!==null) && T[0]===3 && T[1]===3 && genOK(ans) && preBase(ans);
+  const Sv=["S1","S2","S3","S4","S5","S7"].map(id=>val(ans,id));
+  g.S = g.T && Sv.every(v=>v!==null) && Sv.slice(0,5).every(x=>x===3) && Sv[5]>=2 && preOK(ans) && val(ans,"G4")>=1 && val(ans,"C5")>=2;
+  const K=["K1","K2","K3"].map(id=>val(ans,id));
+  const kIncons = (val(ans,"K1")===3 && val(ans,"C2")===0) || (val(ans,"K2")===3 && val(ans,"C1")===0);
+  g.K = g.S && K.every(v=>v===3) && !kIncons;
+  const N=["N1","N2","N3"].map(id=>val(ans,id));
+  g.N = g.K && N.every(v=>v!==null) && N[0]===3 && N[1]===3 && N[2]>=2 && val(ans,"C1")===3 && val(ans,"C2")===3;
+  const A=["A1","A2","A3","A4","A5","A6"].map(id=>val(ans,id));
+  g.A = g.N && A.every(v=>v===3) && val(ans,"C3")===3 && val(ans,"C4")===3 && val(ans,"C6")===3;
+  return g;
+}
+
+function secAllowed(sec,ans){
+  const g=gates(ans);
+  if(sec<=2) return true;
+  if(sec===3) return g.T;
+  if(sec===4) return g.S;
+  if(sec===5) return g.K;
+  if(sec===6) return g.N;
+  return false;
+}
+
+function evaluate(ans){
+  const g=gates(ans);
+  const flags=[], reasons=[];
+  const v=id=>val(ans,id);
+  const ok=(b,txt)=>reasons.push([!!b,txt]);
+
+  // 根性：信 / 法
+  let faith=0,wis=0,both=0;
+  ["T1","P1","P2","P3"].forEach(id=>{const t=tag(ans,id); if(t==="faith")faith++; if(t==="wisdom")wis++; if(t==="both")both++;});
+  const bent = (both>=2 || faith===wis) ? "both" : (wis>faith ? "wisdom" : "faith");
+
+  // 交叉檢核
+  if(v("K1")===3 && v("C2")===0) flags.push("第五部你自評貪著「只偶爾、微弱」，但第一部回報過去一個月對感官樂受的喜愛「經常且持續」。");
+  if(v("K2")===3 && v("C1")===0) flags.push("第五部你自評瞋恚「只偶爾、微弱」，但第一部回報過去一個月的不耐、煩躁「經常且持續」。");
+  if(v("N1")===3 && v("C2")!==null && v("C2")<3) flags.push("第六部你自評欲貪「確知已斷」，但第一部回報過去一個月仍有對美食、好看事物或舒服觸感的喜愛。");
+  if(v("N2")===3 && v("C1")!==null && v("C1")<3) flags.push("第六部你自評瞋恚「確知已斷」，但第一部回報過去一個月仍有不耐或不悅。");
+  if(v("A1")===3 && v("C6")!==null && v("C6")<3) flags.push("第七部你自評色貪、無色貪「完全沒有」，但第一部回報對來世善處或禪定喜樂仍有希求。");
+  if(v("A2")===3 && v("C3")!==null && v("C3")<3) flags.push("第七部你自評慢「完全沒有」，但第一部回報被稱讚或批評時仍有比較心。");
+  if(v("A3")===3 && v("C4")!==null && v("C4")<3) flags.push("第七部你自評掉舉「完全沒有」，但第一部回報靜坐時仍有細微浮動。");
+  let why="";
+  if(g.T && !g.S){
+    const SN5=["S1","S2","S3","S4","S5"], SNN=["身見","疑","戒禁取","法眼淨","不壞淨"];
+    const badView=SN5.map((id,i)=>v(id)!==3?SNN[i]:null).filter(Boolean);
+    const badPre=PRE.map((id,i)=>v(id)<2?PREN[i]:null).filter(Boolean);
+    if(v("C5")<2) badPre.push("日常不妄語");
+    const silaOK = preOK(ans) && v("C5")>=2;
+    const parts=[
+      ["見地", !badView.length, `見地（${badView.join("、")}）`],
+      ["戒", silaOK, `戒（${badPre.length?badPre.join("、"):"持守大多仍需勉強"}）`],
+      ["發露", v("S7")>=2, "發露（有過不覆藏）"],
+      ["心的安定", v("G4")>=1, "心的安定"]
+    ];
+    const pass=parts.filter(p=>p[1]).map(p=>p[0]), fail=parts.filter(p=>!p[1]).map(p=>p[2]);
+    const who = bent==="both" ? "信隨行與法隨行並重" : (bent==="wisdom" ? "法隨行" : "信隨行");
+    why = (tag(ans,"T1")==="seen" ? "你在第三部選了「已親自知見」。" : "")
+      + (pass.length ? `在${pass.join("、")}方面，你已經符合法鏡的條件；` : "")
+      + `在${fail.join("、")}方面還不夠圓滿，這是接下來可以努力的地方。`
+      + ((!badView.length && !silaOK) ? "按照部分經論，如 SN 55.24、寶經 (Snp 2.1) 這類較寬的讀法，見地已具、戒還有缺的人，可能已經算是入流；但本測驗採較嚴格的標準，以法鏡皆圓滿為準，所以判在這裡。" : "本測驗以法鏡皆圓滿為準，所以判在這裡。");
+  }
+
+  const sOthers = ["S1","S2","S3","S4","S5"].every(id=>v(id)===3) && preOK(ans) && v("S7")>=2 && v("C5")>=2;
+  if(v("L4")!==null && v("L4")>=2 && v("C5")!==null && v("C5")<=1) flags.push("第四部你自評過去一年沒有故意妄語，但第一部回報過去一個月說過不實的話（包括客套或推託）。");
+
+  if(v("K4")===0 && v("K1")!==null && mean(["K1","K2","K3"].map(v))>=1.5) flags.push("第五部所說的減弱，主要是在靜坐中或剛出定時觀察到的。貪、瞋在定中會暫時伏下，這可能讓 K1–K3 高估；以日常生活中的狀態為準比較保守。");
+
+  let key, sub="";
+  const Fv=["F1","F2","F3","F4"].map(v);
+  const Fm=mean(Fv);
+
+  // 四入流分
+  const Fnames={F1:"親近善士",F2:"聽聞正法",F3:"內正思惟",F4:"法次法向"};
+  ["F1","F2","F3","F4"].forEach(id=>ok(v(id)>=2, `入流分・${Fnames[id]}`));
+  if(!g.T){
+    ok(v("T1")===3, "SN 25：對六處、五蘊等皆無常已有決定的信解或忍可");
+    ok(v("T2")===3, "沒有保留任何「不在無常之內」的東西");
+    GEN.forEach((id,i)=>{ if(i!==3) ok(v(id)>=1, `五根・${GENN[i]}根：已在日常中出現`); });
+    ok(GEN.filter(id=>v(id)>=2).length>=3, "MN 70：五根中至少三項已在日常持續作用");
+    PRE.forEach((id,i)=>ok(v(id)>=1, `SN 25：不造墮惡趣之業・${PREN[i]}`));
+    key = Fm>=2 ? "pu1" : "pu0";
+  } else if(!g.S){
+    ok(true,"SN 25：入正性決定的四項條件皆符合");
+    ok(v("S1")===3,"身見已斷"); ok(v("S2")===3,"疑已斷"); ok(v("S3")===3,"戒禁取已斷");
+    ok(v("S4")===3,"法眼淨"); ok(v("S5")===3,"於佛法僧不壞淨");
+    PRE.forEach((id,i)=>ok(v(id)>=2, `聖所愛戒・${PREN[i]}：過去一年沒有故意違犯`)); ok(PRE.reduce((a,id)=>a+(v(id)||0),0)>=15, "聖所愛戒：持守大多已不需勉強"); ok(v("S7")>=2,"有過不覆藏 (Snp 2.1、AN 3.4)"); ok(v("C5")>=2,"日常無故意妄語"); ok(v("G4")>=1,"心能收攝：聖戒「能導向定」(DN 16)");
+    key = bent==="both" ? "both" : (bent==="wisdom" ? "dhamma" : "saddha");
+  } else {
+    ok(true,"SN 25：入正性決定"); ok(true,"三結已斷，四不壞淨與聖戒具足");
+    if(!g.K){
+      ["K1","K2","K3"].forEach((id,i)=>ok(v(id)===3, ["貪","瞋","癡"][i]+"已薄"));
+      const km=mean(["K1","K2","K3"].map(v));
+      key = km>=1.5 ? "p2" : "sotapanna";
+    } else {
+      ok(true,"貪、瞋、癡已薄");
+      if(!g.N){
+        ok(v("N1")===3 && v("C2")===3,"欲貪已斷（並與日常回報一致）");
+        ok(v("N2")===3 && v("C1")===3,"瞋恚已斷（並與日常回報一致）");
+        ok(v("N3")>=2,"AN 3.86：於定圓滿");
+        const nm=mean(["N1","N2"].map(v));
+        key = nm>=1.5 ? "p3" : "sakadagami";
+      } else {
+        ok(true,"五下分結已斷");
+        if(!g.A){
+          ok(v("A1")===3 && v("C6")===3,"色貪、無色貪已斷");
+          ok(v("A2")===3 && v("C3")===3,"慢已斷");
+          ok(v("A3")===3 && v("C4")===3,"掉舉已斷");
+          ok(v("A4")===3,"無明已斷：生已盡，所作已作");
+          ok(v("A5")===3,"AN 9.7：九事不能作");
+          ok(v("A6")===3,"MN 112：經得起六淨詰問");
+          const am=mean(["A1","A2","A3","A4","A5","A6"].map(v));
+          key = am>=1.5 ? "p4" : "anagami";
+        } else {
+          ok(true,"五上分結已斷，經得起六淨詰問");
+          key="arahant";
+        }
+      }
+    }
+  }
+
+  // MN 70 的七種人（入流以上）
+  let typeLabel="";
+  const formless = v("N4")===1;
+  if(["sotapanna","p2","sakadagami","p3","anagami","p4"].includes(key)){
+    typeLabel = formless ? "身證 kāyasakkhī" : bent==="both" ? "信解脱／見至（信慧並重）" : (bent==="wisdom" ? "見至 diṭṭhippatta" : "信解脫 saddhāvimutta");
+  } else if(key==="arahant"){
+    typeLabel = formless ? "俱解脫 ubhatobhāgavimutta" : "慧解脫 paññāvimutta";
+  }
+
+  // 十結狀態
+  const fet=[];
+  const st=(name,s)=>fet.push([name,s]);
+  const fromS=id=>{const x=v(id); if(x===null) return "na"; return x===3?"cut":(x===2?"loose":"on");};
+  st("身見",fromS("S1")); st("疑",fromS("S2")); st("戒禁取",fromS("S3"));
+  const lowFet=(nId,kId,cId)=>{
+    if(v(nId)!==null) return (v(nId)===3 && v(cId)===3) ? "cut" : (v(kId)===3?"thin":"loose");
+    if(v(kId)!==null) return v(kId)===3?"thin":(v(kId)>=1?"loose":"on");
+    return v(cId)>=2?"loose":"on";
+  };
+  st("欲貪",lowFet("N1","K1","C2")); st("瞋恚",lowFet("N2","K2","C1"));
+  const hiFet=(aId,cId)=>{ if(v(aId)!==null) return (v(aId)===3&&v(cId)===3)?"cut":(v(aId)>=2?"loose":"on"); return "on"; };
+  const rupa=hiFet("A1","C6"); st("色貪",rupa); st("無色貪",rupa);
+  st("慢",hiFet("A2","C3")); st("掉舉",hiFet("A3","C4"));
+  st("無明", v("A4")===null ? "on" : (v("A4")===3?"cut":(v("A4")>=2?"loose":"on")));
+
+  // 最弱的入流分
+  let weakest="F1"; ["F2","F3","F4"].forEach(id=>{ if(v(id)<v(weakest)) weakest=id; });
+
+  return {why,key,bent,typeLabel,flags,reasons,fet,weakest:Fnames[weakest],gates:g};
+}
+/*LOGIC-END*/
+
+const STAGES = {
+  pu0:{n:"凡夫",p:"puthujjana",sub:"四入流分尚在建立",lad:"pu",
+    d:["依 SA 843 與 SN 55.5，入流之前要先具備四種入流分：親近善士、聽聞正法、內正思惟、法次法向。你的作答顯示其中幾項還不穩定。","經典裡「凡夫」是標示位置的詞，不是評價。四雙八輩的每一位聖者都從這裡出發。"],
+    next:r=>[`從最弱的一項著手：<b>${r.weakest}</b>。SA 843 把這四項列在一起，因為它們彼此支撐：善士帶來正法，正法提供思惟的材料，思惟之後才有可依循的行。`],
+    s:["sa843","sn555"]},
+  pu1:{n:"凡夫",p:"puthujjana",sub:"四入流分已具，正在法次法向",lad:"pu",
+    d:["四入流分大致具足。但依 SN 25.1 的判準，你對「六處、五蘊皆無常」尚未達到決定的信解 (saddahati adhimuccati)，或審察後的忍可 (paññāya nijjhānaṃ khamati)。","名稱提醒：你正在做的「法次法向」(dhammānudhammappaṭipatti) 是入流分之一；「隨法行」(dhammānusārī) 則是 SN 25 中已入正性決定的人。兩者中文近似，在經中是不同的位置。"],
+    next:()=>["SN 25 的十部經把同一個判準套在十組法上：六內處、六外處、六識、六觸、六受、六想、六思、六愛、六界、五蘊。逐組檢驗，找出你仍然保留「這個不會變」的那一組，那裡就是下一步。"],
+    s:["sn25","sa843"]},
+  saddha:{n:"信隨行",p:"saddhānusārī",sub:"向入流・以信為主",lad:"p1",
+    d:["SN 25.1：對這些法信受、勝解者，名為隨信行，已入正性決定 (okkanto sammattaniyāmaṃ)，入善士地，超越凡夫地；不能造作墮惡趣之業；不能在證得入流果之前命終。","MN 70 的描述：對如來有足夠的信與愛 (saddhāmattaṃ pemamattaṃ)，並具足信、精進、念、定、慧五根。","文獻層次：依 SN 25，隨信行、隨法行是一段可以持續的位置。《俱舍論》把二者收在見道十五心之內，只有極短的剎那。本測驗採 SN 25 的用法。"],
+    next:()=>["SN 25 在隨信行、隨法行之後列出第三種人：「如是知、如是見」者，即入流者。由信到知見，就是你此刻所在的路段。上方列出的未通過項目，就是信還沒有轉成見的地方。"],
+    s:["sn25","mn70","ma195"]},
+  dhamma:{n:"法隨行",p:"dhammānusārī",sub:"向入流・以慧為主",lad:"p1",
+    d:["SN 25.1：對這些法以慧審察而忍可 (paññāya mattaso nijjhānaṃ khamanti) 者，名為隨法行，已入正性決定，入善士地，超越凡夫地；不能造作墮惡趣之業；不能在證得入流果之前命終。","MN 70 的描述：如來所說的法，以慧審察而忍可，並具足五根。","文獻層次：依 SN 25，隨信行、隨法行是一段可以持續的位置。《俱舍論》把二者收在見道十五心之內，只有極短的剎那。本測驗採 SN 25 的用法。"],
+    next:()=>["審察而忍可，和親自知見之間還有一段距離。SN 25 的第三種人是「如是知、如是見」者。上方列出的未通過項目，就是審察還沒有轉成見的地方。"],
+    s:["sn25","mn70","ma195"]},
+  both:{n:"信隨行・法隨行並重",p:"saddhānusārī / dhammānusārī",sub:"向入流・信與慧並重",lad:"p1",
+    d:["SN 25.1 把向入流的人分成兩種：對這些法信受、勝解的隨信行，以及以慧審察而忍可的隨法行。兩者都已入正性決定，不能造作墮惡趣之業，不能在證得入流果之前命終。","你的作答顯示信與慧都在起作用，分不出哪一個為主。經中把兩者分開描述；MN 70 說隨信行對如來有足夠的信與愛，隨法行以慧審察法義，兩者都具足五根。本測驗另設「並重」，是因為現代修行者常常兩種方式都有。","文獻層次：依 SN 25，隨信行、隨法行是一段可以持續的位置。《俱舍論》把二者收在見道十五心之內，只有極短的刹那。本測驗採 SN 25 的用法。"],
+    next:()=>["不論以信還是以慧為主，SN 25 指出的下一步都一樣：「如是知、如是見」者，即入流者。上方列出的未通過項目，就是信與審察還沒有轉成親見的地方。"],
+    s:["sn25","mn70","ma195"]},
+  sotapanna:{n:"入流",p:"sotāpanna",sub:"三結已斷・四不壞淨",lad:"sotapanna",
+    d:["SA 843：入流者成就四法：於佛不壞淨、於法不壞淨、於僧不壞淨、聖戒成就。SA 644：三結斷知，名須陀洹，不墮惡趣，決定趣向正覺，最多七次往返天人而究竟苦邊。","SN 13.1：世尊以指甲上的一點土比喻入流者剩下的苦，以大地比喻已滅盡的苦。","AN 3.86：入流者戒已圓滿，定與慧尚屬「有分」(mattaso kārī)。"],
+    next:()=>["SN 55.40 難提經：具足四不壞淨卻以此為足、不再精進者，名為放逸住。經典指出的下一步是貪、瞋、癡的變薄。"],
+    s:["sa843","sa644","sn131","an386","sn5540"]},
+  p2:{n:"向一來",p:"sakadāgāmiphala-sacchikiriyāya paṭipanna",sub:"入流已具，貪瞋癡正在變薄",lad:"p2",
+    d:["入流的條件都已具足，貪、瞋、癡也已有實際的減弱，但還沒有到「薄」(tanutta) 的程度。","說明：早期經典對向一來以上的道位，多半只在四雙八輩 (AN 8.59) 中列名，沒有像 SN 25 那樣描述其內涵。這裡的「向」是本測驗的操作定義：前果已具，下一組煩惱已實際鬆動。"],
+    next:()=>["DN 6 對一來的定義只有一句：三結盡，貪、瞋、癡薄。看看三者中哪一項減弱得最少。"],
+    s:["dn6","sa797","an859"]},
+  sakadagami:{n:"一來",p:"sakadāgāmī",sub:"三結已斷・貪瞋癡薄",lad:"sakadagami",
+    d:["DN 6 與 SA 797：三結盡，貪、瞋、癡薄，一來此世而究竟苦邊。","「薄」在經中沒有量化的定義。AN 3.86 把一來與入流放在同一層：戒圓滿，定與慧有分。兩者的差別只在貪瞋癡的厚薄。"],
+    next:()=>["下一步是五下分結的最後兩項：欲貪與瞋恚的斷盡。AN 3.86 指出這一步伴隨著定的圓滿。"],
+    s:["dn6","sa797","an386"]},
+  p3:{n:"向不來",p:"anāgāmiphala-sacchikiriyāya paṭipanna",sub:"一來已具，欲貪瞋恚正在斷除",lad:"p3",
+    d:["一來的條件已具，欲貪與瞋恚已非常微弱，但尚未斷盡，或自評與日常回報不一致。","說明：這裡的「向」是本測驗的操作定義，早期經典只在四雙八輩中列名 (AN 8.59)。"],
+    next:()=>["MN 64 指出，五下分結的斷除要依初禪乃至無所有處之定，觀其中的色受想行識為無常、苦、空、無我。也就是說，經典把這一步和定的圓滿連在一起 (AN 3.86)。"],
+    s:["mn64","ma205","an386","an859"]},
+  anagami:{n:"不來",p:"anāgāmī",sub:"五下分結已斷",lad:"anagami",
+    d:["MN 64 與 MA 205：五下分結斷盡：身見、戒禁取、疑、欲貪、瞋恚。DN 6：化生彼處，於彼般涅槃，不再還來此世。AN 3.86：戒、定圓滿，慧尚有分。","SN 22.89 差摩經：差摩比丘五下分結已斷，於五取蘊不見我、我所，卻仍有「我是」的慢、欲、隨眠殘留，像洗過的衣服仍留著皂香。"],
+    next:()=>["下一步是五上分結：色貪、無色貪、慢、掉舉、無明。差摩比丘的例子顯示，最後要處理的往往不是見解，而是那一點「我是」的氣味。"],
+    s:["mn64","ma205","dn6","an386","sn2289","sa103"]},
+  p4:{n:"向阿羅漢",p:"arahattāya paṭipanna",sub:"不來已具，五上分結正在斷除",lad:"p4",
+    d:["五下分結已斷，五上分結已明顯鬆動，但尚未全部斷盡，或自評與日常回報不一致。","說明：這裡的「向」是本測驗的操作定義，早期經典只在四雙八輩中列名 (AN 8.59)。"],
+    next:()=>["SN 22.89 中，差摩比丘就在說明自己為何仍有「我是」的過程裡證得阿羅漢果，聽法的六十位上座也同時解脫。經典記下的這一步，發生在誠實描述殘餘之時。"],
+    s:["sn45180","sn2289","sa103","an859"]},
+  arahant:{n:"阿羅漢",p:"arahant",sub:"五上分結已斷",lad:"arahant",
+    d:["五上分結斷盡：色貪、無色貪、慢、掉舉、無明。「我生已盡，梵行已立，所作已作，自知不受後有。」AN 9.7：阿羅漢不能作九事。","MN 112 與 MA 187：比丘自稱得最上智時，「不應稱可，也不應否定」，要依六項逐一詰問。這份測驗做不到真正的詰問。"],
+    next:()=>["依 MN 112，這個結果需要交給一位具眼的善知識逐項詰問。依同一部經的精神，這個結果本身也不應被你或他人直接稱可。"],
+    s:["sn45180","an97","mn112","ma187"]}
+};
+
+const STLABEL={cut:"已斷（自評）",thin:"已薄",loose:"鬆動",on:"仍在",na:"未測"};
+const KEYS="ABCDE";
+
+let state={i:0,ans:{},hist:[],phase:"intro"};
+
+const $=s=>document.querySelector(s);
+const intro=$("#intro"), quiz=$("#quiz"), card=$("#card"), result=$("#result");
+
+function link(k){ const s=S[k]; return `<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`; }
+
+function nextIndex(from){
+  for(let j=from+1;j<Q.length;j++){ if(secAllowed(Q[j].sec,state.ans)) return j; }
+  return -1;
+}
+function visibleCount(){
+  let n=0; Q.forEach(q=>{ if(secAllowed(q.sec,state.ans)) n++; }); return n;
+}
+
+function renderProg(){
+  const prog=$("#prog"); prog.innerHTML="";
+  SECTIONS.forEach((s,i)=>{
+    const el=document.createElement("span");
+    const cur=Q[state.i]?.sec ?? 0;
+    if(i<=cur) el.className="on";
+    el.title=s.t; prog.appendChild(el);
+  });
+}
+
+function renderQ(){
+  const q=Q[state.i]; const sec=SECTIONS[q.sec];
+  const inSec=Q.filter(x=>x.sec===q.sec); const pos=inSec.indexOf(q)+1;
+  const firstOfSec = pos===1;
+  let h=`<div class="card-in">`;
+  h+=`<div class="sec"><h3>${sec.t}</h3><span class="count">${pos} / ${inSec.length}</span></div>`;
+  if(firstOfSec) h+=`<p class="secnote">${sec.n}</p>`; else h+=`<div style="height:16px"></div>`;
+  h+=`<p class="q" id="qtext">${q.t}</p>`;
+  if(q.n) h+=`<div class="qnote">${q.n}</div>`;
+  h+=`<div class="opts" role="group" aria-labelledby="qtext">`;
+  q.o.forEach((o,k)=>{
+    const pressed = state.ans[q.id]===k;
+    h+=`<button type="button" class="opt" id="opt-${q.id}-${k}" data-k="${k}" aria-pressed="${pressed}"><span class="k">${KEYS[k]}</span><span>${o[0]}</span></button>`;
+  });
+  h+=`</div>`;
+  const srcs = q.s || (firstOfSec ? null : sec.s);
+  if(q.sec===0) h+=`<p class="src">日常交叉檢核題，用途在結果頁說明。</p>`;
+  else if(srcs) h+=`<p class="src">依據：${srcs.map(link).join("")}</p>`;
+  if(firstOfSec && sec.s && !q.s) h+=`<p class="src">依據：${sec.s.map(link).join("")}</p>`;
+  h+=`</div>`;
+  card.innerHTML=h;
+  card.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>choose(+b.dataset.k)));
+  $("#backBtn").disabled = state.hist.length===0;
+  renderProg();
+}
+
+function choose(k){
+  const q=Q[state.i];
+  state.ans[q.id]=k;
+  card.querySelectorAll(".opt").forEach(b=>b.setAttribute("aria-pressed", +b.dataset.k===k));
+  // 清掉因改答而不再開放的後段答案
+  Q.forEach(x=>{ if(!secAllowed(x.sec,state.ans)) delete state.ans[x.id]; });
+  setTimeout(()=>{
+    const j=nextIndex(state.i);
+    state.hist.push(state.i);
+    if(j<0){ showResult(); } else { state.i=j; renderQ(); }
+    save();
+  }, 220);
+}
+
+function back(){
+  if(state.phase==="result"){ state.phase="quiz"; result.classList.add("hidden"); quiz.classList.remove("hidden"); state.i=state.hist.pop() ?? 0; renderQ(); save(); return; }
+  if(!state.hist.length) return;
+  state.i=state.hist.pop(); renderQ(); save();
+}
+
+function showResult(){
+  state.phase="result";
+  window.gameEnd&&gameEnd('fajing');
+  const r=evaluate(state.ans); const st=STAGES[r.key];
+  quiz.classList.add("hidden"); result.classList.remove("hidden");
+  const answered=Object.keys(state.ans).length;
+  let h=`<div class="verdict card-in"><span class="eyebrow">你的作答所對應的位置</span><h2>${st.n}</h2><span class="pali">${st.p}</span>`;
+  h+=`<div class="chips"><span class="chip">${st.sub}</span>`;
+  if(r.typeLabel) h+=`<span class="chip">MN 70 類型：${r.typeLabel}</span>`;
+  else if(r.key==="saddha"||r.key==="dhamma"||r.key==="both"||r.key==="pu1") h+=`<span class="chip">傾向：${r.bent==="both"?"信慧並重":(r.bent==="wisdom"?"以慧為主":"以信為主")}</span>`;
+  if(r.flags.length) h+=`<span class="chip flag">交叉檢核 ${r.flags.length} 處不一致</span>`;
+  h+=`<span class="chip">作答 ${answered} 題</span></div></div>`;
+
+  h+=`<div class="cols"><ol class="ladder" aria-label="四雙八輩">`;
+  LADDER.forEach(l=>{ h+=`<li class="${l.k===st.lad?"cur":""} ${l.pair?"pair":""}">${l.n}<span class="pl">${l.p}</span></li>`; });
+  h+=`</ol><div class="body">`;
+
+  h+=`<h3>經典怎麼描述這個位置</h3>`+st.d.map(p=>`<p>${p}</p>`).join("");
+  if(r.why) h+=`<h3>為什麼判在這裡</h3><p>${r.why}</p>`;
+  if(r.flags.length){
+    h+=`<h3>交叉檢核</h3><div class="flags">`+r.flags.map(f=>`<p>${f}</p>`).join("")+`<p class="note">遇到不一致時，判讀一律取較保守的一方。斷結在經中是全有或全無的，一個月內出現過一次，就表示還沒有斷。</p></div>`;
+  }
+  h+=`<h3>判讀依據</h3><ul class="reasons">`+r.reasons.map(([b,t])=>`<li class="${b?"ok":"no"}"><span class="m">${b?"✓":"✗"}</span><span>${t}</span></li>`).join("")+`</ul>`;
+  h+=`<h3>十結自評</h3><div class="fet">`+r.fet.map(([n,s])=>`<div class="st-${s}"><b>${n}</b><i>${STLABEL[s]}</i></div>`).join("")+`</div>`;
+  h+=`<p class="fetlegend">前三結為三結，前五結為五下分結，後五結為五上分結 (MN 64、SN 45.180)。未出現的關卡依第一部的日常回報推估。</p>`;
+  h+=`<h3>經典指出的下一步</h3>`+st.next(r).map(p=>`<p>${p}</p>`).join("");
+  const s7=val(state.ans,"S7");
+  if(s7!==null && s7<3){
+    h+=`<h3>沒有對象可以發露時</h3><p>AN 3.4 的三件事是：見過失為過失、如法彌補、接受他人的認錯。MN 48 的「向導師或同梵行者發露」，原本的作用是讓第二雙眼睛檢查自己的反省，擋掉不自覺替自己找的理由。身邊沒有這樣的人時，可以用下面的方式補上那雙眼睛：</p>
+<ul class="reasons">
+<li class="ok"><span class="m">一</span><span>寫下來：過失是什麼、當時的理由、怎麼修正。寫出來的理由比較難自我說服，也留下日後可以回頭看的紀錄。</span></li>
+<li class="ok"><span class="m">二</span><span>找一個信得過、會直說的人。不一定要是老師，重點是他會指出你沒看到的地方。</span></li>
+<li class="ok"><span class="m">三</span><span>如果有在家布薩或懺悔儀式可以參加，也是一種方式。</span></li>
+</ul>`;
+  }
+  h+=`<p class="src">本段依據：${st.s.map(link).join("")}</p>`;
+  h+=`<div class="actions"><button class="btn" id="copyBtn" type="button">複製結果摘要</button><button class="btn ghost" id="backBtn2" type="button">回到最後一題</button><button class="btn ghost" id="restartBtn2" type="button">重新作答</button><span class="copied" id="copied"></span></div>`;
+  h+=`</div></div>`;
+  result.innerHTML=h;
+  $("#copyBtn").addEventListener("click",()=>copySummary(r,st));
+  $("#backBtn2").addEventListener("click",back);
+  $("#restartBtn2").addEventListener("click",restart);
+  result.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"start"});
+  save();
+}
+
+async function copySummary(r,st){
+  const lines=[`法鏡自照：${st.n}（${st.p}）・${st.sub}`];
+  if(r.typeLabel) lines.push(`MN 70 類型：${r.typeLabel}`);
+  lines.push("十結："+r.fet.map(([n,s])=>`${n}${STLABEL[s]}`).join("、"));
+  if(r.flags.length) lines.push("交叉檢核不一致："+r.flags.length+" 處");
+  lines.push("（自照用，非認證）");
+  try{ await navigator.clipboard.writeText(lines.join("\n")); $("#copied").textContent="已複製"; }
+  catch(e){ $("#copied").textContent="此環境無法複製，請手動選取"; }
+}
+
+function start(){
+  state.phase="quiz"; intro.classList.add("hidden"); quiz.classList.remove("hidden"); result.classList.add("hidden");
+  renderQ(); quiz.scrollIntoView({block:"start"}); save();
+}
+function restart(){
+  state={i:0,ans:{},hist:[],phase:"quiz"};
+  result.classList.add("hidden"); intro.classList.add("hidden"); quiz.classList.remove("hidden");
+  renderQ(); save();
+}
+
+function save(){ try{ localStorage.setItem("fajing-v1",JSON.stringify(state)); }catch(e){} }
+function load(){ try{ const s=JSON.parse(localStorage.getItem("fajing-v1")); if(s && s.ans) return s; }catch(e){} return null; }
+
+document.addEventListener("keydown",e=>{
+  if(state.phase!=="quiz") return;
+  const q=Q[state.i]; const k="12345".indexOf(e.key);
+  if(k>=0 && k<q.o.length) choose(k);
+  if(e.key==="Backspace" && document.activeElement.tagName!=="INPUT"){ e.preventDefault(); back(); }
+});
+$("#startBtn").addEventListener("click",start);
+$("#backBtn").addEventListener("click",back);
+$("#restartBtn1").addEventListener("click",restart);
+
+$("#srcList").innerHTML = Object.keys(S).map(k=>`<li>${link(k)}</li>`).join("");
+
+function boot(data){
+  const saved = (data && data.ans) ? data : load();
+  if(saved && Object.keys(saved.ans).length){
+    state=saved;
+    if(state.phase==="result"){ intro.classList.add("hidden"); showResult(); }
+    else if(state.phase==="quiz"){ $("#resumeNote").textContent=`上次作答到第 ${Object.keys(state.ans).length} 題，按「開始作答」接續。`; }
+  }
+}
+window.claude?.hot?.snapshot?.(()=>state);
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+</script>
+<script defer src="/ends.js?v=1"></script>
+<script data-goatcounter="https://somasanskrit.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
