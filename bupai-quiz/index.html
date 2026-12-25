@@ -1602,7 +1602,7 @@ go.addEventListener("click", ()=>{
     `<div class="actions"><button id="copy" class="ghost">複製結果</button><button id="reset" class="ghost">重新作答</button></div><p id="copied" class="muted" style="margin:0;font-size:.85rem"></p>`;
   R.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
   document.getElementById("copy").onclick=async()=>{
-    const txt = `你最接近哪個部派\n` + (r.tier==="flat"?`結果：${NONE.name}（${NONE.nick}）`:`最大的朋友（${TIER[r.tier]}）：${fr.name}（${fr.nick}）${pctText(r.res[f].pct)}`) + `\n差異最大：${br.name}（${br.nick}）${pctText(r.res[b].pct)}\n` + r.rank.map(k=>`${S[k].name} ${pctText(r.res[k].pct)}`).join("｜") + `\n\n測驗連結：${/netlify\.app|github\.io|pages\.dev/.test(location.hostname)?location.href.split("#")[0]:"https://claude.ai/artifact/MPbMDypDktUijeVJWRPz9Z"}`;
+    const txt = `你最接近哪個部派\n` + (r.tier==="flat"?`結果：${NONE.name}（${NONE.nick}）`:`最大的朋友（${TIER[r.tier]}）：${fr.name}（${fr.nick}）${pctText(r.res[f].pct)}`) + `\n差異最大：${br.name}（${br.nick}）${pctText(r.res[b].pct)}\n` + r.rank.map(k=>`${S[k].name} ${pctText(r.res[k].pct)}`).join("｜") + `\n\n測驗連結：${/somasanskrit\.com|netlify\.app|github\.io|pages\.dev/.test(location.hostname)?location.href.split("#")[0]:"https://claude.ai/artifact/MPbMDypDktUijeVJWRPz9Z"}`;
     try{ await navigator.clipboard.writeText(txt); document.getElementById("copied").textContent="已複製。"; }catch(e){ document.getElementById("copied").textContent="瀏覽器不允許複製，請手動選取上方文字。"; }
   };
   document.getElementById("reset").onclick=()=>location.reload();
