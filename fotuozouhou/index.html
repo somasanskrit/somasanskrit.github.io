@@ -3874,7 +3874,7 @@ function act3(i){
   });
   return b||el;
 }
-function renderEnd(){
+function renderEnd(){window.gameEnd&&gameEnd('fotuozouhou');
   const {n,t}=tendency(S.picks); const k=endKey(S,t);
   const E= S.xuan? {name:XUAN.name, who:XUAN.who, text:XUAN.textFor(S.xuan)} : S.blendEnd? {name:`${DN(S.blendEnd)}比丘・兼學大乘`, who:BLEND.who, text:BLEND.textFor(S.blendEnd)+(LEGACY[S.blendEnd]?"<br><br>"+LEGACY[S.blendEnd]:"")} : S.steadfast? {name:STEADFAST.name, who:STEADFAST.who, text:STEADFAST.textFor(S.steadfast)+(LEGACY[S.steadfast]?"<br><br>"+LEGACY[S.steadfast]:"")} : S.blur? {name:BLUR.name, who:BLUR.who, text:BLUR.textFor(S.blur)} : S.hermit? HERMIT : S.last? LAST : S.minor? MINOR : S.tibet? {name:TIBET_END.name, who:TIBET_END.who, text:TIBET_END.textFor(S.track), src:TIBET_END.src} : S.egg? (S.eggKey?EXTRA_EGG[S.eggKey]:LINES[S.line].egg) : S.fade? (FADE[S.track]||{name:FADE_INDIA.name, who:FADE_INDIA.who, text:FADE_INDIA.textFor(S.track)}) : endOf(S.track);
   const prev=lives(); const nth=prev.length+1;
@@ -3926,5 +3926,7 @@ function renderEnd(){
 simulate(20000);
 renderStart();
 </script>
+<script defer src="/ends.js?v=1"></script>
+<script data-goatcounter="https://somasanskrit.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

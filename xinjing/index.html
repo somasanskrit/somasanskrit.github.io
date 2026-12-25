@@ -115,5 +115,6 @@ $('dc').onclick=()=>copy(words(cur),'文字和網址已複製');
 $('ds').onclick=async()=>{try{await navigator.share({files:[file()],text:cur.t+'\n'+link(cur)})}catch(e){if(e.name!=='AbortError')toast('分享沒有成功，可以改用存圖片')}};
 $('dd').onclick=async()=>{if(!blob)return;const f=file();const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)};
 }</script>
+<script defer src="/ends.js?v=1"></script>
 <script data-goatcounter="https://somasanskrit.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>

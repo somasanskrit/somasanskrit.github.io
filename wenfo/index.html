@@ -529,7 +529,7 @@ function finale(){
  document.getElementById('next').onclick=finale2;
 }
 function shortEra(e){return e.split(' · ').slice(0,2).join(' · ')}
-function finale2(){
+function finale2(){window.gameEnd&&gameEnd('wenfo');
  const route=st.b!==null?S[2].branch[st.b].note.split('，')[0]:'';
  const row=r=>{const k=recKind(r);const [mark,col,who]=k==='right'?['✓ 佛法','#8fc57a',r[2]]:k==='wrong'?['✗ 不是佛法','#e0806f',r[2]]:k==='refuse'?['✓ 沒有皈依','#8fc57a','這一世沒有正法老師']:k==='home'?['— 沒有出發','#9a9a9a','等有空再說']:['— 錯過了','#c9a659',`正法老師是：${r[2]||''}`];
   return `<div style="display:flex;justify-content:space-between;gap:.8em;align-items:center;padding:.75em 0;border-top:1px solid rgba(255,255,255,.12)"><div><div style="opacity:.7;font-size:.85em">${shortEra(r[0])}</div><div style="font-size:1.05em;margin-top:.15em">${who}</div></div><div style="color:${col};font-weight:bold;white-space:nowrap">${mark}</div></div>`};
@@ -552,5 +552,7 @@ function finale3(){
 newGame();
 }
 </script>
+<script defer src="/ends.js?v=1"></script>
+<script data-goatcounter="https://somasanskrit.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

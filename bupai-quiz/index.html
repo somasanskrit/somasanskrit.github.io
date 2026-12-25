@@ -1562,7 +1562,7 @@ function sigList(k){ const items=[]; answers.forEach((a,i)=>{ const o=Q[i].o[a];
 function diffList(k){ const items=[]; answers.forEach((a,i)=>{ const mine=Q[i].o[a]; if(!mine||mine.skip||mine.s.includes(k)) return; const o=Q[i].o.find(x=>!x.skip&&x.s.includes(k)); if(o) items.push({i,t:ySent(i,o),u:o.s.length===1?1:0}); }); return items.sort((x,y)=>y.u-x.u||x.i-y.i); }
 const liList=(arr)=>`<ul class="ylist">${arr.map(x=>`<li>${x.t}${qTag(x.i)}</li>`).join("")}</ul>`;
 go.addEventListener("click", ()=>{
-  const r=score(answers); const R=document.getElementById("result");
+  const r=score(answers); const R=document.getElementById("result");window.gameEnd&&gameEnd('bupai-quiz');
   const f=r.rank[0], fr=S[f], b=r.bottom, br=S[b];
   const eggs=answers.map((a,i)=>Q[i].o[a].egg?{i,egg:Q[i].o[a].egg}:null).filter(Boolean);
   const TIER={strong:"鐵桿",lean:"傾向",close:"險勝"};
@@ -1610,5 +1610,7 @@ go.addEventListener("click", ()=>{
 document.getElementById("key").innerHTML = Q.map((q,i)=>`<div><b>${i+1}. ${q.t}</b>　${q.q}${q.o.map(o=>`<br>・${o.x}<span class="src">　→ ${o.skip?(o.sl||"跳過，不計分"):o.s.length?o.s.map(k=>S[k].name).join("、"):o.egg+"（不計分）"}${o.p?"；"+Object.keys(o.p).map(k=>S[k].name).join("、")+"計半題":""}</span>`).join("")}<br><span class="src">${q.src}</span></div>`).join("");
 update();
 </script>
+<script defer src="/ends.js?v=1"></script>
+<script data-goatcounter="https://somasanskrit.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

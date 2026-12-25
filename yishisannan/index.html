@@ -553,7 +553,7 @@ function mine(){
   <div class="nav"><button class="btn ghost" data-a="edit1">改第一卷</button><button class="btn ghost" data-a="edit2">改第二卷</button><button class="btn" data-a="rev">看看古人怎麼譯</button></div>
   </section>`;
 }
-function rev(){
+function rev(){window.gameEnd&&gameEnd('yishisannan');
   const blocks=S.map((s,i)=>(i===4?`<p class="bridge-r">${BRIDGE}</p>`:'')+`<div class="rv"><div class="src">第 ${i+1} 句・<i>${s.ia}</i></div>${rowsHTML(st.a1[i].trim(),TR1,t=>s.v[t.k],t=>(s.none||{})[t.k]||'（無）')}${kpBox(1,i,st.a1[i])}<ul class="why">${s.why.map(w=>`<li>${w}</li>`).join('')}</ul></div>`).join('');
   const cards=`<div class="vcard me ${st.mode==='plain'?'plain':''}"><div class="vh">你<small>${ML()}</small></div>${st.a2.map(t=>`<p>${t.trim()?esc(t.trim()):'（留白）'}</p>`).join('')}</div>`+
    TR2.map(t=>`<div class="vcard"><div class="vh">${t.n}<small>${t.e}・${t.x===4?'四言':'五言'}</small></div>${VL[t.k].map(l=>`<p>${l}</p>`).join('')}</div>`).join('');
@@ -631,7 +631,7 @@ function s3View(i){
   <div class="nav"><button class="btn ghost" data-a="prev3">${i===0?'重選譯法':'上一句'}</button><button class="btn" data-a="next3">${i===3?'完成挑戰':'下一句'}</button></div>
   </section>`;
 }
-function chRes(){
+function chRes(){window.gameEnd&&gameEnd('yishisannan-2','進階挑戰');
   const mine=st.cmode==='verse'?`<div class="poem mini">${st.a3.map(t=>gridLine(t,st.cn,'w'+st.cn)).join('')}</div>`:st.a3.map(t=>`<p class="l">${t.trim()?esc(t.trim()):'（留白）'}</p>`).join('');
   return `<section>
   <div class="era">進階挑戰・對照</div><h2>沒有古人的時候，你和月下譯經人</h2>
@@ -812,5 +812,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 }
 
 </script>
+<script defer src="/ends.js?v=1"></script>
+<script data-goatcounter="https://somasanskrit.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

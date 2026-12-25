@@ -394,7 +394,7 @@ const pctText=p=>Math.round(p*100)+"%";
 const listQ=arr=>arr.map(i=>`第 ${i+1} 題（${Q[i].t}）`).join("、");
 
 go.addEventListener("click", ()=>{
-  const r=score(answers); const R=document.getElementById("result");
+  const r=score(answers); const R=document.getElementById("result");window.gameEnd&&gameEnd('yeliguan');
   const f=r.rank[0], fr=S[f], b=r.bottom, br=S[b];
   const eggs=answers.map((a,i)=>Q[i].o[a].egg?{i,egg:Q[i].o[a].egg}:null).filter(Boolean);
   const TIER={strong:"鐵桿",lean:"傾向",close:"險勝"};
@@ -493,5 +493,7 @@ document.getElementById("closeAtlas").onclick=closeAtlas;
 document.querySelectorAll("button.chip").forEach(b=>b.onclick=()=>openAtlas(b.dataset.k));
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&atlas.classList.contains("open")) closeAtlas(); });
 </script>
+<script defer src="/ends.js?v=1"></script>
+<script data-goatcounter="https://somasanskrit.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

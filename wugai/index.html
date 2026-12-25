@@ -356,7 +356,7 @@ const pctText=p=>Math.round(p*100)+"%";
 const listQ=arr=>arr.map(i=>`第 ${i+1} 題（${Q[i].t}）`).join("、");
 
 go.addEventListener("click", ()=>{
-  const r=score(answers); const R=document.getElementById("result");
+  const r=score(answers); const R=document.getElementById("result");window.gameEnd&&gameEnd('wugai');
   const f=r.rank[0], fr=S[f], b=r.bottom, br=S[b];
   const eggs=answers.map((a,i)=>Q[i].o[a].egg?{i,egg:Q[i].o[a].egg}:null).filter(Boolean);
   const TIER={strong:"鐵桿",lean:"傾向",close:"險勝"};
@@ -397,5 +397,7 @@ go.addEventListener("click", ()=>{
 document.getElementById("key").innerHTML = Q.map((q,i)=>`<div><b>${i+1}. ${q.t}</b>　${q.q}${q.o.map(o=>`<br>・${o.x}<span class="src">　→ ${o.skip?"跳過，不計分":o.s.length?o.s.map(k=>S[k].name).join("、"):o.egg+"（不計分）"}${o.p?"；"+Object.keys(o.p).map(k=>S[k].name).join("、")+"計半題":""}</span>`).join("")}<br><span class="src">${q.src}</span></div>`).join("");
 update();
 </script>
+<script defer src="/ends.js?v=1"></script>
+<script data-goatcounter="https://somasanskrit.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

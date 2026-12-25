@@ -3075,7 +3075,7 @@ async function ending(){AG=1;save(12);await step(12,'y5',async()=>{await chapter
  say('');log.innerHTML='';const p=document.createElement('p');p.style.cssText='font-size:24px;line-height:1.7;font-weight:700;margin:6px 0 14px';p.textContent=`阿難與${nm||'一比丘'}垂淚而行，入拘尸城。`;log.append(p);
  add('佛陀走了以後，留下來的人，把他說過的話一句一句記住，傳給下一個人。','傳到後來，就傳到了你手上。','<q>不要放逸。</q>');
  await next();log.innerHTML=nextRead(S.z,innerMaha()?'maha':'')+'<p class="s">這是一部遊戲。以《長阿含・遊行經》卷二到卷四為主線，融入《雜阿含》《中阿含》《增壹阿含》和《四分律》的故事。佛陀說的話依原文改寫成白話；法樂的故事出自南傳《法句經》註釋書。「經文圖鑑」裡，每一場都寫了哪些是經文、哪些是遊戲加的。結集時責備阿難的事，出自律藏的記載，不在這部經裡。</p><p class="s">月下譯經人 Soma　<a href="https://vocus.cc/salon/695a25fbfd8978000147fecf/about" target="_blank" rel="noopener">方格子</a>　<a href="https://portaly.cc/soma_sanskrit" target="_blank" rel="noopener">Portaly</a></p>';log.scrollTop=0;
- S.done=1;save(12);act.innerHTML='';btn('再走一次','go').onclick=()=>play(-1);btn('再看一次我的結局').onclick=async()=>{await endCard(S.z,'關上')};btn('經文圖鑑：經裡是怎麼寫的').onclick=()=>book();btn('選一章來玩').onclick=menu}
+ S.done=1;save(12);window.gameEnd&&gameEnd('yuyibiqiu');act.innerHTML='';btn('再走一次','go').onclick=()=>play(-1);btn('再看一次我的結局').onclick=async()=>{await endCard(S.z,'關上')};btn('經文圖鑑：經裡是怎麼寫的').onclick=()=>book();btn('選一章來玩').onclick=menu}
 
 /* ---------- shell ---------- */
 function save(i){try{localStorage.setItem(KEY,JSON.stringify({i,S}))}catch(e){}}
@@ -3106,5 +3106,7 @@ window.__g={get S(){return S},get P(){return PATH},book:()=>book(),fn:{poor,nsun
 
 }
 </script>
+<script defer src="/ends.js?v=1"></script>
+<script data-goatcounter="https://somasanskrit.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

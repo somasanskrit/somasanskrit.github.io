@@ -530,7 +530,7 @@ const NEXT_READ={
   BUKONG:[["/p/010/", "大悲咒（四）從敦煌寫卷S.231到悉曇還原"]]
 };
 const nextRead=(...ks)=>{ const L=ks.flatMap(k=>NEXT_READ[k]||[]); return L.length?`<p class="nextread">接著讀：${L.map(([u,t])=>`<a href="${u}" target="_blank" rel="noopener" style="color:var(--saffron);text-underline-offset:3px">〈${t}〉</a>`).join("、")}</p>`:""; };
-function renderEnding(){
+function renderEnding(){window.gameEnd&&gameEnd('jingjuan');
   const rk=rank(eb), key=rk[0][0], sec=rk[1][0], E=TYPES[key];
   const keys=picks.map(p=>({p,v:(SCENES[p.id].choices[p.i].e||{})[key]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,3);
   const max=Math.max(...rk.map(x=>x[1]),1);
@@ -655,5 +655,7 @@ document.getElementById("openAtlas").onclick=()=>openAtlas();
 document.getElementById("closeAtlas").onclick=closeAtlas;
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!atlas.hidden) closeAtlas(); });
 </script>
+<script defer src="/ends.js?v=1"></script>
+<script data-goatcounter="https://somasanskrit.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

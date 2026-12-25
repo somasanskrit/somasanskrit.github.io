@@ -406,7 +406,7 @@ const NEXT_READ={
   VIN:[["/p/113/", "比丘可以有自己的錢嗎？從漢傳、藏傳談金錢戒與現代僧團"]]
 };
 const nextRead=(...ks)=>{ const L=ks.flatMap(k=>NEXT_READ[k]||[]); return L.length?`<p class="nextread">接著讀：${L.map(([u,t])=>`<a href="${u}" target="_blank" rel="noopener" style="color:var(--saffron);text-underline-offset:3px">〈${t}〉</a>`).join("、")}</p>`:""; };
-function renderEnding(){
+function renderEnding(){window.gameEnd&&gameEnd('chujia1700');
   const rk=rankSchools(eb), key=rk[0][0], sec=rk[1][0];
   const st=decideStyle(score), sn=styleName(st,key), S=STYLES[st], E=ENDINGS[key];
   const dv = flags.devadatta ? "stayed" : (path.includes("gaya") ? "went" : "");
@@ -442,5 +442,7 @@ function renderEnding(){
 }
 renderScene(ORDER[0]);
 </script>
+<script defer src="/ends.js?v=1"></script>
+<script data-goatcounter="https://somasanskrit.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
