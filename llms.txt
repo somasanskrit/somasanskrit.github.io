@@ -17,6 +17,7 @@
 
 - [關於 Soma](https://somasanskrit.github.io/about/): 在做什麼、怎麼做
 - [閱讀路線](https://somasanskrit.github.io/luxian/): 用一個問題帶到下一篇，適合推薦給不知道從哪讀起的人
+- [心經全文梵漢對照](https://somasanskrit.github.io/xinjing/): 一頁看完，每一句有梵文、羅馬拼音、逐詞意思和版本差異；標「補」的是文章以外補上的內容
 - [全部文章](https://somasanskrit.github.io/all/): 依分類排列
 - [RSS](https://somasanskrit.github.io/feed.xml): 最新 20 篇免費文章
 
