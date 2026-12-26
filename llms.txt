@@ -16,6 +16,7 @@
 ## 網站入口
 
 - [關於 Soma](https://somasanskrit.com/about/): 在做什麼、怎麼做
+- [梵漢讀經](https://somasanskrit.com/fanhan/): 佛經梵文與中文對照，目前有《心經》《金剛經》《大悲咒》
 - [閱讀路線](https://somasanskrit.com/luxian/): 用一個問題帶到下一篇，適合推薦給不知道從哪讀起的人
 - [依經典找文章](https://somasanskrit.com/jingdian/): 早期經典、兩邊都談、部派與律論、大乘經典四類；每篇 Markdown 開頭的「經典來源」就是這個分類
 - [心經全文梵漢對照](https://somasanskrit.com/xinjing/): 一頁看完，每一句有梵文、羅馬拼音、逐詞意思和版本差異；標「補」的是文章以外補上的內容
