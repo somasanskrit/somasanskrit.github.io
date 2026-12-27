@@ -22,6 +22,8 @@
 - [依經典找文章](https://somasanskrit.com/jingdian/): 早期經典、兩邊都談、部派與律論、大乘經典四類；每篇 Markdown 開頭的「經典來源」就是這個分類
 - [心經全文梵漢對照](https://somasanskrit.com/xinjing/): 一頁看完，每一句有梵文、羅馬拼音、逐詞意思和版本差異；標「補」的是文章以外補上的內容
 - [金剛經古代譯本對照](https://somasanskrit.com/jingang/duizhao/): 羅什譯流通本與梵文全文左右對照（Max Müller 1881 年校訂本），前六分另有其他五種漢譯
+- [阿彌陀經古代譯本對照](https://somasanskrit.com/emituo/duizhao/): 羅什譯流通本與梵文全文左右對照，每段附玄奘譯，並標出流通本和大正藏不同的字句
+- [阿彌陀經梵漢對照](https://somasanskrit.com/emituo/): Soma 從梵文翻的現代中文與梵文全文
 - [金剛經全文對照](https://somasanskrit.com/jingang/): 羅什譯流通本全文，點經文看注釋；前六分有梵文和六種漢譯對照，並標出和 CBETA 不同的字句
 - [全部文章](https://somasanskrit.com/all/): 依分類排列
 - [RSS](https://somasanskrit.com/feed.xml): 最新 20 篇免費文章
