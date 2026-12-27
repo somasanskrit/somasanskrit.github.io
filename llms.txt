@@ -16,11 +16,12 @@
 ## 網站入口
 
 - [關於 Soma](https://somasanskrit.com/about/): 在做什麼、怎麼做
-- [梵漢讀經](https://somasanskrit.com/fanhan/): 佛經梵文與中文對照，目前有《心經》《金剛經》《大悲咒》
+- [梵漢對照](https://somasanskrit.com/fanhan/): 分「現代梵漢對照」（Soma 從原文翻的中文）和「古代譯本對照」（鳩摩羅什、玄奘等古譯與梵文）兩類，目前有《心經》《金剛經》《阿彌陀經》《大悲咒》《大事》，每一部標出梵文和譯文的進度
 - [跟著故事學梵語](https://somasanskrit.com/lianzai/): 中文奇幻故事連載，夾著梵語單字，附單字表、文法和小測驗，每天早上 6 點（台灣時間）更新一話
 - [閱讀路線](https://somasanskrit.com/luxian/): 用一個問題帶到下一篇，適合推薦給不知道從哪讀起的人
 - [依經典找文章](https://somasanskrit.com/jingdian/): 早期經典、兩邊都談、部派與律論、大乘經典四類；每篇 Markdown 開頭的「經典來源」就是這個分類
 - [心經全文梵漢對照](https://somasanskrit.com/xinjing/): 一頁看完，每一句有梵文、羅馬拼音、逐詞意思和版本差異；標「補」的是文章以外補上的內容
+- [金剛經古代譯本對照](https://somasanskrit.com/jingang/duizhao/): 羅什譯流通本與梵文左右對照，前六分有梵文（Max Müller 1881 年校訂本）和其他五種漢譯
 - [金剛經全文對照](https://somasanskrit.com/jingang/): 羅什譯流通本全文，點經文看注釋；前六分有梵文和六種漢譯對照，並標出和 CBETA 不同的字句
 - [全部文章](https://somasanskrit.com/all/): 依分類排列
 - [RSS](https://somasanskrit.com/feed.xml): 最新 20 篇免費文章
