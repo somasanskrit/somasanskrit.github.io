@@ -527,7 +527,7 @@ const NEXT_READ={
   ROSHI:[["/p/011/", "心經：到底要念「觀世音」還是「觀自在」？"]],
   XUANZANG:[["/p/011/", "心經：到底要念「觀世音」還是「觀自在」？"]],
   YIJING:[["/p/034/", "義淨大師的真心話（三）齒木真的不是楊枝"]],
-  BUKONG:[["/p/010/", "大悲咒（四）從敦煌寫卷S.231到悉曇還原"]]
+  BUKONG:[]
 };
 const nextRead=(...ks)=>{ const L=ks.flatMap(k=>NEXT_READ[k]||[]); return L.length?`<p class="nextread">接著讀：${L.map(([u,t])=>`<a href="${u}" target="_blank" rel="noopener" style="color:var(--saffron);text-underline-offset:3px">〈${t}〉</a>`).join("、")}</p>`:""; };
 function renderEnding(){window.gameEnd&&gameEnd('jingjuan');
