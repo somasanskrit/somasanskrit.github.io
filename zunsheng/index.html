@@ -75,6 +75,6 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t)
 document.addEventListener('keydown',e=>{if(e.key==='Escape')shut(true);else if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('span.n')){e.preventDefault();show(e.target)}});
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{shut();box.dataset.v=b.dataset.view;document.querySelectorAll('[data-view]').forEach(o=>o.setAttribute('aria-pressed',o===b))});
 document.getElementById('jump').onchange=e=>{if(e.target.value)document.getElementById(e.target.value).scrollIntoView();e.target.value=''};
-}document.getElementById('oth').onchange=e=>document.querySelectorAll('.tr details').forEach(d=>d.open=e.target.checked);</script>
+}document.getElementById('oth').onchange=e=>document.querySelectorAll('.tr details').forEach(d=>d.open=e.target.checked);document.addEventListener('click',e=>{const b=e.target.closest('[data-xj]');if(!b)return;let a=b.closest('article');while(!a.querySelector('.tr details'))a=a.nextElementSibling;const d=a.querySelector('.tr details');d.open=!d.open;if(d.open)d.scrollIntoView({block:'nearest'})});</script>
 <script data-goatcounter="https://somasanskrit.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
