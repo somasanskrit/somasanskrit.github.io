@@ -617,7 +617,9 @@ function showResult(){
   if(r.typeLabel) h+=`<span class="chip">MN 70 類型：${r.typeLabel}</span>`;
   else if(r.key==="saddha"||r.key==="dhamma"||r.key==="both"||r.key==="pu1") h+=`<span class="chip">傾向：${r.bent==="both"?"信慧並重":(r.bent==="wisdom"?"以慧為主":"以信為主")}</span>`;
   if(r.flags.length) h+=`<span class="chip flag">交叉檢核 ${r.flags.length} 處不一致</span>`;
-  h+=`<span class="chip">作答 ${answered} 題</span></div></div>`;
+  h+=`<span class="chip">作答 ${answered} 題</span></div>`;
+  if(st.lad==="p1") h+=`<p style="margin:16px 0 0"><a href="/suixing/">信隨行、法隨行是什麼意思？讀簡單的介紹</a></p>`;
+  h+=`</div>`;
 
   h+=`<div class="cols"><ol class="ladder" aria-label="四雙八輩">`;
   LADDER.forEach(l=>{ h+=`<li class="${l.k===st.lad?"cur":""} ${l.pair?"pair":""}">${l.n}<span class="pl">${l.p}</span></li>`; });
