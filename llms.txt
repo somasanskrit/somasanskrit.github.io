@@ -30,6 +30,7 @@
 - [阿彌陀經古代譯本對照](https://somasanskrit.com/emituo/duizhao/): 羅什譯流通本與梵文全文對照，每段附玄奘譯，並標出流通本和大正藏不同的字句
 - [彌勒下生成佛經](https://somasanskrit.com/mile/yijing/): 義淨譯全文一百頌，依乾隆藏轉寫，附標點和校記
 - [聖無量壽智陀羅尼經梵漢對照](https://somasanskrit.com/zhouji/wuliangshou-zhi/): Soma 從梵文翻的現代中文與梵文全文，依 Walleser 1916 年校訂本，附校記；和淨土的《無量壽經》是不同的經
+- [菩薩波羅提木叉經・受戒儀軌梵漢對照](https://somasanskrit.com/pusajie/): 受菩薩戒的儀軌，Soma 從梵文翻的現代中文與梵文對照，依 Dutt 1931 年校訂本第一部分，附校記；不是逐條的戒本
 - [阿彌陀經梵漢對照](https://somasanskrit.com/emituo/): Soma 從梵文翻的現代中文與梵文全文
 - [金剛經全文對照](https://somasanskrit.com/jingang/): 羅什譯流通本全文，點經文看注釋；前六分有梵文和六種漢譯對照，並標出和 CBETA 不同的字句
 - [全部文章](https://somasanskrit.com/all/): 依分類排列
