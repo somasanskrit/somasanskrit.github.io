@@ -1099,7 +1099,7 @@ function fresh(md){const some=a=>a[Math.random()*a.length|0],at=(k,n)=>shuf(G.fi
   shuf(all.filter(id=>!good.has(id)&&KV[id])).slice(0,md?some([0,1,1,2]):1).forEach(id=>{S.t[id]=2;S.rk[id]=0});
   ["master",...all].forEach(id=>{if(S.t[id]==2)S.rk[id]=0;S.sc[id]=some(AL[S.t[id]==1?S.rk[id]:"off"]);S.bv[id]=S.t[id]==1?(S.rk[id]==4?1:Math.random()<.2?1:0):Math.random()<.35?1:0});go("s0")}
 function cover(){let old;try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){}const can=old&&PH[old.p];
-  pic(im("cover","一個人走在通往遠山的小路上"),`<h1 style="margin-bottom:4px">請佛住世</h1><p class="dim" style="margin:0">聞佛出世・續篇｜尋找善知識</p><p class="story">你娘走了以後，你爹一直很想她。後來他也病了。有一晚他問你：「人到底要怎麼樣，才能不痛苦？」<br>你答不出來。要是佛陀還在，就可以問他了。<br>朋友說，佛陀不在了，可是善知識還有。遇到了，要請他留下來。<br>你決定去找。只是善知識是什麼樣子，你們都不知道。</p>${can?'<button class="go" id="res">接著上次</button>':''}<button class="${can?'':'go'}" id="new">出門</button><p class="dim">約 20 到 25 分鐘，會記住進度。最後會直接告訴你答案。路上的人物，之後會慢慢換成水彩。<br>月下譯經人 soma_sanskrit</p>`);
+  pic(im("cover","一個人走在通往遠山的小路上"),`<h1 style="margin-bottom:4px">請佛住世</h1><p class="dim" style="margin:0">聞佛出世・續篇｜尋找善知識</p><p class="story">你娘走了以後，你爹一直很想她。後來他也病了。有一晚他問你：「人到底要怎麼樣，才能不痛苦？」<br>你答不出來。要是佛陀還在，就可以問他了。<br>朋友說，佛陀不在了，可是善知識還有。遇到了，要請他留下來。<br>你決定去找。只是善知識是什麼樣子，你們都不知道。</p>${can?'<button class="go" id="res">接著上次</button>':''}<button class="${can?'':'go'}" id="new">出門</button><p class="dim">約 10 到 20 分鐘，會記住進度。最後會直接告訴你答案。路上的人物，之後會慢慢換成水彩。<br>月下譯經人 soma_sanskrit</p>`);
   app.firstChild.classList.add("cov");
   $("#new").onclick=()=>{S={};go("mode")};if(can)$("#res").onclick=()=>{S=old;S.aq=S.aq||[];S.cr=S.cr||mkcr();S.mh=S.mh||[];S.ec=S.ec||{};if(S.ci==null)S.ci=-1;PH[S.p]()}}
 cover();
