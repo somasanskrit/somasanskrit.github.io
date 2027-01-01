@@ -796,13 +796,98 @@ FB.lib=["你弟弟最愛聽{h}講經。學了三年，他一開口，就說得�
 const fty=g=>isK(g.id)?"k":isL(g.id)?"L":isM(g.id)?"m":bad(g.id)?"b":"g";
 // 哪些人有自己的一頁：請到小廟的一定有，善知識優先，最多四位；同一類不重複同一件事，同一位鎮上的人不重複出場
 const fkey=(t,i,id)=>{const x=(t=="b"?FB[id]:FP[t][i]).join("");return x.includes("阿春")?"阿春":x.includes("老李")?"老李":/在外面喝酒/.test(x)?"喝酒":/報仇/.test(x)?"報仇":/弟弟/.test(x)?"弟弟":/你爹/.test(x)?"你爹":""};
-const mkfr=()=>{const A=RG().filter(g=>S.req[g.id]!=null&&S.req[g.id]!="no"),pr=g=>(S.req[g.id]=="home"?0:10)+({g:1,m:1,b:2,L:2,k:3})[fty(g)],L=[],used=new Set();
+const mkfr=()=>mkvl(mkfr0());
+const mkfr0=()=>{const A=RG().filter(g=>S.req[g.id]!=null&&S.req[g.id]!="no"),pr=g=>(S.req[g.id]=="home"?0:10)+({g:1,m:1,b:2,L:2,k:3})[fty(g)],L=[],used=new Set();
   [...A].sort((a,b)=>pr(a)-pr(b)).forEach(g=>{if(L.length>3)return;const t=fty(g),q=S.req[g.id]=="home"?4:S.req[g.id];if(t=="b"){const k=fkey(t,0,g.id);if(k)used.add(k);L.push([g.id,0]);return}
     const c=[q,0,1,2,3,4].find(i=>!L.some(x=>fty(by[x[0]])==t&&x[1]==i)&&!(fkey(t,i)&&used.has(fkey(t,i))));if(c==null)return;const k=fkey(t,c);if(k)used.add(k);L.push([g.id,c])});
   return L.sort((a,b)=>A.indexOf(by[a[0]])-A.indexOf(by[b[0]]))};
 const fh=(s,g)=>s.replace(/\{h\}/g,g.h);
-const ftx=(g,i)=>{const t=fty(g),q=S.req[g.id],b=t=="b"||t=="L";return [fh(q=="home"?(S.pick=="late"?"{h}在小廟住了下來。":"{h}在小廟旁邊住了下來。"):FI[q](g),g),...(t=="b"?FB[g.id]:FP[t][i]).map(x=>fh(x,g)),...(t=="g"||t=="b"?[q=="home"?g.end[B(g.id)]:g.far[B(g.id)]]:[]),
+const ftx=(g,i,v)=>{const t=fty(g),q=S.req[g.id],b=t=="b"||t=="L";return [fh(q=="home"?(S.pick=="late"?"{h}在小廟住了下來。":"{h}在小廟旁邊住了下來。"):FI[q](g),g),...(v?vtx(g,v):t=="b"?FB[g.id]:FP[t][i]).map(x=>fh(x,g)),...((t=="g"||t=="b")&&(!v||q=="home")?[q=="home"?g.end[B(g.id)]:g.far[B(g.id)]]:[]),
   fh(b?(q=="home"?"有時候你會想起來，是你把{h}請回來的。":"有時候你會想起來，是你開口請{h}的。"):t=="k"?"{h}是很好的人。你從來沒有後悔請過{h}。只是你爹的那一句，還放在那裡。":q==3?"有一次{h}跟你說：「你每次來，都在問。我就想，那再多留幾年吧。」":"有一次{h}跟你說：「那時候你開口，我才想，那就再多做幾年吧。」",g)]};
+// ---------- 出發那天早上，託你問一句的鎮上人。和路上的人不綁在一起，結局時隨機去見你請的人 ----------
+// a 出門前 N 從此不管了 D 改去做別的 A 什麼都要等他點頭 g 遇到善知識。{h} 善知識 {n} 名字
+const VL={
+tu:{n:"打鐵的阿土",s:"阿土",p:"他",a:["阿土放下兩文錢，沒有走。「你要是找到了，也替我問一聲。」他說，「我兒子學壞了，天天跟人去賭。這樣的，還有沒有救？」","他說話的時候，一直看著地上。"],
+N:["阿土回來以後，就不管了。他說，自己看開了。","三年後，他兒子被官府抓走。阿土坐在你店裡，很小聲地問：「要是我那時候，管一管呢？」"],
+D:["阿土照著做，做得很勤，逢人就說，兒子快要好了。他沒有再去賭場找過人。","三年後，他兒子被官府抓走。「我都照做了啊。」阿土一直跟你說。"],
+A:["從那以後，阿土什麼都要等{h}點頭，才敢跟兒子說話。","有一天晚上，他兒子跪下來，求他幫忙。阿土說，等我去問過。等他問完回來，兒子已經不見了。"],
+g:["阿土回去以後，沒有再打兒子。他開始去看，兒子每次去賭以前，家裡發生了什麼。看了半年，他說：「多半是我罵完他的那天晚上。」","兒子後來還是去過幾次。可是每一次，都自己走回來了。"]},
+xiu:{n:"隔壁的阿秀",s:"阿秀",p:"她",a:["阿秀買完豆腐，站著沒有走。「那位善知識要是肯來，」她說，「我想聽他說說話。」","風吹起來，她趕快把袖子拉好。你看見她的手上，有一塊青的。"],
+N:["阿秀回去以後，就不再說什麼了。丈夫打她，她忍了五年。","有一天她來買豆腐，手抬不起來。「是你說，可以去問的。」她沒有怪你，只是這樣說。"],
+D:["阿秀照著做，一天也沒有停。丈夫還是一樣打她，她就做得更多。","有一天她來買豆腐，手抬不起來。「是不是我做得還不夠？」她問你。"],
+A:["丈夫一直打她，阿秀想離開那個家。可是{h}沒有說可以，她就不敢走。","等了五年。有一天她來買豆腐，手抬不起來，還是跟你說：「再等等，{h}會告訴我的。」"],
+g:["說到一半，{h}看見了那截袖子。「今天晚上，」{h}先問，「你有沒有別的地方可以住？」","阿秀後來搬回娘家，自己擺了一個攤子，賣鞋底。有人來哭，她也會先問這一句。"]},
+lian:{n:"染布的阿蓮",s:"阿蓮",p:"她",a:["阿蓮把籃子放下來。「我一個人的時候，心裡就慌。」她說，「也沒有發生什麼事，就是慌。這個，也可以問嗎？」","你說可以。她笑了：「真的假的，我也分不出來。你帶回來的，我就信。」"],
+N:["阿蓮輕鬆了一陣子，什麼都不去想。過了幾個月，又慌起來，她就怪自己，怎麼還在想。","後來她不太出門了。你送豆腐過去，她隔著門說：「沒事，本來就沒有什麼事。」"],
+D:["阿蓮照著做，做的時候，真的不慌了。一停下來，又慌。所以她就不敢停。","後來，店裡的布都沒有人染了。「再一下子，就會好了。」她跟你說。"],
+A:["阿蓮說，只有在{h}旁邊，才不慌。本來一個月去一次，後來十天，後來三天。","她把店關了。「我現在什麼都不怕了，」她跟你說，「就怕{h}哪一天，不在了。」"],
+g:["{h}請阿蓮下一次慌的時候，先不要跑去找人，看看它是從哪裡來的。她說，第一次看，嚇得要命。","過了一年，她跟你說：「它還是會來。可是我認得它了，就沒有那麼怕。」她染的布，比從前亮。"]},
+li:{n:"賣菜的老李",s:"老李",p:"他",a:["老李等別人都走了，才靠過來。「我從前，做過一件對不起我妹妹的事。」他說，「她那塊田，是我騙走的。」","「現在去還，會不會太晚了？」他問。你說，你替他問。"],
+N:["老李笑著回來，說他心裡沒事了。田沒有還。","他妹妹後來搬走了。走的那天，她來買最後一塊豆腐，看了你很久，什麼都沒有說。"],
+D:["老李照著做，做完，心裡舒服多了。他說，這樣就算還過了。田還是他的。","他妹妹後來搬走了。走的那天，她來買最後一塊豆腐，看了你很久，什麼都沒有說。"],
+A:["老李一直等{h}說，什麼時候去還才好。那邊沒有說，老李就一直等。","他妹妹病了，先走了。老李拿著田契，在她家門口，站了一個下午。"],
+g:["老李隔天就去還了。他妹妹把田契丟在地上，沒有讓他進門。他撿起來，第二天又去。","第三年，她來買豆腐，多買了一塊，叫你拿給老李。那塊豆腐，老李放到壞了，也捨不得吃。"]},
+yue:{n:"賣傘的阿月",s:"阿月",p:"她",a:["阿月走得很慢。「我這個腳，腫了一個月了。」她說，「我娘當年，也是這樣開始的。」","「我不是要你問怎麼治。」她說，「你替我問，要怎麼樣，才能不那麼怕。」"],
+N:["阿月回來以後，說她不怕了，也不用去看大夫了。","等到她走不動，大夫才知道，她已經病了半年。「怎麼拖了這麼久？」大夫問你。你答不出來。"],
+D:["阿月每天照著做，大夫就先不看了。她每天都說，今天好像好一點。","等到她走不動，大夫才知道，她已經病了半年。「是我做得不夠好。」她還是笑著，跟你說。"],
+A:["阿月想去看大夫，{h}沒有點頭，她就不敢去。","等到她走不動，大夫才知道，她已經病了半年。她還在替{h}說話：「一定是有道理的。」"],
+g:["{h}先問她，看過大夫沒有，叫你弟弟背她去。吃藥的那半年，{h}教她看，哪一份是腳在痛，哪一份是怕。","腳好了一半。「怕，好了一大半。」阿月說。下雨天，她還是拖著腳，出來賣傘。"]},
+you:{n:"賣油的太太",s:"賣油的太太",p:"她",a:["她抱著孩子來，孩子又在發燒。「一個月燒三次。」她說，「我整晚都不敢睡，一直摸他的頭。」","「你去吧。」她說，「找到了，叫他也來看看我們。」"],
+N:["孩子再發燒的時候，賣油的太太沒有去請大夫。她說，放寬心就好。","是你半夜跑去請的。孩子救回來了，耳朵卻聽不太到了。她再也沒有來你店裡買豆腐。"],
+D:["孩子再發燒的時候，她先去做{h}教的。做完，天都亮了。","是你跑去請大夫的。孩子救回來了，耳朵卻聽不太到了。她抓著你問：「是不是還少做了什麼？」"],
+A:["孩子再發燒的時候，她先抱去給{h}看。走到那裡，天都亮了。","後來是你跑去請大夫的。孩子救回來了，耳朵卻聽不太到了。她還是說，幸好先去問過。"],
+g:["{h}叫她把孩子每次發燒以前，吃了什麼、睡了多久，都告訴大夫。又請幾個鄰居排好，晚上輪流替她看。","孩子後來還是會發燒。可是賣油的太太，晚上睡得著了。「怕還是怕，」她說，「可是該做的，都有人一起做。」"]},
+wu:{n:"挑水的老吳",s:"老吳",p:"他",a:["老吳欠你三個月的豆腐錢。他看見你，想繞過去，又走了回來。「我一個人，欠了七家。」他說，「晚上都睡不著。」","「你不要催我，我會還。」他說，「你就替我問問，這種日子，要怎麼過。」"],
+N:["老吳回來以後，睡得很好。他說，欠不欠，想開了就好。七家的錢，他都不還了。","賣米的那一家收不到錢，年底關了門。老闆走以前，來跟你說：「是你請的那一位教他的。」"],
+D:["老吳照著做，做得很認真，水都少挑了好幾擔。他說，做夠了，錢自然會來。","後來他又多欠了兩家。有一天早上，他的扁擔放在你店門口，人不見了。"],
+A:["老吳把賺來的錢，先拿去供養{h}。他說，別的可以欠，這個不能欠。","後來他又多欠了兩家。有一天早上，他的扁擔放在你店門口，人不見了。"],
+g:["{h}陪他把七家都寫在紙上，從最小的一家開始，一個月還一點。「怕的時候，就看這張紙。」{h}說，「不要看心裡那一張。」","他還了六年。最後一家，是你。他把三個月的豆腐錢放在桌上，又買了一塊豆腐。"]},
+po:{n:"賣雞蛋的阿婆",s:"阿婆",p:"她",a:["阿婆一來就罵媳婦，罵了半個時辰。罵完，她坐在你的凳子上，忽然不說話了。","「我也不想這樣。」她說，「嘴巴一張開，就出來了。你替我問問，這個有沒有藥。」"],
+N:["阿婆回來以後，罵得更大聲了。她說，沒有什麼好改的。","後來媳婦帶著孩子走了。阿婆坐在店門口，坐到天黑。「我是不是，應該改一改的？」她問你。"],
+D:["阿婆照著做，做得很勤，罵得也很勤。","後來媳婦帶著孩子走了。「沒關係，我都有在做。」阿婆說。說完，她自己坐在店門口，坐到天黑。"],
+A:["阿婆現在罵人，都會加一句：「人家師父也是這樣說的。」","後來媳婦帶著孩子走了。走以前，她來買了一塊豆腐。「娘從前罵完，還會後悔。」她說，「現在不會了。」"],
+g:["{h}請阿婆數一數，一天罵幾句。她數了三天，自己嚇一跳。{h}又問她，罵出來以前，心裡先有什麼。她想了很久：「怕。怕他們不要我。」","後來她還是會罵，罵到一半，會停下來。孫子學她說：「阿婆，今天第幾句了？」"]}};
+// 潑冷水的：[出門前, 請對了, 請錯了, 沒有請]
+const VC=[["賣豬肉的",["「善知識？」他笑了，「我看你是豆腐做膩了。」","笑完，他包了一包炒豆子塞給你。「路上吃。」他說，「找不到，就早點回來。」"],"賣豬肉的有一天也坐到後面去聽了。你看見他，他說，他只是路過。","賣豬肉的什麼都沒有說。只是從那年起，他每天都來多買一塊豆腐。","賣豬肉的看見你回來，說：「我就說吧。」過了一會兒，又說：「回來就好。」"],
+["算命的",["「不用去了。」他說，「你今年出門不利，找誰都一樣。」","你問他，那在家呢？「在家也不利。」他說，「不過在家的話，可以天天來找我。」"],"算命的說，他早就算到，你今年會遇到貴人。","算命的說，他早就說過，你那年出門不利。這一次，你沒有回嘴。","算命的說，他早就說過，找誰都一樣。你請他喝了一碗豆漿。"],
+["賣布的老闆",["「你爹的事，過去就過去了。」他說，「人都走了，你還出去找什麼答案？」","他說完，自己也沒有走。「我太太走的時候，」他說，「也問過我差不多的話。」"],"賣布的老闆有一天來問你，那一位住在哪裡。「我替我太太問的。」他說。","賣布的老闆本來也想去問一問。聽了鎮上的事，他又把門關上了。","賣布的老闆問你，找到答案了沒有。你說沒有。他點點頭，坐下來，陪你磨了一個下午的豆子。"]];
+// 路上的人，聽了鎮上人的事，會說的一句：[善知識, 有偏差, 聽完以後變成哪一種]
+const AV={
+pot:["「跟你說改不了的，不要信。」{h}說，「這是好幾樣東西湊起來的，我們先看，哪一樣動得了。」","「這都是注定的。」{h}說，「改不了的啊。」","N"],
+cart:["「從前怎麼樣，先不要管。」{h}說，「現在這一步，你要怎麼走？」","「是從前欠的。」{h}說，「忍一忍，還完就好了。」","N"],
+blind:["「不是每一條路都走得通。」{h}說，「我們一條一條看。」","「你心裡覺得怎麼樣好，就怎麼樣。」{h}說，「都對。」","N"],
+great:["「道場明天再蓋。」{h}說，「先說你的事。」","「這些都是小事。」{h}說，「來幫忙蓋道場，做了大事，小事自然就沒有了。」","D"],
+bodhi:["「先吃一碗粥。」{h}說，「吃完，你慢慢說，我們來看它是怎麼來的。」","「不要只想著自己的苦。」{h}說，「去幫別人，幫久了，就忘了。」","D"],
+ferry:["「會變的東西，才改得了。」{h}說，「走，我陪你去看。」","「都是空的。」{h}說，「本來就沒有這件事。」","N"],
+granny:["「抓得太緊了，是不是？」{h}說，「先鬆一點點，看看手裡是什麼。」","「放一千條魚。」{h}說，「放完就好了。」","D"],
+pure:["「念佛，先讓心站穩。」{h}說，「站穩了，這件事還是要去做。」","「到了那裡，就都好了。」{h}說，「現在不用管它。」","N"],
+med:["「我看不見有誰在害你。」{h}說，「我們來看，這個是怎麼起來的。」","「我看見了。」{h}說，「是你家過世的人，放心不下。燒點紙就好。」","D"],
+book:["「寫得再好，也是紙上的。」{h}說，「你這件事，今天就可以做一點。」","「到最後，什麼都沒有了。」{h}說，「想它做什麼？」","N"],
+watch:["「不用等什麼光。」{h}說，「你先看，今天晚上，是什麼在吵你。」","「晚上坐著等光。」{h}說，「看見光，就什麼都好了。」","D"],
+heir:["「我說的，你拿去試。」{h}說，「不對，就回來罵我。」","「照我說的就好。」{h}說，「不要再去問別人。」","A"],
+easy:["「這個不好走，我先跟你說。」{h}說，「不過一步一步，走得到。」","「多做好事。」{h}笑著說，「福報滿了，自然就好了。」","D"],
+fa:["「先不要拜我。」{h}說，「坐下來。這件事，是什麼時候開始的？」","「常常來寺裡。」{h}說，「有什麼事，先來問過我。」","A"],
+nun:["「你不用一直來找我。」{h}說，「我教你，怎麼自己看。」","「難過了，就到我這裡來。」{h}輕輕地說，「在我旁邊，就沒有事了。」","A"],
+shop:["「想哭就哭，不用笑給我看。」{h}說，「哭完，我們來想，現在做得了什麼。」","「不要說出來，說了就會變成真的。」{h}說，「每天笑，就會好。」","D"],
+sure:["「你照著試。」{h}說，「試了沒有用，要回來跟我說，那是我沒有講清楚。」","「照我教的做。」{h}說，「心裡不要懷疑。一懷疑，就沒有用了。」","A"],
+mute:["「坐一下。」{h}說。過了很久，{h}又說：「坐完，還是要去做。」","「坐下來。」{h}說，「靜了，就沒有了。」","N"],
+young:["「我會的不多。」{h}說，「不過，我們可以一起看，它是怎麼來的。」","「一定是哪裡沒有守好。」{h}說，「守得再嚴一點，就會好。」","D"],
+wood:["「躲到山上來，它也會跟著上來。」{h}說，「要看清楚，才算完。」","「離他們遠一點。」{h}說，「離開了，就不苦了。」","N"],
+chan:["「你心裡那一句，現在還在不在？」{h}說，「看著它。」","「誰在苦？」{h}說，「找不到吧？找不到，就沒有事了。」","N"],
+zhou:["「先念一念，讓心停下來。」{h}說，「停下來，再看該做什麼。」","「念咒。」{h}說，「念滿十萬遍，就會好。」","D"],
+big:["「那個『我』，先不要急著丟，也不要急著抓。」{h}說，「先看，現在是哪裡在痛。」","「會苦的，是那個自私的小我。」{h}說，「真正的你，從來沒有事。」","N"],
+lib:["「經上說的，就是你這件事。」{h}把書放下來，「不用背，我們一句一句對著看。」","「經上都寫了，是你自己沒有讀懂。」{h}說，「回去，把我講的背起來。」","A"]};
+// 說不通的組合：叫人離遠一點，對被打的人反而是對的
+const VNO={wood:["xiu","yue"],shop:["po","you"],great:["you"],bodhi:["you"],easy:["you"],granny:["you"],young:["you"]};
+const VT={L:["{n}去聽{h}說話，聽得一直點頭。{h}說得真好。{s}照著做，也真的好過了一陣子。","有一天{p}折回去拿東西，撞見{h}關起門來，是什麼樣子。從那以後，誰來說法，{p}都不聽了。「說得那麼好的人，都是這樣。」{p}說。那件事，{p}也不再問了。"],
+k:["{n}去找{h}，說了那件事。{h}陪{p}坐了一個晚上，臨走還塞了一袋吃的給{p}。「有人聽，真好。」{p}說。","只是那件事，還在那裡。{p}問你們，要怎麼樣才會停。你和{h}，都不知道。"],
+m:["{n}去找{h}，說了那件事。「我不會講。」{h}說。第二天，{h}去{s}家裡，幫忙做了一天的事。後來每隔幾天就去，只問一句：「今天怎麼樣？」","{s}被問了一年，自己慢慢看出來，那件事是怎麼起來的。{p}跟你說，是{p}自己想通的。{h}聽了，點點頭：「對。」"]};
+const vtx=(g,v)=>{const V=VL[v],t=fty(g),a=AV[g.id],r=t=="b"?[`{n}去找{h}，說了那件事。${a[1]}`,...V[a[2]]]:t=="g"?[`{n}去找{h}，說了那件事。${a[0]}`,...V.g]:VT[t];
+  return [...((S.vs||[]).includes(v)?[`你還記得出門那天早上，${V.s}站在豆腐店門口，託你問一句。`]:[]),...r.map(x=>x.replace(/\{n\}/g,(S.vs||[]).includes(v)?V.s:V.n).replace(/\{s\}/g,V.s).replace(/\{p\}/g,V.p))]};
+// 結局：誰去見了誰，隨機配。聽過他說話的人優先
+const mkvl=L=>{const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),vs=S.vs||[],P=[...sh((S.vl||[]).filter(v=>vs.includes(v))),...sh((S.vl||[]).filter(v=>!vs.includes(v)))];let n=0;
+  const own=/弟弟|你照|你問過|你自己|你娘|孩子/,nam=/阿土|阿秀|阿蓮|老李|阿月|賣油|老吳|阿婆/;
+  [...L].sort((a,b)=>bad(b[0])-bad(a[0])||(VNO[b[0]]||[]).length-(VNO[a[0]]||[]).length).forEach(x=>{const g=by[x[0]],t=fty(g),old=t=="b"?FB[g.id].join(""):"",keep=n>0&&Math.random()<(t=="b"?(own.test(old)&&!nam.test(old)?.3:0):.35);if(keep)return;const k=P.findIndex(v=>!(VNO[g.id]||[]).includes(v));if(k<0&&!(P.length&&nam.test(old)))return;x[2]=P.splice(Math.max(k,0),1)[0];n++});return L};
 const WHO=["賣針線的貨郎","趕驢子的人","往北邊送信的人","背鹽的人","從你們鎮上來的木匠","賣布的夫妻","趕考的讀書人","補傘的人","送親戚回家的老人","押貨的船工"];
 const by=Object.fromEntries([M,...G].map(g=>[g.id,g]));
 const out=(b,c)=>x=>bg(b,c,x);
@@ -1166,7 +1251,11 @@ friend2(){pic(ART.study(),`${st(["朋友在鎮上教書，讀過很多經。你�
 vow(){pic(ART.study(),`${st("他翻到其中一頁，一個字一個字念給你聽。")}<div class="note2"><p style="padding:0;text-indent:0">「……及諸菩薩、聲聞緣覺、有學無學，乃至一切諸善知識，我悉勸請莫入涅槃……為欲利樂一切眾生。」</p></div>${st("念完，他抬起頭看你。")}<button class="go" id="g">「我是賣豆腐的，你再說一次。」</button>`);$("#g").onclick=()=>go("vow2")},
 vow2(){pic(ART.study(),`${st(["他笑了，把經放下來。「這一品叫〈普賢行願品〉。普賢菩薩發了十個大願，這是第七個，叫請佛住世。」","「佛要離開的時候，他就請佛不要走，留下來幫助大家。」他用手指著中間那一行，「他請的不只是佛。菩薩、還在學的人、已經學成的人，一直到所有的善知識，他都請。」","你想了想。「就是說，有人知道苦怎麼停，我們就要開口，請他留下來？」","「對。」他說，「阿難那時候，就是沒有開口。」"])}<button class="go" id="g">「那要去哪裡找？」</button>`);$("#g").onclick=()=>go("friend3")},
 friend3(){pic(ART.study(),`${st(["「聽走遠路的人說，北邊的名山上，好像有一位。」","「那我去。」你說，「先替我爹問一問。那位善知識要是肯，就請他來我們這裡住。以後誰家再有人這樣問，就有地方問了。」","朋友點點頭，又停下來。「可是，善知識到底要怎麼認？」","你們兩個人想了一個下午，誰也說不出來。"])}<button class="go" id="g">去廟裡問師父</button>`);$("#g").onclick=()=>go("ask0")},
-ask0(){const v=M.ev[M.ev.length-1];pic(sv(D.master()),`<h2 style="font-size:23px">${v[0]}</h2>${st(txt(M,v))}<button class="go" id="g">把店交給弟弟，收拾包袱</button>`);$("#g").onclick=()=>go("bye")},
+ask0(){const v=M.ev[M.ev.length-1];pic(sv(D.master()),`<h2 style="font-size:23px">${v[0]}</h2>${st(txt(M,v))}<button class="go" id="g">過了幾天，要出門了</button>`);$("#g").onclick=()=>go("vill",{vk:""})},
+vill(){const P=im("streetb"),v=S.vk,back=()=>go("vill",{vk:""});
+  if(v){const V=v=="c"?VC[S.vc]:null;pic(P,`<p class="dim">${V?V[0]:VL[v].n}</p>${st(V?V[1]:VL[v].a)}<button class="go" id="g">${V?"「我走了。」":"「我替你問。」"}</button>`);$("#g").onclick=back;return}
+  pic(P,`${st(S.vs.length+S.vd>=S.vo.length?"人都走了。店門口空空的，只剩下你和那幾塊豆腐。":S.vs.length||S.vd?"還有人站在店門口。":["出門那天早上，你照常開了店，把豆腐切好。","鎮上的人都聽說了，你要去找善知識。有幾個人買完豆腐，沒有馬上走。"])}<div class="spots">${S.vo.map(k=>`<button data-v="${k}" ${k=="c"?S.vd?"disabled":"":S.vs.includes(k)?"disabled":""}>${k=="c"?VC[S.vc][0]:VL[k].n}</button>`).join("")}</div><button id="n" class="${S.vs.length+S.vd>=S.vo.length?"go":""}">把店交給弟弟，去跟師父告別</button>`);
+  on("[data-v]",b=>{const k=b.dataset.v;if(k=="c")S.vd=1;else if(!S.vs.includes(k))S.vs.push(k);go("vill",{vk:k})});$("#n").onclick=()=>go("bye")},
 bye(){pic(ART.letter(),`${st(["你把一個月的米放下。師父從灶腳走出來，手上都是麵粉。他咳了幾聲，拿出一封信。","「真的找不到，再打開。」","朋友背著書箱，已經在路口等你了。「學堂請人代課了。」他說，「我也想看看。」","你們都不知道善知識是什麼樣子。你想，路上遇到人，就一個一個問，一個一個看。"])}<button class="go" id="g">上路</button>`);$("#g").onclick=()=>go("arrive",{i:0,x:0})},
 arrive(){const g=G0(),pv=S.i&&by[S.g[S.i-1]].at==g.at,ar=pv?[g.ar2,...g.ar.slice(1)]:g.ar;pic(sv(D[g.id]()),`<p class="dim">${g.pl}</p>${dd()}${st(ar)}<button class="go" id="g">留下來看看</button>`);$("#g").onclick=()=>go("look",{see:-1})},
 look(){const g=G0(),e=S.e[g.id],o=S.ob[g.id],left=room(g)>0,out=()=>go(S.met.includes(g.id)?"choose":"turn",{see:-1});
@@ -1267,10 +1356,10 @@ end(){const p=S.pick,c=S.com&&by[S.com],b=B("master");let h,t;
   else if(S.k==2){const o=miss(),fork=!!o.length&&S.br.slice(0,S.fk).flat(2).includes(o[0].id);h=S.sp==1?"朋友走的那條路":S.fk?"你沒有走的那條路":"你沒有走到的地方";
    t=o.length?[`很多年以後，有個客人來吃豆腐，說起${o[0].pl}。`,`「那裡從前有一位善知識。」他說，「大家只記得，是${EP[o[0].id][S.hb[o[0].id]].replace("那個","一個")}。」`,...(S.inv?["「有人請他留下來嗎？」你問。",`「有。聽說是一個賣傘的。」他說，「${o[0].h}就多留了七年。」`]:["「有人請他留下來嗎？」你問。",`「沒有吧。」他想了想，「每個人都以為，${o[0].h}會一直在那裡。」`]),fork?"你算了算日子。你站在岔路口的那一天，他還在。":"你算了算日子。你往回走的那一天，他還在。"].map((x,i,a)=>i==a.length-1?ta(x,o[0]):x):S.sp==1?[]:S.fk?["有時候，你會想起那個岔路口。","要是那時候走了另一條路，會遇到誰呢？","你問過幾個走那條路的人。他們說，沒有什麼特別的。"]:["有時候，你會想，要是那時候再往前走，會遇到誰呢？","你問過幾個走得更遠的人。他們說，沒有什麼特別的。"]}
   if(S.k==2&&S.sp==1){const f=FR[S.fx][B(S.fx)];t=[S.st?f.sl:f.l,...t]}
-  if(S.k==3){h="你自己呢？";const l=S.tu.filter(id=>S.met.includes(id)).slice(-2);t=["你還是賣豆腐。",...l.map(id=>by[id].me),l.length?`你忘了是誰先問你的。想了一會兒，才想起來，是${by[l[l.length-1]].n}。`:"路上的事，你不常跟人說。磨豆子的時候，有時候會想起來。",...dad()]}
+  if(S.k==3){h="你自己呢？";const l=S.tu.filter(id=>S.met.includes(id)).slice(-2);t=["你還是賣豆腐。",...l.map(id=>by[id].me),l.length?`你忘了是誰先問你的。想了一會兒，才想起來，是${by[l[l.length-1]].n}。`:"路上的事，你不常跟人說。磨豆子的時候，有時候會想起來。",...(S.vc!=null?[(z=>VC[S.vc][z.W.length?3:z.R.length?2:4])(res())]:[]),...dad()]}
   pic([ART.temple,ART.road,S.sp==1||!S.fk?ART.road:ART.fork,ART.tofu][S.k](),`<p class="dim">多年以後</p><h2 style="font-size:23px">${h}</h2>${st(t)}<button class="go" id="g">${[Object.values(S.req).some(x=>x!="no")?"你請過的人，後來呢？":"路上的人，後來呢？",S.sp==1?"朋友走的那條路":S.fk?"你沒有走的那條路":"你沒有走到的地方","你自己呢？",S.st&&bad(S.fx)?"有一天，弟弟收了店，坐到你旁邊":"有一天，朋友來吃豆腐"][S.k]}</button>`);$("#g").onclick=()=>{if(S.k==0){S.fr=mkfr();if(S.fr.length)return go("fruit",{fz:0})}S.k<3?go("end",{k:S.k+1}):go("talk")}},
 fruit(){const [id,i]=S.fr[S.fz],g=by[id],q=S.req[id],n=S.fr.length,last=S.fz==n-1;
-  pic(sv(D[id]()),`<p class="dim">你請過的人${n>1?`　${S.fz+1}／${n}`:""}</p><h2 style="font-size:23px">${g.n}</h2><p class="dim">你說：「${q=="home"?"請您跟我回去，在我們的小廟住下來。":ASK[q][0]}」</p>${st(ftx(g,i))}<button class="go" id="g">${last?"然後呢？":"下一位"}</button>`);
+  pic(sv(D[id]()),`<p class="dim">你請過的人${n>1?`　${S.fz+1}／${n}`:""}</p><h2 style="font-size:23px">${g.n}</h2><p class="dim">你說：「${q=="home"?"請您跟我回去，在我們的小廟住下來。":ASK[q][0]}」</p>${st(ftx(g,i,S.fr[S.fz][2]))}<button class="go" id="g">${last?"然後呢？":"下一位"}</button>`);
   $("#g").onclick=()=>last?go("end",{k:1}):go("fruit",{fz:S.fz+1})},
 talk(){const any=Object.keys(S.req).length;pic((S.st&&bad(S.fx)?ART.tofu:ART.friend2)(),`${st(["他的頭髮也白了。你們坐在店門口曬太陽。","「我們都希望善知識留下來。」他說，「可是請錯了，住得越久，傳下去的就越是別的東西。」",any?"「你開口請過的，」他問，「是嗎？」":"「你一路上遇到的那些人，」他問，「有哪一個是嗎？」","你沒有馬上回答。你把那些事，又從頭想了一遍。"])}<button class="go" id="g">原來……</button>`);$("#g").onclick=()=>go("aha")},
 aha(){const w=RG().filter(g=>S.met.includes(g.id)),a=w.filter(g=>isG(g.id)),kd=w.filter(g=>isK(g.id));
@@ -1291,7 +1380,7 @@ ans(){const met=g=>g==M||S.met.includes(g.id),all=[...S.all.map(id=>by[id]),M];a
   const mw=["念錯了，他肯改；不知道的，他說不知道，不怕別人笑；他說得出痛苦怎麼停，也放你出去找更清楚的人。","念錯了，他不改；不知道的，他說得很肯定；他要你只聽他的。他也對你好，粥是真的，只是這樣的教法，會把門關起來。"];
   const why=g=>g==M?(isK("master")?"念錯了，他肯改；不知道的，他說不知道，也叫你出去多看一些人。只差一樣：你爹問的那一句，他也答不出來。":mw[B("master")]):isK(g.id)?KWHY(g):WHYB(g),asked=g=>g==M?S.pick=="master":S.req[g.id]!=null,late=S.pick=="late";
   const did=g=>{const q=S.req[g.id];return g==M?(late?`你第 ${S.hd} 天到家。他在第 ${S.d} 天走了。`:asked(g)?"你請他多教你們幾年，他多留了七年。":"你回到他身邊，陪他走完最後那一段。"):!met(g)?`這一次，你沒有走到${g.h}那裡。`:q==null?(S.bk==g.id&&S.gn[g.id]?`你回頭去找${g.h}，${g.h}已經走了。`:"你沒有開口。"):q=="home"?`你請${g.h}到小廟，${g.h}來了。`:q=="no"?`你請${g.h}到小廟，${g.h}沒有答應。`:`你說：「${ASK[q][0]}」`};
-  const card=g=>`<section class="rev"><div><span class="tag ${bad(g.id)?"no":isK(g.id)?"":"ok"}" style="font-size:19px">${bad(g.id)?"✗ 不是":isK(g.id)?"△ 是好人":"✓ 是"}</span>　<b style="font-size:19px">${g==M?"你的師父":g.n}</b></div><p class="dim" style="margin:0">${did(g)}</p>${(x=>x?`<details><summary class="dim">你請了以後，發生的事</summary><div class="ev ${bad(g.id)?"bad":""}">${ftx(g,x[1]).map(y=>`<p style="margin-bottom:8px">${y}</p>`).join("")}</div></details>`:"")((S.fr||[]).find(x=>x[0]==g.id))}<p style="margin:0">${why(g)}</p>${g!=M||isA("master")?XBOX(g):""}${bad(g.id)?(S.sc[g.id]>3&&met(g)&&!isL(g.id)?`<p style="margin:0">你看見${g.h}對人的好，也是真的。對人好，和方向對不對，是兩件事。</p>`:""):isK(g.id)?KBOX:`<div class="ev"><small>這一局，寫故事的人給${g.h}的設定</small><p><b>${RK[S.rk[g.id]][0]}</b><br>${ta(RK[S.rk[g.id]][1],g)}</p></div>`}<details><summary class="dim">從哪裡看得出來，經典怎麼說</summary><div class="col">${boxes(g)}</div></details>${g==M?`<details><summary class="dim">${S.pick=="late"?"這幾句，你來不及問他":"回家以後，問他的話"}</summary><div class="col">${MQ.map((q,k)=>`<div class="ev">${S.pick=="late"||(S.mq||[]).includes(k)?"":"<small>你沒有問</small>"}<p><b>${q}</b><br>${mans(k)}</p></div>`).join("")}</div></details>`:srev(g)}${g==M?`<details><summary class="dim">他寫給你的信${S.op?"":"（你沒有打開）"}</summary><div class="note2">${letter()}</div><p>${isK("master")?"他沒有叫你一定要聽他的，肯讓你去比、去問。":LET[S.lt||0][bad("master")?4:3]}</p></details>`:""}<details><summary class="dim">下一次遇見${g.h}，可能剛好相反</summary><div class="col">${g.ev.filter(v=>v[3]).map(v=>`<div class="ev"><small>${v[0]}</small><p>${bad(g.id)?(typeof v[2]=="function"?v[2]():v[2]):v[3]}</p></div>`).join("")}</div></details></section>`;
+  const card=g=>`<section class="rev"><div><span class="tag ${bad(g.id)?"no":isK(g.id)?"":"ok"}" style="font-size:19px">${bad(g.id)?"✗ 不是":isK(g.id)?"△ 是好人":"✓ 是"}</span>　<b style="font-size:19px">${g==M?"你的師父":g.n}</b></div><p class="dim" style="margin:0">${did(g)}</p>${(x=>x?`<details><summary class="dim">你請了以後，發生的事</summary><div class="ev ${bad(g.id)?"bad":""}">${ftx(g,x[1],x[2]).map(y=>`<p style="margin-bottom:8px">${y}</p>`).join("")}</div></details>`:"")((S.fr||[]).find(x=>x[0]==g.id))}<p style="margin:0">${why(g)}</p>${g!=M||isA("master")?XBOX(g):""}${bad(g.id)?(S.sc[g.id]>3&&met(g)&&!isL(g.id)?`<p style="margin:0">你看見${g.h}對人的好，也是真的。對人好，和方向對不對，是兩件事。</p>`:""):isK(g.id)?KBOX:`<div class="ev"><small>這一局，寫故事的人給${g.h}的設定</small><p><b>${RK[S.rk[g.id]][0]}</b><br>${ta(RK[S.rk[g.id]][1],g)}</p></div>`}<details><summary class="dim">從哪裡看得出來，經典怎麼說</summary><div class="col">${boxes(g)}</div></details>${g==M?`<details><summary class="dim">${S.pick=="late"?"這幾句，你來不及問他":"回家以後，問他的話"}</summary><div class="col">${MQ.map((q,k)=>`<div class="ev">${S.pick=="late"||(S.mq||[]).includes(k)?"":"<small>你沒有問</small>"}<p><b>${q}</b><br>${mans(k)}</p></div>`).join("")}</div></details>`:srev(g)}${g==M?`<details><summary class="dim">他寫給你的信${S.op?"":"（你沒有打開）"}</summary><div class="note2">${letter()}</div><p>${isK("master")?"他沒有叫你一定要聽他的，肯讓你去比、去問。":LET[S.lt||0][bad("master")?4:3]}</p></details>`:""}<details><summary class="dim">下一次遇見${g.h}，可能剛好相反</summary><div class="col">${g.ev.filter(v=>v[3]).map(v=>`<div class="ev"><small>${v[0]}</small><p>${bad(g.id)?(typeof v[2]=="function"?v[2]():v[2]):v[3]}</p></div>`).join("")}</div></details></section>`;
   const {R,W,X,K}=res();
   const none=!all.some(g=>g!=M&&met(g)&&isG(g.id));
   const row=(c,h,n)=>`<div class="ev" style="background:${c}"><p><b style="font-size:19px">${h}</b><br>${n}</p></div>`;
@@ -1315,6 +1404,7 @@ function fresh(md){const some=a=>a[Math.random()*a.length|0],at=(k,n)=>shuf(G.fi
   {const c=AR.filter(id=>S.t[id]===1&&S.rk[id]!=6);if(c.length&&Math.random()<[.16,.16,.13][md]){const id=c[0]=="master"&&Math.random()<.5?"master":some(c),r=S.rk[id]=["mute","chan"].includes(id)?7:id=="easy"?8:some([7,8]);S.sv[id]=id=="master"&&r==7?1:Math.random()*2|0;if(id=="easy")S.hb[id]=1;if(id=="young"||id=="nun"&&r==8)S.hb[id]=0}}
   // 只會背特徵的人；答法盡量不和真的不還的人重複
   S.qk={};shuf(all.filter(id=>id!="blind")).forEach((id,n)=>{const k=[0,1,2,3].map(j=>(n+j)%4).find(j=>!(QNO[j]||[]).includes(id));if(Math.random()<(isA(id)?.6:.3))S.qk[id]=k});
+  S.vl=shuf(Object.keys(VL)).slice(0,4);S.vc=Math.random()*VC.length|0;S.vs=[];S.vd=0;S.vk="";S.vo=shuf([...S.vl,"c"]);
   S.ly={};S.ck={};shuf(all.filter(id=>S.t[id]===0)).slice(0,[3,0,3][md]).forEach(id=>{S.ly[id]=AR.includes(id)&&Math.random()<.4?(["mute","chan"].includes(id)?7:id=="easy"?8:some([7,8])):1;S.nc[id]=0;S.rk[id]=3});
   {const o=shuf([0,1,2,3]);[...Object.keys(S.ly),...all.filter(id=>S.t[id]==1&&S.rk[id]==3)].forEach((id,n)=>S.sv[id]=o[n%4])}
   ["master",...all].forEach(id=>{if(S.t[id]==2)S.rk[id]=0;S.sc[id]=some(AL[S.t[id]==1?S.rk[id]:isL(id)?3:"off"]);S.bv[id]=S.t[id]==1?(S.rk[id]==4?1:Math.random()<.2?1:0):S.t[id]==0&&BNO.includes(id)?0:Math.random()<.35?1:0;if(isM(id)){S.tu=S.tu.filter(x=>x!=id);if(id=="cart")S.hb[id]=1}});go("s0")}
@@ -1323,7 +1413,7 @@ function cover(){let old;try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){
   app.firstChild.classList.add("cov");
   $("#new").onclick=()=>{S={};go("mode")};if(can)$("#res").onclick=()=>{S=old;S.aq=S.aq||[];S.cr=S.cr||mkcr();S.mh=S.mh||[];S.ec=S.ec||{};if(S.ci==null)S.ci=-1;PH[S.p]()}}
 cover();
-self.__t={QNO,BNO,BX,BV,QK,AR,AX,isA,ax,M,txt,fu,WX,wbad,WORD,HINT,mkcr,FB,FP,fty,mkfr,isL,isM,near,stest0:stest,mans,MQ,CROWD,ECHO,KV,isK,SA,TE,sk,sans,stest,FQ,WORD,FR,PASS,APT,SC,cite,fresh,G,M,T,by,get S(){return S},go};
+self.__t={VL,VC,AV,VT,VNO,vtx,ftx,QNO,BNO,BX,BV,QK,AR,AX,isA,ax,M,txt,fu,WX,wbad,WORD,HINT,mkcr,FB,FP,fty,mkfr,isL,isM,near,stest0:stest,mans,MQ,CROWD,ECHO,KV,isK,SA,TE,sk,sans,stest,FQ,WORD,FR,PASS,APT,SC,cite,fresh,G,M,T,by,get S(){return S},go};
 
 }
 </script>
