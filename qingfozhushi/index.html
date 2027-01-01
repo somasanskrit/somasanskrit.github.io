@@ -280,7 +280,7 @@ mute:["他睡覺打呼，聲音大得像在拉鋸子。","他不太跟人說話�
 young:["他說話很硬，像在背書。說完才發現，又小聲補一句：「我是說，請坐。」","他很容易臉紅。你多看他兩眼，他就低下頭去。"]};
 // 揭曉時怎麼叫他：用玩家看過的那個習慣
 const EP={master:["那個滿手麵粉、在灶邊煮粥的老師父"],pot:["那個說話很沖的補鍋匠","那個不會安慰人的補鍋匠"],cart:["那個講笑話自己先笑的趕車老人","那個一天只說三句話的趕車老人"],bodhi:["那個怕水的煮粥人","那個老是叫錯名字的煮粥人"],ferry:["那個嗓門很大的擺渡女人","那個叫你講重點的擺渡女人"],med:["那個藥箱裡放著麥芽糖的婦人","那個一直叫你洗手的婦人"],book:["那個說話慢吞吞的抄經先生","那個把筆照長短排好的抄經先生"],fa:["那個說人家詩不通的方丈","那個愛說笑的方丈"],nun:["那個走路很快的比丘尼","那個總是等你說完的比丘尼"],mute:["那個打呼像拉鋸子的老比丘","那個跟老鼠說話的老比丘"],young:["那個說話像在背書的年輕僧人","那個很容易臉紅的年輕僧人"]};
-const RV=["","是入流的人。","是一來的人。","是不還的人。","是發了願的菩薩。","還沒有證果，可是他說的法，沒有走樣。","講得不好，可是他自己走過，也一直在做。","是阿羅漢。","是阿羅漢。"];
+const RV=["","是入流的人。","是一來的人。","是不還的人。","是發了願的菩薩。","還沒有證果，可是他說的，沒有走樣。","講得不好，可是他自己走過，也一直在做。","是阿羅漢。","是阿羅漢。"];
 // 住下來半個月，看見一件事以後的追問：[善知識版的兩問, 有偏差版的兩問]
 const FU={
 pot:[[["問他：修好的鍋子，為什麼還要再看？","「補的時候，我以為補好了。」他說，「十口裡面，總有一口，是我以為。」"],["問他：被人笑傻，您不在意嗎？","「笑一下就過去了。」他說，「漏的鍋子，不會自己過去。」"]],[["問他：大家都去撐屋頂，您怎麼沒有去？","「我去，它也是塌。」他說，「看得透一點，就不用跟著忙。」那天晚上，他把自己的飯分給了那戶人家。"],["問他：要是那時候，有人在裡面呢？","「那也是他的命。」他想了一下，「不過，幸好沒有。」"]]],
@@ -1294,6 +1294,16 @@ const CN=["","一","兩","三","四","五","六","七"],mix=z=>z.R.length&&z.W.l
 const nm=a=>a.map(g=>g==M?"你的師父":g.n).join("、");
 const res=()=>{const all=S.all.map(id=>by[id]),met=g=>S.met.includes(g.id),asked=g=>S.req[g.id]!=null;
   return {K:all.filter(g=>asked(g)&&isK(g.id)),R:all.filter(g=>asked(g)&&isG(g.id)),W:all.filter(g=>asked(g)&&bad(g.id)),X:all.filter(g=>met(g)&&!asked(g)&&isG(g.id)),N:miss()}};
+// 揭曉時，把你看過的那件小事（1 發脾氣或捨不得 2 動了一下 3 覺得自己好 4 一直在幫人 5 很好）和他走到哪裡，接在一起。e 收尾
+const LINK=["",
+{1:"所以他還會發脾氣，還會捨不得。可是他看得見，也會回頭。",2:"所以那一下，他心裡還是動了。動了，他自己看得見。",3:"所以他還會想，自己是不是比別人好。這個，他也沒有瞞你。",4:"所以他還會累，也還會難過。可是有人需要，他還是去了。",5:"那一次，他做得很好。他也有做不好的時候，只是你沒有遇到。",e:"苦怎麼停，他自己看見過一次。所以他跟你說的方向，沒有錯。"},
+{2:"所以那一下，動得很輕，一下子就過去了。從前，他不是這樣的。",3:"貪和氣都薄了，所以最容易看到的，反而是那一句「我比別人好」。",4:"所以他還會累。可是心裡計較的那一份，已經很少了。",5:"貪和氣都變得很薄了，所以那一次，你看不出他有一點勉強。",e:"還沒有走完。可是他說得出來，苦是怎麼一點一點少掉的。"},
+{3:"所以他沒有生氣。不是忍著，是沒有起來。還剩下的，是那一句「我是不是比較好」，他自己也知道。",4:"所以他會累，可是沒有「怎麼都是我在做」那一句。",5:"所以他沒有生氣，也沒有想要什麼。不是忍著，是沒有起來。",e:"他離走完，只差一小段了。"},
+{1:"他也會發脾氣，也會回頭。他想帶大家走出來，自己也還在走。",2:"他心裡也還會動。他想帶大家走出來，自己也還在走。",3:"他也還會覺得自己不錯。他想帶大家走出來，自己也還在走。",4:"所以他累成那樣，還是沒有停。",5:"所以他先看見的，是那個人怎麼了。",e:"他要的，不是大家留在他身邊，是大家都走得出來。"},
+{1:"他自己還沒有走到，所以會這樣。這一點，他也沒有騙你。",2:"他自己還沒有走到，所以心裡還會動。這一點，他也沒有騙你。",3:"他自己還沒有走到，所以還會這樣想。這一點，他也沒有騙你。",4:"他自己還沒有走到，可是看見有人需要，他就去了。",5:"他自己還沒有走到，可是聽來的，他真的照著做。",e:"他把聽來的話照實告訴你，沒有加，也沒有減。"},
+{1:"這些，他都還有。他只是不會替自己解釋。",2:"這些，他都還有。他只是不會替自己解釋。",3:"這些，他都還有。他只是不會替自己解釋。",4:"他講不好，所以你看到他做的，就是他會的。",5:"他講不好，所以你看到他做的，就是他會的。",e:"那幾句零零落落的話，是他自己走過的路。"},
+{5:"沒有什麼要為自己做的了。所以那一次，他做得那麼自然，做完也沒有提。",e:"從頭到尾，他都沒有跟你說，他是。"},
+{5:"沒有什麼要為自己做的了。所以他看見的，都是別人。",e:"他跟你說了那麼多，只有這件事，他沒有說。"}];
 const MS=()=>isG("master")?isA("master")?"是一位阿羅漢。":"其實也是一位善知識。":isK("master")?"是一個很好的人，還不是善知識。":"確實還不是善知識。";
 // 已經有水彩圖的，換掉簡圖。左邊是圖名，右邊是用到的場景；人物直接用自己的名字
 const HAVE=["temple","desk","study","friend","fork","top","street","years","road","gone","teahouse","tofu","master","bowls"];
@@ -1435,9 +1445,20 @@ fruit(){const [id,i]=S.fr[S.fz],g=by[id],q=S.req[id],n=S.fr.length,last=S.fz==n-
   pic(sv(D[id]()),`<p class="dim">你請過的人${n>1?`　${S.fz+1}／${n}`:""}</p><h2 style="font-size:23px">${g.n}</h2><p class="dim">你說：「${q=="home"?"請您跟我回去，在我們的小廟住下來。":ASK[q][0]}」</p>${st(ftx(g,i,S.fr[S.fz][2]))}<button class="go" id="g">${last?"然後呢？":"下一位"}</button>`);
   $("#g").onclick=()=>last?go("end",{k:1}):go("fruit",{fz:S.fz+1})},
 talk(){const any=Object.keys(S.req).length;pic((S.st&&bad(S.fx)?ART.tofu:ART.friend2)(),`${st(["他的頭髮也白了。你們坐在店門口曬太陽。","「我們都希望善知識留下來。」他說，「可是請錯了，住得越久，傳下去的就越是別的東西。」",any?"「你開口請過的，」他問，「是嗎？」":"「你一路上遇到的那些人，」他問，「有哪一個是嗎？」","你沒有馬上回答。你把那些事，又從頭想了一遍。"])}<button class="go" id="g">原來……</button>`);$("#g").onclick=()=>go("aha")},
-aha(){const w=RG().filter(g=>S.met.includes(g.id)),a=w.filter(g=>isG(g.id)),kd=w.filter(g=>isK(g.id));
-  pic(ART.road(),`${st(`這一路，你認真看過 ${w.length} 個人。`)}${a.length&&a.length<w.length?st(`有 ${w.length-a.length} 個，還不是你要找的人。`):""}${a.map(g=>`<p class="story">原來，${EP[g.id][S.hb[g.id]||0]}，<br><b style="font-size:21px;color:var(--glow)">${ta(RV[S.rk[g.id]],g)}</b><br><span class="dim">${S.req[g.id]==null?`你沒有開口。第三年，${g.h}離開了那裡。走以前，${g.h}問過一個路人，還有沒有人要找${g.h}。那個人以為，別人早就請過了。`:S.req[g.id]=="no"?`你開口請過。${g.h}沒有跟你走，可是${g.h}記得有人請過。`:`因為你開口，${g.h}多留了${S.req[g.id]=="home"?"十":["七","九","十"][(S.sv[g.id]||0)%3]}年。`}</span></p>`).join("")}${st(a.length?(a.some(g=>isA(g.id))?["出門以前，朋友說，佛和阿羅漢，我們也許遇不到。","你一直在找的人，早就在路上遇到了。"]:"你一直在找的人，早就在路上遇到了。"):miss().length?["一個也不是。","不是你不夠認真。那時候，他在你沒有走到的地方。"]:["一個也不是。","不是你不夠認真。有些時候，就是遇不到。"])}${(n=>n?st(`那些不是的人裡面，有 ${n} 個，說的話和真的善知識一模一樣。只是他們做的，和說的不一樣。`):"")(w.filter(g=>isL(g.id)).length)}${kd.length?st(`${nm(kd)}，是很好的人。只是你爹問的那一句，${kd.length>1?"他們":kd[0].h}也還在找答案。`):""}<button class="go" id="g">還有一個人</button>`);$("#g").onclick=()=>go("aha2")},
-aha2(){const t=isG("master");pic(sv(D.master()),`${t?`<p class="story">你出門以前，就在灶邊煮粥的那個人，<br><b style="font-size:21px;color:var(--glow)">${ta(RV[S.rk.master],M)}</b></p>${st(isA("master")?["出門以前，朋友說，佛和阿羅漢，我們也許遇不到。","那陣子，他才煮過一碗粥給你。",S.pick=="late"?"你走了那麼遠，想過很多次，他會是什麼樣子。你沒有想過，他會念錯經，會咳嗽，會等你回來。":"你走了那麼遠，想過很多次，他會是什麼樣子。你沒有想過，他會念錯經，會咳嗽，會跟你說，鍋裡有粥。"]:"那時候你覺得，在他那裡學不到什麼。")}`:st(isK("master")?["你出門以前，就在灶邊煮粥的那個人。","他是一個很好的人。不知道的，他就說不知道。","你爹問的那一句，他也一直放在心裡，沒有找到答案。"]:["你出門以前，就在灶邊煮粥的那個人。","他對你好，是真的。粥是真的，咳嗽也是真的。","可是他，也還不是你要找的人。"])}<p class="dim" style="font-size:16px;line-height:1.9">善知識不一定長成我們期待的樣子。<br>而我們對善知識的期待，有時反而會成為認出善知識的障礙。</p><button class="go" id="g">看看這一趟</button>`);$("#g").onclick=()=>go("card")},
+aha(){const w=RG().filter(g=>S.met.includes(g.id)),a=w.filter(g=>isG(g.id));
+  if(!a.length)return go("aha1");
+  pic(ART.road(),`${st([`這一路，你認真看過 ${w.length} 個人。`,...(a.length<w.length?[`有 ${w.length-a.length} 個，還不是你要找的人。`]:[]),`${a.length<w.length?"可是":""}有 ${a.length} 個，你再想一想。`])}<button class="go" id="g">誰？</button>`);$("#g").onclick=()=>go("ahx",{ah:0,av:0})},
+// 一人一頁：先想起他做過的事，再揭曉，再把兩件事接起來
+ahx(){const a=RG().filter(g=>S.met.includes(g.id)&&isG(g.id)),g=a[S.ah],saw=(S.e[g.id]||[]).length>0,f=FR[g.id]&&FR[g.id][B(g.id)],last=S.ah>=a.length-1,r=S.rk[g.id],q=S.req[g.id];
+  const mem=saw?SM[g.id][S.sc[g.id]]:f?f.a:null,lk=saw?(LINK[r][S.sc[g.id]]||LINK[r][0]):"";
+  if(!S.av){pic(sv(D[g.id]()),`${st([saw?`你還記得，${EP[g.id][S.hb[g.id]||0]}嗎？`:`你還記得，${g.n}嗎？你只見過${g.h}一面。`,...(mem?[mem]:[])])}<button class="go" id="g">原來……</button>`);$("#g").onclick=()=>go("ahx",{av:1});return}
+  pic(sv(D[g.id]()),`<p class="story"><b style="font-size:24px;color:var(--glow)">${g.h}${ta(RV[r].replace(/^可是/,""),g)}</b></p>${st([...(lk?[ta(lk,g)]:[]),ta(LINK[r].e,g)])}<p class="dim">${q==null?`你沒有開口。第三年，${g.h}離開了那裡。走以前，${g.h}問過一個路人，還有沒有人要找${g.h}。那個人以為，別人早就請過了。`:q=="no"?`你開口請過。${g.h}沒有跟你走，可是${g.h}記得有人請過。`:`因為你開口，${g.h}多留了${q=="home"?"十":["七","九","十"][(S.sv[g.id]||0)%3]}年。`}</p><button class="go" id="g">${last?"你把這一路，又想了一遍":"還有一個人"}</button>`);
+  $("#g").onclick=()=>last?go("aha1"):go("ahx",{ah:S.ah+1,av:0})},
+aha1(){const w=RG().filter(g=>S.met.includes(g.id)),a=w.filter(g=>isG(g.id)),kd=w.filter(g=>isK(g.id));
+  pic(ART.road(),`${a.length?"":st(`這一路，你認真看過 ${w.length} 個人。`)}${st(a.length?(a.some(g=>isA(g.id))?["出門以前，朋友說，佛和阿羅漢，我們也許遇不到。","你一直在找的人，早就在路上遇到了。"]:"你一直在找的人，早就在路上遇到了。"):miss().length?["一個也不是。","不是你不夠認真。那時候，他在你沒有走到的地方。"]:["一個也不是。","不是你不夠認真。有些時候，就是遇不到。"])}${(n=>n?st(`那些不是的人裡面，有 ${n} 個，說的話和真的善知識一模一樣。只是他們做的，和說的不一樣。`):"")(w.filter(g=>isL(g.id)).length)}${kd.length?st(`${nm(kd)}，是很好的人。只是你爹問的那一句，${kd.length>1?"他們":kd[0].h}也還在找答案。`):""}<button class="go" id="g">還有一個人</button>`);$("#g").onclick=()=>go("aha2",{av:0})},
+aha2(){const t=isG("master"),r=S.rk.master;
+  if(!S.av){pic(sv(D.master()),`${st(["你出門以前，就在灶邊煮粥的那個人。","你還記得，貓偷吃供桌上的豆腐，那一次嗎？",SM.master[S.sc.master]])}<button class="go" id="g">原來……</button>`);$("#g").onclick=()=>go("aha2",{av:1});return}
+  pic(sv(D.master()),`${t?`<p class="story"><b style="font-size:24px;color:var(--glow)">他${RV[r]}</b></p>${st([LINK[r][S.sc.master]||LINK[r][0],LINK[r].e,...(isA("master")?["出門以前，朋友說，佛和阿羅漢，我們也許遇不到。",S.pick=="late"?"你走了那麼遠，想過很多次，他會是什麼樣子。你沒有想過，他會念錯經，會咳嗽，會等你回來。":"你走了那麼遠，想過很多次，他會是什麼樣子。你沒有想過，他會念錯經，會咳嗽，會跟你說，鍋裡有粥。"]:["出門以前，你覺得在他那裡學不到什麼。"])])}`:st(isK("master")?["他是一個很好的人。不知道的，他就說不知道。","你爹問的那一句，他也一直放在心裡，沒有找到答案。"]:["他對你好，是真的。粥是真的，咳嗽也是真的。","可是他，也還不是你要找的人。"])}<p class="dim" style="font-size:16px;line-height:1.9">善知識不一定長成我們期待的樣子。<br>而我們對善知識的期待，有時反而會成為認出善知識的障礙。</p><button class="go" id="g">看看這一趟</button>`);$("#g").onclick=()=>go("card")},
 // 可以截圖分享的一頁
 card(){try{window.gameEnd&&gameEnd("qingfozhushi")}catch(e){}
   // 一個人一行，照遇見的順序：我做了什麼 → 他其實是誰。沒有走到的人，留給下一頁
@@ -1486,7 +1507,7 @@ function cover(){let old;try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){
   app.firstChild.classList.add("cov");
   $("#new").onclick=()=>{S={};go("mode")};if(can)$("#res").onclick=()=>{S=old;S.aq=S.aq||[];S.cr=S.cr||mkcr();S.mh=S.mh||[];S.ec=S.ec||{};if(S.ci==null)S.ci=-1;PH[S.p]()}}
 cover();
-self.__t={VF,fig,stall,VL,VC,AV,VT,VNO,vtx,ftx,QNO,BNO,BX,BV,QK,AR,AX,isA,ax,M,txt,fu,WX,wbad,WORD,HINT,mkcr,FB,FP,fty,mkfr,isL,isM,near,stest0:stest,mans,MQ,CROWD,ECHO,KV,isK,SA,TE,sk,sans,stest,FQ,WORD,FR,PASS,APT,SC,cite,fresh,G,M,T,by,get S(){return S},go};
+self.__t={LINK,RV,AL,VF,fig,stall,VL,VC,AV,VT,VNO,vtx,ftx,QNO,BNO,BX,BV,QK,AR,AX,isA,ax,M,txt,fu,WX,wbad,WORD,HINT,mkcr,FB,FP,fty,mkfr,isL,isM,near,stest0:stest,mans,MQ,CROWD,ECHO,KV,isK,SA,TE,sk,sans,stest,FQ,WORD,FR,PASS,APT,SC,cite,fresh,G,M,T,by,get S(){return S},go};
 
 }
 </script>
